@@ -40,6 +40,10 @@ jobs:
       - name: Original DIOS and Awake contracts
         run: |
           python -B -m unittest examples.dios_nous.test_cognition examples.dios_nous.test_integration_work examples.dios_nous.test_dissent tadash_awake.test_wake -v
+      - name: Persian dialogue source-role recall regressions
+        run: |
+          python -B -m unittest discover -s tests -p test_nasu_private_dialogue.py -v
+          python -B -m unittest discover -s tests -p test_nasu_private_dialogue_recall.py -v
       - name: Executed integration and cold-process recovery
         run: python -B -m unittest discover -s tests -p test_nasu_integration_rehearsal.py -v
       - name: Rehearse then recover in separate interpreters
