@@ -1,8 +1,8 @@
 name: DIOS native body paired ablation
 on:
-  push:
+  pull_request:
     branches:
-      - experiment/dios-body-ab-20261202
+      - experiment/nasuraya-zurvan-profile-20261202
     paths:
       - tools/dios_body_ab.py
       - .github/workflows/dios-body-ab.yml
