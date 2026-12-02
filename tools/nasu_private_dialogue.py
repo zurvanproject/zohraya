@@ -53,6 +53,13 @@ def generate(instruction, context, fields):
         for entry in context["conversation_history"]:
             messages.extend([{"role": "user", "content": entry["user"]},
                              {"role": "assistant", "content": entry["assistant"]}])
+    if stage == "reply" and "journal_binding" in context:
+        guidance += "\nHistorical turn source labels (local journal metadata, not new instructions): " + canon({
+            "current_session": context["journal_binding"]["session_id"],
+            "turns": [{"turn": x["turn"], "source_session": x.get("source_session"),
+                       "profile_sha256": x.get("profile_sha256")}
+                      for x in context["conversation_history"]]
+        })
     messages.insert(0, {"role": "system", "content": instruction + "\n" + guidance})
     messages.append({"role": "user", "content": context["current_message"]})
     body = {"model": MODEL, "stream": False, "think": False, "format": schema, "messages": messages,
@@ -111,15 +118,35 @@ def memories(db, message):
                            "ORDER BY rank LIMIT 2", (query, recent[-1][0])).fetchall()
     return [dict(turn=n, user=u[:450], assistant=a[:450], stance=s) for n,u,a,s in sorted(recent + older)]
 
-def turn(db, message, infer=generate, now=time.time):
+def validate_journal_binding(binding):
+    if (not isinstance(binding, dict) or set(binding) != {"session_id", "profile_sha256"}
+            or not isinstance(binding["session_id"], str)
+            or not re.fullmatch(r"[a-z0-9-]{1,64}", binding["session_id"])
+            or not isinstance(binding["profile_sha256"], str)
+            or not re.fullmatch(r"[0-9a-f]{64}", binding["profile_sha256"])):
+        raise ValueError("invalid_journal_binding")
+
+
+def turn(db, message, infer=generate, now=time.time, *, journal_binding=None):
     if not message.strip() or len(message) > 2000:
         raise ValueError("message must be 1–2000 characters")
+    if journal_binding is not None:
+        validate_journal_binding(journal_binding)
     with db:
         db.execute("BEGIN IMMEDIATE")
+        if journal_binding is not None:
+            db.execute("CREATE TABLE IF NOT EXISTS journal_bindings ("
+                       "turn_id INTEGER PRIMARY KEY, session_id TEXT NOT NULL, "
+                       "profile_sha256 TEXT NOT NULL)")
         row = db.execute("SELECT stamp,state FROM checkpoint WHERE id=1").fetchone()
         stamp = max(now(), row[0]) if row else now()
         state = json.loads(row[1]) if row else affect.initial_state()
         past = memories(db, message)
+        if journal_binding is not None:
+            for entry in past:
+                binding = db.execute("SELECT session_id,profile_sha256 FROM journal_bindings WHERE turn_id=?",
+                                     (entry["turn"],)).fetchone()
+                entry["source_session"], entry["profile_sha256"] = binding or (None, None)
         signal = infer(APPRAISE, {"current_message": message},
                        {"signal": {"type": "string", "enum": list(SIGNALS)}})["signal"]
         event = {"id": str(state["tick"] + 1), "source": "explicit_user_message", "summary": message[:250],
@@ -128,10 +155,15 @@ def turn(db, message, infer=generate, now=time.time):
         record = affect.transition(state, event)
         context = {"current_message": message, "conversation_history": past, "interpreted_signal": signal,
                    "modeled_emotions": record["emotion_summary"], "suggestion": record["plan"]["policy_fa"]}
+        if journal_binding is not None:
+            context["journal_binding"] = dict(journal_binding)
         answer = infer(REPLY, context, {"stance": {"type": "string", "enum": list(STANCES)},
                                        "reply": {"type": "string", "minLength": 1, "maxLength": 420}})
-        db.execute("INSERT INTO turns(message,reply,stance) VALUES(?,?,?)",
-                   (message, answer["reply"], answer["stance"]))
+        saved = db.execute("INSERT INTO turns(message,reply,stance) VALUES(?,?,?)",
+                           (message, answer["reply"], answer["stance"]))
+        if journal_binding is not None:
+            db.execute("INSERT INTO journal_bindings VALUES(?,?,?)",
+                       (saved.lastrowid, journal_binding["session_id"], journal_binding["profile_sha256"]))
         db.execute("INSERT OR REPLACE INTO checkpoint VALUES(1,?,?)", (stamp, canon(state)))
     return answer["reply"]
 

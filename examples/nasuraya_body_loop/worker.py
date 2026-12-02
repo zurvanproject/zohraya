@@ -9,6 +9,10 @@ from .host import BodyLoop, validate_duration
 
 def main(args):
     command = args['command']
+    if command == 'dios-rehearsal':
+        from .dios_rehearsal import run
+        print(json.dumps(run(Path(args['output_dir'])), ensure_ascii=False, sort_keys=True))
+        return 0
     if command == 'self-knowledge-eval':
         from .self_knowledge_eval import run_evaluation
         summary = run_evaluation(Path(args['output_dir']))
