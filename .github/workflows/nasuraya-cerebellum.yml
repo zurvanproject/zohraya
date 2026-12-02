@@ -1,0 +1,44 @@
+name: Nasuraya cerebellar supervisor
+on:
+  push:
+    branches:
+      - experiment/nasuraya-cerebellum-20261202
+    paths:
+      - tools/nasuraya_cerebellum.py
+      - .github/workflows/nasuraya-cerebellum.yml
+  pull_request:
+    branches:
+      - experiment/dios-motor-context-20261202
+    paths:
+      - tools/nasuraya_cerebellum.py
+      - .github/workflows/nasuraya-cerebellum.yml
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [locomotion, stress, host]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Run verified offline cerebellum trials
+        run: python -B tools/nasuraya_cerebellum.py --suite ${{ matrix.suite }} --output "$RUNNER_TEMP/cerebellum"
+      - name: Upload raw evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cerebellum-${{ matrix.suite }}
+          path: |
+            ${{ runner.temp }}/cerebellum/summary.json
+            ${{ runner.temp }}/cerebellum/trials.csv
+            ${{ runner.temp }}/cerebellum/**/trial.json
+            ${{ runner.temp }}/cerebellum/**/trace.json
+          if-no-files-found: warn
