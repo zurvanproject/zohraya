@@ -1,0 +1,44 @@
+name: DIOS contextual motor evaluation
+on:
+  push:
+    branches:
+      - experiment/dios-motor-context-20261202
+    paths:
+      - tools/dios_motor_context.py
+      - .github/workflows/dios-motor-context.yml
+  pull_request:
+    branches:
+      - experiment/dios-body-ab-20261202
+    paths:
+      - tools/dios_motor_context.py
+      - .github/workflows/dios-motor-context.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [core, stress]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Run matched four-arm simulation
+        run: python -B tools/dios_motor_context.py --suite ${{ matrix.suite }} --output "$RUNNER_TEMP/motor-context"
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: motor-context-${{ matrix.suite }}
+          path: |
+            ${{ runner.temp }}/motor-context/summary.json
+            ${{ runner.temp }}/motor-context/steps.csv
+            ${{ runner.temp }}/motor-context/*/*/*/trial.json
+            ${{ runner.temp }}/motor-context/*/*/*/progress.json
+          if-no-files-found: warn
