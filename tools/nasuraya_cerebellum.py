@@ -363,7 +363,10 @@ def main():
     p.add_argument("--worker",action="store_true",help=argparse.SUPPRESS)
     a=p.parse_args()
     target=a.output.resolve()
-    if a.worker:return run(target,a.suite)
+    if a.worker:
+        # Import the verified native module to establish its retained V09/V08/V06 import paths.
+        import unified_body_v2
+        return run(target,a.suite)
     sys.path.insert(0,str(ROOT))
     b=(ROOT/"tools/dios_motor_context.py").read_bytes()
     require(hashlib.sha1(("blob %d\0"%len(b)).encode()+b).hexdigest()==MOTOR_BLOB,"motor source changed")
