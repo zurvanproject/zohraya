@@ -170,7 +170,6 @@ Type=oneshot
 User=nasuraya
 Group=nasuraya
 WorkingDirectory=/var/lib/nasuraya/zurvan-perspective
-Environment=HOME=/var/lib/nasuraya/zurvan-perspective
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=LANG=C.UTF-8
 ExecStart=/usr/bin/python3 -I -B /usr/local/lib/nasuraya/nasu_zurvan_perspective.py run-local --packet /etc/nasuraya/zurvan-perspective.json --state /var/lib/nasuraya/zurvan-perspective/ledger.sqlite3
