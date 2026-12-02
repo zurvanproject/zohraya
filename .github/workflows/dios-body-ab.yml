@@ -1,0 +1,35 @@
+name: DIOS native body paired ablation
+on:
+  push:
+    branches:
+      - experiment/dios-body-ab-20261202
+    paths:
+      - tools/dios_body_ab.py
+      - .github/workflows/dios-body-ab.yml
+permissions:
+  contents: read
+jobs:
+  paired-ablation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Validate independent metrics
+        run: python -B tools/dios_body_ab.py --self-test
+      - name: Run 12 matched synthetic trials, 48 bounded steps
+        run: python -B tools/dios_body_ab.py --output "$RUNNER_TEMP/dios-body-ab"
+      - name: Upload reproducible evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dios-body-ab-evidence
+          path: |
+            ${{ runner.temp }}/dios-body-ab/summary.json
+            ${{ runner.temp }}/dios-body-ab/steps.csv
+            ${{ runner.temp }}/dios-body-ab/*/*/*/trial.json
+          if-no-files-found: warn
