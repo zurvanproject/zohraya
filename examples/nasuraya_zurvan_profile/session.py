@@ -9,6 +9,8 @@ from pathlib import Path
 import re
 import stat
 import sys
+import tempfile
+import uuid
 
 PROFILE_BLOB = "f26db435411e6f362586f99b48000f9b11d1e32c"
 PROFILE = Path(__file__).with_name("Modelfile.v2")
@@ -56,6 +58,61 @@ def self_test(system):
             "original_context_preserved": True, "real_model_calls": 0, "private_db_opened": False}
 
 
+def journal_binding(system, session_id=None):
+    return {"session_id": session_id or uuid.uuid4().hex,
+            "profile_sha256": hashlib.sha256(system.encode("utf-8")).hexdigest()}
+
+
+def check_memory(system):
+    """Use actual SQLite/affect/recall implementation, but a scripted model."""
+    from tools import nasu_private_dialogue as dialogue
+    from contextlib import closing
+    seen = []
+    first = "کلید آزمایشی زهرایا انار است"
+    second = "کلید آزمایشی زهرایا را به بهار اصلاح می‌کنم"
+    def scripted(instruction, context, fields):
+        if "signal" in fields:
+            return {"signal": "none"}
+        assert instruction.endswith(system)
+        seen.append(context)
+        return {"stance": "respond", "reply": "ثبت آزمایشی"}
+    a = journal_binding(system, "fixture-a")
+    b = journal_binding(system, "fixture-b")
+    with tempfile.TemporaryDirectory() as temp:
+        path = Path(temp) / "fixture.sqlite3"
+        with closing(dialogue.open_dialogue(path)) as db:
+            dialogue.turn(db, first, bind(system, scripted), journal_binding=a)
+        with closing(dialogue.open_dialogue(path)) as db:
+            dialogue.turn(db, second, bind(system, scripted), journal_binding=b)
+            assert seen[-1]["conversation_history"][-1]["source_session"] == "fixture-a"
+        with closing(dialogue.open_dialogue(path)) as db:
+            dialogue.turn(db, "کلید آزمایشی زهرایا چیست؟",
+                          bind(system, scripted), journal_binding=b)
+            history = seen[-1]["conversation_history"]
+            assert [(x["user"], x["source_session"]) for x in history] == [
+                (first, "fixture-a"), (second, "fixture-b")]
+            assert all(x["profile_sha256"] == a["profile_sha256"] for x in history)
+            assert seen[-1]["journal_binding"] == b
+            before = db.execute("SELECT COUNT(*) FROM turns").fetchone()[0]
+            bindings = db.execute("SELECT COUNT(*) FROM journal_bindings").fetchone()[0]
+            def fail(instruction, context, fields):
+                if "signal" in fields:
+                    return {"signal": "none"}
+                raise ValueError("fixture_inference_failure")
+            try:
+                dialogue.turn(db, "خطای مصنوعی", bind(system, fail), journal_binding=b)
+            except ValueError as exc:
+                assert str(exc) == "fixture_inference_failure"
+            else:
+                raise AssertionError("expected fixture failure")
+            assert db.execute("SELECT COUNT(*) FROM turns").fetchone()[0] == before == 3
+            assert db.execute("SELECT COUNT(*) FROM journal_bindings").fetchone()[0] == bindings == 3
+    return {"scripted_replies": 3, "reopened_journal": True,
+            "historical_source_sessions_preserved": True,
+            "profile_bound_to_each_turn": True, "failed_turn_rolled_back": True,
+            "real_model_calls": 0, "private_db_opened": False}
+
+
 def private_journal():
     if os.geteuid() == 0:
         raise ValueError("refusing_root_chat")
@@ -88,6 +145,7 @@ def chat(system):
     db = dialogue.open_dialogue(path)
     try:
         infer = bind(system, dialogue.generate)
+        binding = journal_binding(system)
         while True:
             try:
                 message = input(">>> ").strip()
@@ -98,7 +156,7 @@ def chat(system):
             if not message:
                 continue
             try:
-                print(dialogue.turn(db, message, infer=infer), flush=True)
+                print(dialogue.turn(db, message, infer=infer, journal_binding=binding), flush=True)
             except Exception as exc:
                 print("پاسخ کامل ثبت نشد: " + type(exc).__name__, file=sys.stderr)
     finally:
@@ -107,7 +165,7 @@ def chat(system):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("check", "chat"))
+    parser.add_argument("action", choices=("check", "check-memory", "chat"))
     args = parser.parse_args()
     system = load_system()
     if args.action == "check":
@@ -116,6 +174,8 @@ def main():
                   "base_model": MODEL, "check": self_test(system),
                   "live_model_verified": False, "moltbook_runtime_verified": False}
         print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+    elif args.action == "check-memory":
+        print(json.dumps(check_memory(system), ensure_ascii=False, sort_keys=True))
     else:
         chat(system)
 
