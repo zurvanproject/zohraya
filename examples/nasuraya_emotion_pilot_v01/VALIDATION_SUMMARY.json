@@ -1,0 +1,115 @@
+{
+  "schema": "nasuraya-emotion-pilot/1",
+  "started_at": "2026-12-08T17:31:22.308138+00:00",
+  "finished_at": "2026-12-08T17:31:26.333822+00:00",
+  "synthetic_only": true,
+  "production_state_modified": false,
+  "upstream": {
+    "emotion_engine_commit": "e7fab5c3984a4885ac74c972d573b05b45a8c496",
+    "helper_sha256": "febb841088fe6946b763aecd8d9fa73c6648c6804f611e6f6852595450c85088"
+  },
+  "core_passed": true,
+  "summary": {
+    "absence_mood_moves_to_baseline": {
+      "passed": 3,
+      "total": 3
+    },
+    "absence_preserves_host_trust": {
+      "passed": 3,
+      "total": 3
+    },
+    "answer_absent_from_emotional_state": {
+      "passed": 3,
+      "total": 3
+    },
+    "assistant_claim_not_user_evidence": {
+      "passed": 3,
+      "total": 3
+    },
+    "deleted_event_not_retrieved_in_new_process": {
+      "passed": 3,
+      "total": 3
+    },
+    "duplicate_rejected_without_state_write": {
+      "passed": 3,
+      "total": 3
+    },
+    "event_provenance_preserved": {
+      "passed": 3,
+      "total": 3
+    },
+    "exact_state_after_restart": {
+      "passed": 3,
+      "total": 3
+    },
+    "host_event_accepted": {
+      "passed": 3,
+      "total": 3
+    },
+    "host_veto_rejected_without_state_write": {
+      "passed": 3,
+      "total": 3
+    },
+    "independent_writer_reader_processes": {
+      "passed": 3,
+      "total": 3
+    },
+    "invented_quote_rejected_without_state_write": {
+      "passed": 3,
+      "total": 3
+    },
+    "native_state_after_restart": {
+      "passed": 3,
+      "total": 3
+    },
+    "other_user_survives_target_deletion": {
+      "passed": 3,
+      "total": 3
+    },
+    "out_of_range_pad_rejected_without_state_write": {
+      "passed": 3,
+      "total": 3
+    },
+    "persian_memory_recall_after_restart": {
+      "passed": 3,
+      "total": 3
+    },
+    "reader_does_not_receive_expected_answer": {
+      "passed": 3,
+      "total": 3
+    },
+    "task_fact_routing_rejected_without_state_write": {
+      "passed": 3,
+      "total": 3
+    },
+    "unknown_user_empty": {
+      "passed": 3,
+      "total": 3
+    },
+    "user_isolation": {
+      "passed": 3,
+      "total": 3
+    },
+    "wrong_identity_rejected_without_state_write": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "live_model_status": "blocked",
+  "elapsed_seconds": 4.02,
+  "execution_location": "isolated ChatGPT workspace, not MobinHost",
+  "memory_persistence": "host SQLite source + rehydration into fresh real Jiuwen indices",
+  "native_jiuwen_index_persistence": false,
+  "persian_retrieval": "Unicode-tokenized lexical retrieval; no semantic embedding model",
+  "live_qwen_executed": false,
+  "raw_absence_trust_delta": [
+    -0.05,
+    -0.05,
+    -0.05
+  ],
+  "adapted_absence_trust_delta": [
+    0.0,
+    0.0,
+    0.0
+  ]
+}
