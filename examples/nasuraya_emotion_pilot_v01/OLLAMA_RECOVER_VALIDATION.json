@@ -1,0 +1,29 @@
+{
+  "schema": "nasuraya-ollama-one-recovery-validation/1",
+  "tested_at_utc": "2026-12-08T20:31:33.956157+00:00",
+  "unit_tests": {
+    "passed": 8,
+    "total": 8,
+    "transport": "fake process ownership, service, network and model actions"
+  },
+  "isolated_python_cli_help_passed": true,
+  "actual_server_restart_executed": false,
+  "actual_model_inference_executed": false,
+  "expected_main_pid": 107368,
+  "expected_old_runner_pid": 645589,
+  "maximum_restart_requests": 1,
+  "files": {
+    "ollama_recover_once.py": {
+      "bytes": 16246,
+      "sha256": "71d4c3739868b12ac308a4f6ab1a0d357bc63fa7a1a19d10381baacc7ea8e31f"
+    },
+    "test_ollama_recover_once.py": {
+      "bytes": 9168,
+      "sha256": "b376dfbbda8259a17a49df6b9aeb11d60f72f465fe8beeb25ba6ab30eb10ca3d"
+    },
+    "OLLAMA_RECOVER_ONCE.md": {
+      "bytes": 4776,
+      "sha256": "f0d1cf4b9abd5be3afdec634f1226332eb87a7cb9e2c7364e3c526806350baaa"
+    }
+  }
+}
