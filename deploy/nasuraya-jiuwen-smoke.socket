@@ -1,0 +1,16 @@
+[Unit]
+Description=Fixed local JiuwenMemory synthetic smoke endpoint
+
+[Socket]
+ListenStream=/run/nasuraya-jiuwen-smoke.sock
+Accept=yes
+SocketUser=root
+SocketGroup=nasuraya
+SocketMode=0660
+RemoveOnStop=yes
+MaxConnections=1
+TriggerLimitIntervalSec=60s
+TriggerLimitBurst=6
+
+[Install]
+WantedBy=sockets.target
