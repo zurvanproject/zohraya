@@ -1,0 +1,34 @@
+{
+  "schema": "nasuraya-ollama-passive-diagnostic-validation/1",
+  "tested_at_utc": "2026-12-08T20:15:38.496589+00:00",
+  "unit_tests": {
+    "passed": 8,
+    "total": 8,
+    "data": "synthetic journal/process/API fixtures"
+  },
+  "local_collector_smoke": {
+    "executed": true,
+    "environment": "ChatGPT execution environment, not user server",
+    "exit_code": 0,
+    "service_query": "nonzero_exit",
+    "model_api": "unavailable",
+    "health_conclusion": "not_assessed"
+  },
+  "live_server_diagnostic_executed": false,
+  "model_inference_executed": false,
+  "runtime_source_reference": "https://github.com/ollama/ollama/blob/v0.40.16/llm/llama_server.go",
+  "files": {
+    "ollama_readonly_diagnostic.py": {
+      "bytes": 14200,
+      "sha256": "db915b9e632b47b53c62ed27bfd64bd717a5ef49db80e441602bb086d6f6d38c"
+    },
+    "test_ollama_readonly_diagnostic.py": {
+      "bytes": 9743,
+      "sha256": "308113adb3512167663452907e399c809a11537fc4f98c5ddae500d678bf0eab"
+    },
+    "OLLAMA_READONLY_DIAGNOSTIC.md": {
+      "bytes": 3534,
+      "sha256": "0677b8545ddad615f1cefa8bca4645c5a4071f832a157a0f6b4455bf6722df4a"
+    }
+  }
+}
