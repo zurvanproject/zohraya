@@ -1,0 +1,62 @@
+{
+  "schema": "nasuraya-native-qwen-local-validation/1",
+  "validated_at_utc": "2026-12-08T20:50:08.961543+00:00",
+  "tests": {
+    "command": "python3 -B -m unittest -v test_native_qwen_service test_native_qwen_resume",
+    "passed": 17,
+    "failed": 0,
+    "native_service_cases": 8,
+    "native_driver_cases": 9
+  },
+  "test_mode": "fake process/service/transport with actual pinned live_phase and synthetic Emotion Engine state writes",
+  "live_server_checked": false,
+  "live_inference_executed": false,
+  "restart_executed": false,
+  "production_configuration_modified": false,
+  "ollama_retested": false,
+  "original_weights_match": null,
+  "runtime_limits": {
+    "inference_calls": 16,
+    "per_request_seconds": 120,
+    "request_phase_total_seconds": 600,
+    "preflight_max_tokens": 32,
+    "live_max_tokens": 256
+  },
+  "limitations": [
+    "Native service port, readiness, runtime model and API version must be observed on the user host.",
+    "The 63 core checks are prior results; cached retrieval receipts are replayed.",
+    "Native runtime alias is not a verified cross-backend weight digest.",
+    "A client deadline is not a server-side root-cause diagnosis."
+  ],
+  "files": {
+    "qwen_resume.py": {
+      "sha256": "c4d304f2750e25fd9a394ed6bc8819a7efb4d7563709e893f9bd38c6d7d39efe",
+      "bytes": 29524
+    },
+    "native_qwen_service.py": {
+      "sha256": "f6dccd4536b0acd33309d66065456c979d98605c03868878965293eb2b98007d",
+      "bytes": 26310
+    },
+    "native_qwen_resume.py": {
+      "sha256": "949f8426fe7184e109aa6b4d41cc722cd3243f28c2e5902afa305019d2824932",
+      "bytes": 16109
+    },
+    "native_qwen_payload.json": {
+      "sha256": "88e5fcb7d583af42bacb0b007d004c3ed78eeef89b03725610d1d6e17b01a9ee",
+      "bytes": 76502
+    },
+    "test_native_qwen_service.py": {
+      "sha256": "4e5271ebf45b6ddea700afa9d7b7742c945b420c18d2e2fe927637e30af1204b",
+      "bytes": 11484
+    },
+    "test_native_qwen_resume.py": {
+      "sha256": "52b095fc0d852c5635415f1560a7dfb972cc9261a1f7ea6c95475f9c23a79e4c",
+      "bytes": 10600
+    },
+    "NATIVE_QWEN_RESUME.md": {
+      "sha256": "44d50ce073c81f2d0a559b2004ebf99d6e4ba7c03bec16201519ebbc21b5d6b9",
+      "bytes": 5747
+    }
+  },
+  "api_reference": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md"
+}
