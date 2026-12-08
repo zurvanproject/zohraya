@@ -1,0 +1,32 @@
+{
+  "schema": "nasuraya-qwen-resume-validation/1",
+  "tested_at_utc": "2026-12-08T19:39:05.470323+00:00",
+  "passed": 16,
+  "total": 16,
+  "layout": "published package, without nested payload directory",
+  "transport": "explicit unit-test fakes, no live model inference",
+  "actual_emotion_adapter_executed": true,
+  "live_qwen_inference_executed": false,
+  "original_payload_commit": "f6147645cb955fbf11b08e8b649e9868b25ad79d",
+  "server_observation": {
+    "evidence": "user-provided screenshot, original full server report not received",
+    "core_passed": 63,
+    "core_total": 63,
+    "qwen_status": "failed_or_incomplete",
+    "first_error": "TimeoutError: timed out"
+  },
+  "files": {
+    "qwen_resume.py": {
+      "bytes": 29524,
+      "sha256": "c4d304f2750e25fd9a394ed6bc8819a7efb4d7563709e893f9bd38c6d7d39efe"
+    },
+    "test_qwen_resume.py": {
+      "bytes": 18039,
+      "sha256": "32f4b8d40af5ff6fbcf9bf20b6e2c008400e534e10509c889e1b233f6cab9f6f"
+    },
+    "QWEN_RESUME.md": {
+      "bytes": 5455,
+      "sha256": "af77d66f8c213371dce7b817e039fdfee30a83e6543a52d968d6fd2ce0e7e492"
+    }
+  }
+}
