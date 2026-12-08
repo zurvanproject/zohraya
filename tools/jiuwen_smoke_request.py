@@ -1,43 +1,55 @@
-"""Fixed request adapter; never execute user-supplied shell or arguments."""
+"""Fixed local socket client: no sudo, shell, or caller-controlled input."""
 import json
-import pathlib
 import re
-import subprocess
+import socket
 import sys
+import time
 
-RESULT = pathlib.Path("/var/lib/nasuraya-jiuwen/result.json")
+SOCKET = "/run/nasuraya-jiuwen-smoke.sock"
+
+def request(path=SOCKET):
+    deadline = time.monotonic() + 80
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as conn:
+        conn.settimeout(5)
+        conn.connect(path)
+        conn.shutdown(socket.SHUT_WR)
+        raw = bytearray()
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("receipt_timeout")
+            conn.settimeout(remaining)
+            chunk = conn.recv(4097 - len(raw))
+            if not chunk:
+                break
+            raw.extend(chunk)
+            if len(raw) > 4096:
+                raise ValueError("receipt_size")
+    obj = json.loads(raw)
+    if not isinstance(obj, dict) or obj.get("schema") != "jiuwen-smoke/1":
+        raise ValueError("receipt_schema")
+    if obj.get("state") == "completed":
+        if set(obj) != {"schema", "state", "version", "runs", "retrieval", "isolation"} or type(obj["runs"]) is not int or obj["runs"] != 3:
+            raise ValueError("receipt_fields")
+        if obj["version"] != "0.2.2":
+            raise ValueError("version")
+        if any(type(obj[k]) is not int or not 0 <= obj[k] <= 3 for k in ("retrieval", "isolation")):
+            raise ValueError("counts")
+    elif obj.get("state") == "error":
+        if set(obj) != {"schema", "state", "error_type"} or not isinstance(obj["error_type"], str) or not re.fullmatch(r"[A-Za-z0-9_]{1,64}", obj["error_type"]):
+            raise ValueError("error_fields")
+    else:
+        raise ValueError("state")
+    return obj
 
 def main():
     try:
-        p = subprocess.run(["/usr/bin/sudo","-n","/usr/bin/systemctl","start","nasuraya-jiuwen-smoke.service"],
-                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                           timeout=90, check=False)
-        if p.returncode:
-            raise RuntimeError("worker_start_failed")
-        with RESULT.open("rb") as f:
-            raw = f.read(4097)
-        if len(raw)>4096:
-            raise ValueError("receipt_size")
-        obj = json.loads(raw)
-        if obj.get("schema")!="jiuwen-smoke/1":
-            raise ValueError("receipt_schema")
-        if obj.get("state")=="completed":
-            if set(obj)!={"schema","state","version","runs","retrieval","isolation"} or obj["runs"]!=3:
-                raise ValueError("receipt_fields")
-            if not isinstance(obj["version"],str) or not re.fullmatch(r"[0-9A-Za-z.+-]{1,48}",obj["version"]):
-                raise ValueError("version")
-            if any(type(obj[k]) is not int or not 0<=obj[k]<=3 for k in ("retrieval","isolation")):
-                raise ValueError("counts")
-        elif obj.get("state")=="error":
-            if set(obj)!={"schema","state","error_type"} or not isinstance(obj["error_type"],str) or not re.fullmatch(r"[A-Za-z0-9_]{1,64}",obj["error_type"]):
-                raise ValueError("error_fields")
-        else:
-            raise ValueError("state")
+        obj = request()
         print(json.dumps(obj))
-        return int(obj["state"]!="completed" or obj.get("retrieval")!=3 or obj.get("isolation")!=3)
+        return int(obj["state"] != "completed" or obj.get("retrieval") != 3 or obj.get("isolation") != 3)
     except Exception as exc:
-        print(json.dumps({"schema":"jiuwen-smoke/1","state":"unavailable","error_type":type(exc).__name__}))
+        print(json.dumps({"schema":"jiuwen-smoke/1", "state":"unavailable", "error_type":type(exc).__name__}))
         return 1
 
-if __name__=="__main__":
+if __name__ == "__main__":
     sys.exit(main())
