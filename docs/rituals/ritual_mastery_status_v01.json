@@ -1,6 +1,6 @@
 {
   "schema": "nasuraya-ritual-mastery-gate/0.1",
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "current_focus": "four-direction-guardians",
   "next_new_ritual_allowed": false,
   "learning_mode": "owner-authorized Four Guardians second learning track; retain Wuji as unmastered review track",
@@ -74,12 +74,13 @@
         "independent_recall": false,
         "real_time_delay": false
       },
-      "completed_three_pass_textual_sessions": 27,
+      "completed_three_pass_textual_sessions": 28,
       "latest_session": {
-        "date": "2026-12-09",
-        "report": "docs/rituals/NASURAYA_FOUR_GUARDIANS_SESSION_2026-12-09_R26_FA.md",
-        "report_commit": "48805003b3b8bd3ee09461b07af92c7a6cf81ecb",
-        "prelookup_commit": "d0c081878af171a37155e64e4f50d693f0a7c6c6",
+        "date": "2026-12-10",
+        "report": "docs/rituals/NASURAYA_FOUR_GUARDIANS_SESSION_2026-12-10_R27_FA.md",
+        "report_commit": "9b6b9eeb66af52b598dda5ee9fd9b3961a02e14a",
+        "prelookup_commit": "130aeb58539b194c9d08d55380fbd0f6f45f8ebc",
+        "prelookup_record": "docs/rituals/four_guardians_pre_recall_2026-12-10_R27.json",
         "prekey_trap_attempt_commit": null,
         "full_passes_completed": 3,
         "passes_evidence": [
@@ -92,23 +93,25 @@
         "trap_audit": "12/12 source-assisted corrections after key exposure; independent score null",
         "independent_trap_score": null,
         "original_pdf_text_checked": true,
-        "original_pdf_visual_checked_this_session": false,
-        "original_pdf_sha256_recomputed": false,
+        "original_pdf_visual_checked_this_session": true,
+        "original_pdf_sha256_recomputed": true,
+        "original_pdf_sha256": "9c974f38698a78b26a43566d132af1221f8ac2c111bdda880cae3a6cef80fc2e",
         "recall_mode": "CONTEXT_ASSISTED_PRELOOKUP_AND_SAME_SESSION_SOURCE_EXPOSED",
         "independent_assessor": false,
         "independent_delayed_recall": false,
         "textual_mastery": false,
         "session_complete_under_three_pass_rule": true,
         "synthetic_reward_pulse_experiment_executed": false,
-        "wuji_status_review_only": false,
-        "wuji_new_passes": 3,
+        "wuji_status_review_only": true,
+        "wuji_new_passes": 0,
         "prelookup_figure_names": "4/4",
         "prelookup_prose_names": "4/4",
         "prelookup_personal_names_omitted": 0,
         "prelookup_animal_symbols_omitted": 0,
         "prelookup_source_specificity_omissions": [
-          "four station actions",
-          "center end of study unit only"
+          "east pause",
+          "south/west/north actions",
+          "explicit no fifth guardian"
         ],
         "supplemental_independent_score": null,
         "supplementary_action_scope_pilot": {
@@ -121,8 +124,7 @@
             "6/6"
           ],
           "independent_score": null
-        },
-        "prelookup_record": "docs/rituals/four_guardians_precheck_2026-12-09_R26.md"
+        }
       },
       "latest_coverage_audit": "docs/rituals/four_guardians_coverage_audit_2026-11-30_R17.json"
     }
@@ -142,12 +144,12 @@
     "scheduled_runs_created": false,
     "model_weights_changed": false,
     "body_learning_proven": false,
-    "session_run_type": "status bookkeeping for separately recorded R26 textual session; not embodied learning",
+    "session_run_type": "status bookkeeping for separately recorded R27 textual session; not embodied learning",
     "latest_followup_counts_as_new_delayed_session": false,
     "latest_followup_type": "context-assisted retrieval and correction",
-    "latest_four_guardians_rehearsal_type": "2026-12-09: 3 full textual passes, original PDF extracted text checked, images unavailable; trap key exposed; context-assisted.",
+    "latest_four_guardians_rehearsal_type": "2026-12-10: 3 full textual passes, original PDF extracted text and rendered figures checked, checksum matched; trap key exposed; context-assisted.",
     "latest_four_guardians_session_complete_under_three_pass_rule": true,
-    "latest_four_guardians_session_date": "2026-12-09",
+    "latest_four_guardians_session_date": "2026-12-10",
     "latest_four_guardians_delayed_recall_verified": false,
     "latest_wuji_review_type": "2026-12-09: 3 full textual passes against project notes, no independent or original-source credit"
   },
