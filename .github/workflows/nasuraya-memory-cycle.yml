@@ -42,6 +42,8 @@ jobs:
           python -B -m unittest examples.dios_nous.test_cognition examples.dios_nous.test_integration_work examples.dios_nous.test_dissent tadash_awake.test_wake -v
       - name: Executed integration and cold-process recovery
         run: python -B -m unittest discover -s tests -p test_nasu_integration_rehearsal.py -v
+      - name: Verify canon provenance, read-only Moltbook transport and DIOS body feedback
+        run: python -B -m unittest discover -s tests -p test_nasu_three_links.py -v
       - name: Rehearse then recover in separate interpreters
         run: |
           python -B -m tools.nasu_integration_rehearsal --output "$RUNNER_TEMP/nasu-memory-cycle" > "$RUNNER_TEMP/nasu-rehearsal.json"
