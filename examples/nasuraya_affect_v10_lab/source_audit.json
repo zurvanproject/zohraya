@@ -1,0 +1,402 @@
+[
+  {
+    "definitions": [],
+    "imports": [],
+    "lines": 67,
+    "path": "examples/nasuraya_affect_v9_lab/BASELINE_V8_REPORT_FA.md",
+    "sha": "1ecdda38fe8883e9f0e82b09168248fe9d680587"
+  },
+  {
+    "definitions": [],
+    "imports": [],
+    "lines": 39,
+    "path": "examples/nasuraya_affect_v9_lab/HANDOFF_FA.md",
+    "sha": "2c06d838b16153aaaf3a83b190c3f182a582d5bd"
+  },
+  {
+    "definitions": [],
+    "imports": [],
+    "lines": 9,
+    "path": "examples/nasuraya_affect_v9_lab/INTEGRATION_TEST_LOG.txt",
+    "sha": "f7698293b3c1b1820efec1ca9afd6a456e09f6aa"
+  },
+  {
+    "definitions": [],
+    "imports": [],
+    "lines": 4,
+    "path": "examples/nasuraya_affect_v9_lab/REGRESSION_LOG.txt",
+    "sha": "9233979e67a45693317a5ecd3c689b015ebbaea1"
+  },
+  {
+    "definitions": [],
+    "imports": [],
+    "lines": 90,
+    "path": "examples/nasuraya_affect_v9_lab/RESEARCH_REPORT_FA.md",
+    "sha": "6ebe454436f1b0d995ff679ed921a4bd3a37c7da"
+  },
+  {
+    "definitions": [],
+    "imports": [],
+    "lines": 91,
+    "path": "examples/nasuraya_affect_v9_lab/SEMANTIC_INDEX_REPORT_FA.md",
+    "sha": "d88886813798487b7c39a33220cd24866f6cccf9"
+  },
+  {
+    "definitions": [],
+    "imports": [],
+    "lines": 578,
+    "path": "examples/nasuraya_affect_v9_lab/V9_BENCHMARK_SUMMARY.json",
+    "sha": "5e56a4b74bdb8749654d45ac8ab0ba012b1e83b9"
+  },
+  {
+    "definitions": [
+      "context"
+    ],
+    "imports": [
+      "import argparse",
+      "import hashlib",
+      "import json",
+      "from pathlib import Path",
+      "import sqlite3"
+    ],
+    "lines": 41,
+    "path": "examples/nasuraya_affect_v9_lab/affective_integration.py",
+    "sha": "33db4284b5928bf0722f07a887934c2edcf12c28"
+  },
+  {
+    "definitions": [
+      "metric",
+      "aggregate",
+      "one",
+      "main"
+    ],
+    "imports": [
+      "import argparse, json, tempfile, hashlib, random",
+      "from pathlib import Path",
+      "from semantic_index import ROOT, BLOB, load_atlas, build, connect, get, related, search, stats"
+    ],
+    "lines": 107,
+    "path": "examples/nasuraya_affect_v9_lab/atlas_benchmark.py",
+    "sha": "7f0f8b10430539e7609c331e18cc5becbbbe01c1"
+  },
+  {
+    "definitions": [
+      "unit",
+      "clip",
+      "mix",
+      "Signal",
+      "Frame",
+      "State",
+      "Engine"
+    ],
+    "imports": [
+      "from dataclasses import dataclass, asdict, field",
+      "import math",
+      "from copy import deepcopy"
+    ],
+    "lines": 104,
+    "path": "examples/nasuraya_affect_v9_lab/baseline_v3.py",
+    "sha": "1c3043d09af78db55c7b81c17961a04c63867963"
+  },
+  {
+    "definitions": [
+      "fit_reference",
+      "validated",
+      "Engine"
+    ],
+    "imports": [
+      "from dataclasses import replace",
+      "from copy import deepcopy",
+      "from math import sqrt",
+      "from baseline_v3 import Engine as V3, Frame, Signal, CHANNELS, SCALARS, unit"
+    ],
+    "lines": 95,
+    "path": "examples/nasuraya_affect_v9_lab/baseline_v4.py",
+    "sha": "1bc2d3770c4e579c0608517b36910e15975d44f8"
+  },
+  {
+    "definitions": [
+      "unpack",
+      "check_reference",
+      "Engine"
+    ],
+    "imports": [
+      "from copy import deepcopy",
+      "from dataclasses import asdict, replace",
+      "from baseline_v4 import Engine as V4, fit_reference, validated, DEFAULT_GROUPS",
+      "from baseline_v3 import Frame, Signal, CHANNELS, SCALARS, unit"
+    ],
+    "lines": 127,
+    "path": "examples/nasuraya_affect_v9_lab/baseline_v5.py",
+    "sha": "6b2defd9cae39a03f0ff1e3b057a692e6b74b7d4"
+  },
+  {
+    "definitions": [
+      "Reference",
+      "check_refs",
+      "quorum",
+      "Engine"
+    ],
+    "imports": [
+      "from dataclasses import dataclass, asdict, replace",
+      "from copy import deepcopy",
+      "from statistics import median",
+      "from itertools import combinations",
+      "from baseline_v5 import Engine as V5, unpack, MAX_EVENTS, MAX_REVISIONS",
+      "from baseline_v4 import DEFAULT_GROUPS",
+      "from baseline_v3 import Frame, Signal, CONTEXTS, unit"
+    ],
+    "lines": 135,
+    "path": "examples/nasuraya_affect_v9_lab/baseline_v6.py",
+    "sha": "44a437e5a3885f824496c0e30e4fbdd59b0679d2"
+  },
+  {
+    "definitions": [
+      "ReplayV6",
+      "PreferenceBank",
+      "Engine"
+    ],
+    "imports": [
+      "from copy import deepcopy",
+      "from statistics import median",
+      "from baseline_v6 import Engine as V6, Reference, Frame, Signal, CONTEXTS",
+      "from baseline_v5 import MAX_EVENTS, unpack"
+    ],
+    "lines": 114,
+    "path": "examples/nasuraya_affect_v9_lab/baseline_v7.py",
+    "sha": "8a445627dbecd64df3e80aefdf3b739e56906338"
+  },
+  {
+    "definitions": [
+      "check_group",
+      "PreferenceBank",
+      "Engine"
+    ],
+    "imports": [
+      "from copy import deepcopy",
+      "from statistics import median",
+      "import re, json",
+      "from baseline_v7 import ReplayV6",
+      "from baseline_v6 import CONTEXTS",
+      "from baseline_v5 import MAX_EVENTS, unpack"
+    ],
+    "lines": 133,
+    "path": "examples/nasuraya_affect_v9_lab/baseline_v8.py",
+    "sha": "f3a6a0e2f8b9f5715fc1932a3320cce7a38059b2"
+  },
+  {
+    "definitions": [
+      "plans",
+      "run",
+      "main"
+    ],
+    "imports": [
+      "import json, random, statistics as st",
+      "from pathlib import Path",
+      "from benchmark_v6 import fit, frame, anchors, SEEDS",
+      "from benchmark_v8 import REGIMES as OLD, plans as old_plans, origin",
+      "from baseline_v8 import Engine as V8",
+      "from pleasure_engine import Engine as V9"
+    ],
+    "lines": 80,
+    "path": "examples/nasuraya_affect_v9_lab/benchmark.py",
+    "sha": "8c569cf6c5ec07a4a657549225a796f642dedf82"
+  },
+  {
+    "definitions": [
+      "clip",
+      "fit",
+      "frame",
+      "anchors",
+      "dataset",
+      "score",
+      "transfer",
+      "main"
+    ],
+    "imports": [
+      "import json, random, statistics",
+      "from pathlib import Path",
+      "from baseline_v4 import fit_reference",
+      "from baseline_v5 import Engine as V5",
+      "from baseline_v6 import Engine as V6, Reference, Frame, Signal, quorum"
+    ],
+    "lines": 67,
+    "path": "examples/nasuraya_affect_v9_lab/benchmark_v6.py",
+    "sha": "3443d281ce78b835a23d82d520aeba5f1a285a90"
+  },
+  {
+    "definitions": [
+      "plans",
+      "run",
+      "main"
+    ],
+    "imports": [
+      "import json, random, statistics",
+      "from pathlib import Path",
+      "from baseline_v6 import Engine as V6",
+      "from baseline_v7 import Engine as V7",
+      "from benchmark_v6 import fit, frame, anchors, SEEDS"
+    ],
+    "lines": 50,
+    "path": "examples/nasuraya_affect_v9_lab/benchmark_v7.py",
+    "sha": "e1cfdd19282b9149f12a6eef9186a014166efa69"
+  },
+  {
+    "definitions": [
+      "plans",
+      "origin",
+      "run",
+      "main"
+    ],
+    "imports": [
+      "import json, random, statistics",
+      "from pathlib import Path",
+      "from baseline_v7 import Engine as V7",
+      "from baseline_v8 import Engine as V8",
+      "from benchmark_v6 import fit, frame, anchors, SEEDS",
+      "from benchmark_v7 import REGIMES as OLD_REGIMES, plans as old_plans"
+    ],
+    "lines": 53,
+    "path": "examples/nasuraya_affect_v9_lab/benchmark_v8.py",
+    "sha": "3dda36ae32898286a406e7b62ed15f9945630401"
+  },
+  {
+    "definitions": [
+      "trace_vector",
+      "dependency",
+      "PreferenceBank",
+      "Engine"
+    ],
+    "imports": [
+      "from copy import deepcopy",
+      "from statistics import median, mean",
+      "from math import sqrt",
+      "from baseline_v8 import Engine as V8, PreferenceBank as Bank8",
+      "from baseline_v6 import CONTEXTS",
+      "from baseline_v3 import clip"
+    ],
+    "lines": 176,
+    "path": "examples/nasuraya_affect_v9_lab/pleasure_engine.py",
+    "sha": "1b7a7e3fb89b9f8c2a39d35cc864bde888322ff4"
+  },
+  {
+    "definitions": [
+      "documentary_context",
+      "LabWorkspace"
+    ],
+    "imports": [
+      "from copy import deepcopy",
+      "from pathlib import Path",
+      "import hashlib",
+      "import json",
+      "from pleasure_engine import Engine",
+      "from baseline_v3 import Frame, SCALARS",
+      "from semantic_index import BLOB, COMMIT, connect, get, related"
+    ],
+    "lines": 95,
+    "path": "examples/nasuraya_affect_v9_lab/research_integration.py",
+    "sha": "667c14f19a40b2b716c15d4f9c30d63ade8f6a82"
+  },
+  {
+    "definitions": [
+      "norm",
+      "tokens",
+      "dump",
+      "load_atlas",
+      "build",
+      "connect",
+      "get",
+      "related",
+      "search",
+      "stats",
+      "export",
+      "main"
+    ],
+    "imports": [
+      "import argparse, hashlib, json, re, sqlite3, unicodedata",
+      "from pathlib import Path",
+      "from collections import Counter"
+    ],
+    "lines": 171,
+    "path": "examples/nasuraya_affect_v9_lab/semantic_index.py",
+    "sha": "66b732ffddce085a5a71090e61874ae8bf06b87c"
+  },
+  {
+    "definitions": [
+      "Tests"
+    ],
+    "imports": [
+      "import json, unittest, random",
+      "from dataclasses import replace",
+      "from baseline_v6 import Engine, Reference, quorum",
+      "from benchmark_v6 import SEEDS, fit, frame, anchors, transfer"
+    ],
+    "lines": 57,
+    "path": "examples/nasuraya_affect_v9_lab/test_baseline_v6.py",
+    "sha": "50b0dd6c9fbc366f61345af6101e99b121857267"
+  },
+  {
+    "definitions": [
+      "Tests"
+    ],
+    "imports": [
+      "import json, unittest, random",
+      "from dataclasses import replace",
+      "from benchmark_v6 import SEEDS, fit, frame, anchors",
+      "from baseline_v7 import Engine",
+      "from benchmark_v7 import run"
+    ],
+    "lines": 95,
+    "path": "examples/nasuraya_affect_v9_lab/test_baseline_v7.py",
+    "sha": "8bcc2b3a41122fde1ff54b99e925492ccd03bbe0"
+  },
+  {
+    "definitions": [
+      "Tests"
+    ],
+    "imports": [
+      "import json, unittest",
+      "from benchmark_v6 import SEEDS, fit, frame, anchors",
+      "from baseline_v8 import Engine",
+      "from benchmark_v8 import run, REGIMES",
+      "from baseline_v7 import Engine as V7"
+    ],
+    "lines": 106,
+    "path": "examples/nasuraya_affect_v9_lab/test_baseline_v8.py",
+    "sha": "1de18e8627c81c3a810727367e70878bbd0b9000"
+  },
+  {
+    "definitions": [
+      "Tests"
+    ],
+    "imports": [
+      "import json, unittest",
+      "from benchmark_v6 import fit, frame, anchors, SEEDS",
+      "from benchmark import run, REGIMES",
+      "from pleasure_engine import Engine, PreferenceBank, dependency",
+      "from baseline_v8 import Engine as V8"
+    ],
+    "lines": 105,
+    "path": "examples/nasuraya_affect_v9_lab/test_pleasure_engine.py",
+    "sha": "a31b29083db0234004d3d4344b5c63cd8b7462f7"
+  },
+  {
+    "definitions": [
+      "IntegrationTests"
+    ],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "from pathlib import Path",
+      "import tempfile",
+      "import unittest",
+      "from benchmark_v6 import fit, frame, anchors, SEEDS",
+      "from pleasure_engine import Engine",
+      "from semantic_index import build, BLOB",
+      "from research_integration import LabWorkspace, documentary_context"
+    ],
+    "lines": 64,
+    "path": "examples/nasuraya_affect_v9_lab/test_research_integration.py",
+    "sha": "97944b42d78144c955ba9914a27d88094d8a57e6"
+  }
+]

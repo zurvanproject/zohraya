@@ -1,0 +1,690 @@
+{
+  "baseline": "4ed4d9e1fb23549e8565efe84eb79f2b19f17745",
+  "cases": {
+    "common_fault_including_review": {
+      "detected": {
+        "v10": 6,
+        "v10_label_only": 6,
+        "v10_no_delayed_review": 0,
+        "v9": 6
+      },
+      "final_mae": {
+        "v10": 0.5831018937641663,
+        "v10_label_only": 0.5831018937641663,
+        "v10_no_delayed_review": 0.0034421611215795975,
+        "v9": 0.6012925300755227
+      },
+      "first_detection_episodes": {
+        "v10": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "v10_label_only": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "v10_no_delayed_review": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v9": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "dependent_review": {
+      "detected": {
+        "v10": 0,
+        "v10_label_only": 6,
+        "v10_no_delayed_review": 0,
+        "v9": 6
+      },
+      "final_mae": {
+        "v10": 0.0034421611215795975,
+        "v10_label_only": 0.5831018937641663,
+        "v10_no_delayed_review": 0.0034421611215795975,
+        "v9": 0.6012925300755227
+      },
+      "first_detection_episodes": {
+        "v10": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_label_only": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "v10_no_delayed_review": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v9": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "gradual_change": {
+      "detected": {
+        "v10": 6,
+        "v10_label_only": 6,
+        "v10_no_delayed_review": 6,
+        "v9": 6
+      },
+      "final_mae": {
+        "v10": 0.03711766107776098,
+        "v10_label_only": 0.03711766107776098,
+        "v10_no_delayed_review": 0.03711766107776098,
+        "v9": 0.04396783428936953
+      },
+      "first_detection_episodes": {
+        "v10": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "v10_label_only": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "v10_no_delayed_review": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "v9": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ]
+      }
+    },
+    "independent_same_wave": {
+      "detected": {
+        "v10": 6,
+        "v10_label_only": 6,
+        "v10_no_delayed_review": 0,
+        "v9": 0
+      },
+      "final_mae": {
+        "v10": 0.014751298142689967,
+        "v10_label_only": 0.014751298142689967,
+        "v10_no_delayed_review": 0.5975962177862535,
+        "v9": 0.5979018051007777
+      },
+      "first_detection_episodes": {
+        "v10": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "v10_label_only": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "v10_no_delayed_review": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v9": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "known_duplicate_different_wave": {
+      "detected": {
+        "v10": 0,
+        "v10_label_only": 0,
+        "v10_no_delayed_review": 0,
+        "v9": 6
+      },
+      "final_mae": {
+        "v10": 0.0034421611215795975,
+        "v10_label_only": 0.0034421611215795975,
+        "v10_no_delayed_review": 0.0034421611215795975,
+        "v9": 0.6012925300755227
+      },
+      "first_detection_episodes": {
+        "v10": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_label_only": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_no_delayed_review": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v9": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "missing_reference": {
+      "detected": {
+        "v10": 0,
+        "v10_label_only": 0,
+        "v10_no_delayed_review": 0,
+        "v9": 0
+      },
+      "final_mae": {
+        "v10": 0.0034421611215795975,
+        "v10_label_only": 0.0034421611215795975,
+        "v10_no_delayed_review": 0.0034421611215795975,
+        "v9": 0.003074096077305614
+      },
+      "first_detection_episodes": {
+        "v10": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_label_only": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_no_delayed_review": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v9": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "paired_short_sustained": {
+      "detected": {
+        "v10": 6,
+        "v10_label_only": 6,
+        "v10_no_delayed_review": 0,
+        "v9": 6
+      },
+      "final_mae": {
+        "v10": 0.017567002684233047,
+        "v10_label_only": 0.017567002684233047,
+        "v10_no_delayed_review": 0.5975962177862535,
+        "v9": 0.0018086956912290082
+      },
+      "first_detection_episodes": {
+        "v10": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "v10_label_only": [
+          18,
+          18,
+          18,
+          18,
+          18,
+          18
+        ],
+        "v10_no_delayed_review": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v9": [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ]
+      }
+    },
+    "paired_short_transient": {
+      "detected": {
+        "v10": 0,
+        "v10_label_only": 0,
+        "v10_no_delayed_review": 0,
+        "v9": 6
+      },
+      "final_mae": {
+        "v10": 0.0034421611215795975,
+        "v10_label_only": 0.0034421611215795975,
+        "v10_no_delayed_review": 0.0034421611215795975,
+        "v9": 0.0018648104247863118
+      },
+      "first_detection_episodes": {
+        "v10": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_label_only": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_no_delayed_review": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v9": [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ]
+      }
+    },
+    "shared_decoder_similar": {
+      "detected": {
+        "v10": 0,
+        "v10_label_only": 0,
+        "v10_no_delayed_review": 0,
+        "v9": 0
+      },
+      "final_mae": {
+        "v10": 0.0034421611215795975,
+        "v10_label_only": 0.0034421611215795975,
+        "v10_no_delayed_review": 0.0034421611215795975,
+        "v9": 0.003074096077305614
+      },
+      "first_detection_episodes": {
+        "v10": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_label_only": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_no_delayed_review": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v9": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "stop_mid_episode": {
+      "detected": {
+        "v10": 0,
+        "v10_label_only": 0,
+        "v10_no_delayed_review": 0,
+        "v9": 0
+      },
+      "final_mae": {
+        "v10": 0.0034421611215795975,
+        "v10_label_only": 0.0034421611215795975,
+        "v10_no_delayed_review": 0.0034421611215795975,
+        "v9": 0.003074096077305614
+      },
+      "first_detection_episodes": {
+        "v10": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_label_only": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_no_delayed_review": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v9": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "unknown_origin": {
+      "detected": {
+        "v10": 0,
+        "v10_label_only": 0,
+        "v10_no_delayed_review": 0,
+        "v9": 6
+      },
+      "final_mae": {
+        "v10": 0.0034421611215795975,
+        "v10_label_only": 0.0034421611215795975,
+        "v10_no_delayed_review": 0.0034421611215795975,
+        "v9": 0.6012925300755227
+      },
+      "first_detection_episodes": {
+        "v10": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_label_only": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_no_delayed_review": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v9": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "unmodeled_common_fault": {
+      "detected": {
+        "v10": 0,
+        "v10_label_only": 6,
+        "v10_no_delayed_review": 0,
+        "v9": 6
+      },
+      "final_mae": {
+        "v10": 0.0034421611215795975,
+        "v10_label_only": 0.5831018937641663,
+        "v10_no_delayed_review": 0.0034421611215795975,
+        "v9": 0.6012925300755227
+      },
+      "first_detection_episodes": {
+        "v10": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v10_label_only": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "v10_no_delayed_review": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "v9": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  },
+  "continuity_and_gain": {
+    "median_clean_gain": 0.6620689655172414,
+    "median_noisy_gain": 0.5043782837127847,
+    "pairs": 6,
+    "seeds": [
+      5701,
+      5861,
+      6037,
+      6203,
+      6389,
+      6563
+    ]
+  },
+  "development": [
+    117,
+    243,
+    397
+  ],
+  "earlier_iteration_before_review": {
+    "current_fix_seeds_disjoint": true,
+    "fault_false_updates": 6,
+    "heldout_seeds_then": [
+      1811,
+      1949,
+      2081,
+      2237,
+      2383,
+      2539
+    ],
+    "meaning": "first V10 prototype treated delayed review label as enough",
+    "runs": 6
+  },
+  "heldout": [
+    4801,
+    4931,
+    5077,
+    5227,
+    5399,
+    5527
+  ],
+  "native": {
+    "cases": [
+      "healthy",
+      "stopped",
+      "stale",
+      "missing",
+      "broadcast_off",
+      "decision_veto",
+      "invalid_routes"
+    ],
+    "counts_per_condition": {
+      "broadcast_off": 6,
+      "decision_veto": 6,
+      "healthy": 6,
+      "invalid_routes": 6,
+      "missing": 6,
+      "stale": 6,
+      "stopped": 6
+    },
+    "jiuwen_native": {
+      "status": "not_requested"
+    },
+    "memory_backend": "sqlite_contract_emulator_not_jiuwen_sdk",
+    "physical_owner_is_fixture": true,
+    "scope": "offline; real pinned native modules, synthetic V06 owner",
+    "sdk_cold_recovery": {
+      "bounded_list_fallback": 6,
+      "native_exact_get_after_restart": 6,
+      "native_search_after_restart": 0,
+      "native_version": "0.2.0b1",
+      "scope": "cold subprocess, temporary SQLite, no runtime or private data"
+    },
+    "sdk_run": {
+      "all_native_roundtrips_isolation_and_revision_assertions_passed": true,
+      "backend": "jiuwen_memory_native_offline",
+      "runs": 18,
+      "scope": "synthetic, no raw telemetry, no network, in-process SDK, no persistent SDK restart guarantee",
+      "seeds": [
+        6701,
+        6907,
+        7103,
+        7309,
+        7537,
+        7741
+      ],
+      "software": "0.2.0b1"
+    },
+    "seeds": [
+      3011,
+      3229,
+      3491,
+      3803,
+      4001,
+      4231
+    ],
+    "total_runs": 42
+  },
+  "published_metrics": [
+    "detection below .45",
+    "final absolute error",
+    "delay in episodes",
+    "scope partition",
+    "native action execution always false"
+  ],
+  "scope": "fully synthetic, no authority or subjective claim",
+  "v9_baseline_rerun": {
+    "atlas_three_rebuilds_identical": true,
+    "unittest_methods": 63
+  }
+}

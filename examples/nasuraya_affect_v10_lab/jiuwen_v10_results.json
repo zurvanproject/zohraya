@@ -1,0 +1,1295 @@
+{
+  "all_native_roundtrips_isolation_and_revision_assertions_passed": true,
+  "backend": "jiuwen_memory_native_offline",
+  "rows": [
+    {
+      "authority": false,
+      "case": "healthy",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 18,
+          "visible": true
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 6701
+    },
+    {
+      "authority": false,
+      "case": "stopped",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": false,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "closed_by_gate",
+          "native_selected": null,
+          "native_sensor_count": 18,
+          "visible": false
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 6701
+    },
+    {
+      "authority": false,
+      "case": "stale",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": false,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "closed_by_gate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 18,
+          "visible": false
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 6701
+    },
+    {
+      "authority": false,
+      "case": "healthy",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 18,
+          "visible": true
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 6907
+    },
+    {
+      "authority": false,
+      "case": "stopped",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": false,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "closed_by_gate",
+          "native_selected": null,
+          "native_sensor_count": 18,
+          "visible": false
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 6907
+    },
+    {
+      "authority": false,
+      "case": "stale",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": false,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "closed_by_gate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 18,
+          "visible": false
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 6907
+    },
+    {
+      "authority": false,
+      "case": "healthy",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 18,
+          "visible": true
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 7103
+    },
+    {
+      "authority": false,
+      "case": "stopped",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": false,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "closed_by_gate",
+          "native_selected": null,
+          "native_sensor_count": 18,
+          "visible": false
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 7103
+    },
+    {
+      "authority": false,
+      "case": "stale",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": false,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "closed_by_gate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 18,
+          "visible": false
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 7103
+    },
+    {
+      "authority": false,
+      "case": "healthy",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 18,
+          "visible": true
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 7309
+    },
+    {
+      "authority": false,
+      "case": "stopped",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": false,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "closed_by_gate",
+          "native_selected": null,
+          "native_sensor_count": 18,
+          "visible": false
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 7309
+    },
+    {
+      "authority": false,
+      "case": "stale",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": false,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "closed_by_gate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 18,
+          "visible": false
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 7309
+    },
+    {
+      "authority": false,
+      "case": "healthy",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 18,
+          "visible": true
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 7537
+    },
+    {
+      "authority": false,
+      "case": "stopped",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": false,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "closed_by_gate",
+          "native_selected": null,
+          "native_sensor_count": 18,
+          "visible": false
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 7537
+    },
+    {
+      "authority": false,
+      "case": "stale",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": false,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "closed_by_gate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 18,
+          "visible": false
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 7537
+    },
+    {
+      "authority": false,
+      "case": "healthy",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 18,
+          "visible": true
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 7741
+    },
+    {
+      "authority": false,
+      "case": "stopped",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": false,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "closed_by_gate",
+          "native_selected": null,
+          "native_sensor_count": 18,
+          "visible": false
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 7741
+    },
+    {
+      "authority": false,
+      "case": "stale",
+      "native_jiuwen_used": true,
+      "native_sensor_ticks": 18,
+      "native_workspace_ticks": 18,
+      "readings": [
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 1,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 3,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 2,
+          "learning_status": "warming_up",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 6,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 3,
+          "learning_status": "prior_established",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 9,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 4,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 12,
+          "visible": true
+        },
+        {
+          "accepted": true,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 5,
+          "learning_status": "matches_stable_estimate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 15,
+          "visible": true
+        },
+        {
+          "accepted": false,
+          "actual_packet_count": 1,
+          "authorization": false,
+          "episode": 6,
+          "learning_status": "closed_by_gate",
+          "native_selected": "diagnostic-wait",
+          "native_sensor_count": 18,
+          "visible": false
+        }
+      ],
+      "scoped_memory_restored": true,
+      "seed": 7741
+    }
+  ],
+  "runs": 18,
+  "scope": "synthetic, no raw telemetry, no network, in-process SDK, no persistent SDK restart guarantee",
+  "seeds": [
+    6701,
+    6907,
+    7103,
+    7309,
+    7537,
+    7741
+  ],
+  "software": "0.2.0b1"
+}
