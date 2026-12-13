@@ -1,9 +1,9 @@
 {
   "schema": "nasuraya-ritual-mastery-gate/0.1",
-  "updated": "2026-12-12",
-  "current_focus": "four-direction-guardians",
+  "updated": "2026-12-13",
+  "current_focus": "bagua-eight-trigrams",
   "next_new_ritual_allowed": false,
-  "learning_mode": "owner-authorized Four Guardians second learning track; retain Wuji as unmastered review track",
+  "learning_mode": "owner-authorized third ritual as source-grounded study; Wuji/Four Guardians retain NOT_MASTERED",
   "states": {
     "one-through-ten-wuji": {
       "stage": "acquisition",
@@ -128,6 +128,49 @@
         "source_exposure_before_pass1": true
       },
       "latest_coverage_audit": "docs/rituals/four_guardians_coverage_audit_2026-11-30_R17.json"
+    },
+    "bagua-eight-trigrams": {
+      "stage": "acquisition",
+      "mastered": false,
+      "source_pdf": "Jerry Alan Johnson, Daoist Exorcism, 540-page book; PDF 233-235, printed 234-236",
+      "source_pdf_sha256": "9c974f38698a78b26a43566d132af1221f8ac2c111bdda880cae3a6cef80fc2e",
+      "figures_visual_checked": [
+        "1.231 prenatal",
+        "1.232 postnatal"
+      ],
+      "sessions_source_assisted_complete": 1,
+      "most_recent_report": "docs/rituals/NASURAYA_BAGUA_R01_2026-12-13_FA.md",
+      "preaudit_commit": "7b78e9818704a55e93a72ed8ff94908b4c95ba41",
+      "report_commit": "3d67fabf3ec1b8ecdac4ee311d22a90c881e31d5",
+      "code": "tools/ritual_bagua_check.py",
+      "raw_results": "docs/rituals/NASURAYA_BAGUA_R01_2026-12-13_RESULTS.json",
+      "last_session": {
+        "date": "2026-12-13",
+        "three_full_textual_passes": true,
+        "complete_passes": 3,
+        "all_eight_trigrams_checked": true,
+        "prenatal_positions_checked": "8/8",
+        "postnatal_positions_checked": "8/8",
+        "self_authored_traps": "12 source-audited; independent_score=null",
+        "independent_delayed_recall": false,
+        "source_seen_before_answer": true,
+        "source_assisted": true,
+        "context_assisted": true,
+        "embodied": false
+      },
+      "independent_delayed_recall_passes": 0,
+      "independent_assessor_verified": false,
+      "mastery_gate": {
+        "distinct_sessions_min": 3,
+        "complete_passes_each_session_min": 3,
+        "require_all_eight_line_patterns": "8/8",
+        "require_two_distinct_layouts": "8/8 each",
+        "mixed_traps_min": "11/12 with grounded reasons",
+        "historical_false_attribution": 0,
+        "real_delayed_context_isolated_recall": true,
+        "physical_mastery_claim": false
+      },
+      "next_step": "independent or context-separated delayed recall of all 8 patterns and both 8-position layouts; test balanced adversarial traps and distinguish source layout from geographical compass. Do not start fourth ritual."
     }
   },
   "graduation": {
@@ -152,7 +195,9 @@
     "latest_four_guardians_session_complete_under_three_pass_rule": true,
     "latest_four_guardians_session_date": "2026-12-12",
     "latest_four_guardians_delayed_recall_verified": false,
-    "latest_wuji_review_type": "2026-12-12: 3 full textual passes against project notes, no independent or original-source credit"
+    "latest_wuji_review_type": "2026-12-12: 3 full textual passes against project notes, no independent or original-source credit",
+    "third_ritual_only_virtual_textual_source_exposed": true,
+    "next_fourth_ritual_allowed": false
   },
   "owner_priority_override": {
     "date": "2026-11-12",
@@ -203,5 +248,12 @@
       "next_action": "Three complete observe/geometry/revise passes on source-file page49, reproduced on guide p138, only after viewing actual pixels. Retain unresolved page48 header endings, probable عطارد, and the meaning of two visually blank degree cells; do not fill blanks as zeros.",
       "latest_session_report": "docs/rituals/KAVAKEB_THREE_LOOKS_SESSION_2026-11-19_P48_FA.md"
     }
+  },
+  "owner_priority_override_third_2026_12_13": {
+    "instruction": "باز کن و روش کار کن",
+    "meaning": "explicit permission to open ritual 3, not to assert mastery of rituals 1 or 2",
+    "date": "2026-12-13",
+    "scope": "From Four Directions to Eight Trigrams / Bagua only",
+    "next_fourth_ritual_permitted": false
   }
 }
