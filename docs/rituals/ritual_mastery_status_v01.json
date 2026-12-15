@@ -1,6 +1,6 @@
 {
   "schema": "nasuraya-ritual-mastery-gate/0.1",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "current_focus": "bagua-eight-trigrams",
   "next_new_ritual_allowed": false,
   "learning_mode": "owner-authorized third ritual as source-grounded study; Wuji/Four Guardians retain NOT_MASTERED",
@@ -138,22 +138,24 @@
         "1.231 prenatal",
         "1.232 postnatal"
       ],
-      "sessions_source_assisted_complete": 2,
-      "most_recent_report": "docs/rituals/NASURAYA_BAGUA_R02_2026-12-14_FA.md",
+      "sessions_source_assisted_complete": 3,
+      "most_recent_report": "docs/rituals/NASURAYA_BAGUA_R03_2026-12-15_FA.md",
       "preaudit_commit": "7b78e9818704a55e93a72ed8ff94908b4c95ba41",
-      "report_commit": "3f4c02260e48b1841f0210bc9bee4c0d95f8f011",
+      "report_commit": "c009607ef4a2591a51ac856793825456ae70248e",
       "code": "tools/ritual_bagua_check.py",
-      "raw_results": "docs/rituals/NASURAYA_BAGUA_R02_2026-12-14_RESULTS.json",
+      "raw_results": "docs/rituals/NASURAYA_BAGUA_R03_2026-12-15_RESULTS.json",
       "last_session": {
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "three_full_textual_passes": true,
         "complete_passes": 3,
-        "scope": "eight trigrams and two circular diagrams only; not 3x3 magic-square trace or whole rite",
+        "scope": "eight trigrams, two rings and two 3x3 magic-square transcriptions with dot motifs and undirected connectors; not historical stroke order or whole rite",
         "all_eight_trigrams_checked": true,
         "prenatal_positions_checked": "8/8",
         "postnatal_positions_checked": "8/8",
-        "numbered_rings": "8/8 each on all passes, supplementary",
+        "both_square_transcriptions": "9/9 cells each on each pass against own visual reference",
+        "prelookup_square_recall": false,
         "self_authored_traps": "12/12 assisted, 6 true and 6 false; independent_score=null",
+        "independent_score": null,
         "independent_delayed_recall": false,
         "source_seen_before_answer": true,
         "source_assisted": true,
@@ -161,7 +163,8 @@
         "embodied": false,
         "original_pdf_visual_rechecked": true,
         "original_pdf_sha256_recomputed": true,
-        "controls": "six invalid rejected, one valid accepted"
+        "controls": "9 invalid rejected, 1 valid accepted",
+        "reward_experiment": false
       },
       "independent_delayed_recall_passes": 0,
       "independent_assessor_verified": false,
@@ -175,10 +178,10 @@
         "real_delayed_context_isolated_recall": true,
         "physical_mastery_claim": false
       },
-      "next_step": "Continue same ritual: source-check square diagram geometry and numbered connections as a separate supplementary lesson, three full passes if practiced. Preserve current circular-map mastery gate; obtain genuinely isolated delayed recall and independent assessor before any mastery claim. No fourth ritual.",
-      "prelookup_commit": "f3b7776876252f7a6223986a60bfafc521790c7e",
-      "passes12_commit": "df8bfc8c713c87923180b72b11ba42277a3f2179",
-      "latest_checker": "tools/ritual_bagua_r02_check.cjs",
+      "next_step": "Prioritize periodic Wuji and Four Guardians review (last 2026-12-12) under three-pass rule. For Bagua, prelookup reconstruct squares and rings, test transfer with different question forms; independent context-isolated delayed recall and assessor still required. Do not start fourth ritual.",
+      "prelookup_commit": "472d2ab7c6064a03aefee78680b12eaa43ef1916",
+      "passes12_commit": "b7f0c1dfef6bc2b0db55df4f3c2f10ee87fc2ef4",
+      "latest_checker": "tools/ritual_bagua_r03_check.cjs",
       "source_scope_correction": {
         "date": "2026-12-14",
         "figures": [
@@ -190,6 +193,22 @@
         "magic_square_geometry_validated": false,
         "full_rite_validated": false,
         "official_mastery_gate_changed": false
+      },
+      "supplementary_square_lesson": {
+        "date": "2026-12-15",
+        "complete_three_pass_sessions": 1,
+        "source_figures": [
+          "1.231",
+          "1.232"
+        ],
+        "early_line_sum": 18,
+        "late_line_sum": 15,
+        "cellwise_sum": 11,
+        "undirected_connector_geometry_preserved": true,
+        "historical_stroke_order_verified": false,
+        "physical_rite_verified": false,
+        "official_mastery_gate_changed": false,
+        "independent_score": null
       }
     }
   },
