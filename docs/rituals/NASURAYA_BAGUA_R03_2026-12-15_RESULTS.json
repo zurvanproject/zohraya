@@ -1,0 +1,433 @@
+{
+  "schema": "nasuraya-bagua-r03-results/1",
+  "date": "2026-12-15",
+  "prelookup_commit": "472d2ab7c6064a03aefee78680b12eaa43ef1916",
+  "passes12_commit": "b7f0c1dfef6bc2b0db55df4f3c2f10ee87fc2ef4",
+  "checker_commit": "39a59d36251141b2948a62868692103e5d0bef5b",
+  "pass3": {
+    "pass": 3,
+    "mode": "post_audit_source_assisted_corrected_reconstruction",
+    "patterns": {
+      "Dui": "110",
+      "Li": "101",
+      "Xun": "011",
+      "Kun": "000",
+      "Gen": "001",
+      "Kan": "010",
+      "Zhen": "100",
+      "Qian": "111"
+    },
+    "early": [
+      "Qian",
+      "Xun",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Zhen",
+      "Li",
+      "Dui"
+    ],
+    "late": [
+      "Li",
+      "Kun",
+      "Dui",
+      "Qian",
+      "Kan",
+      "Gen",
+      "Zhen",
+      "Xun"
+    ],
+    "squareEarly": [
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        8,
+        6,
+        4
+      ],
+      [
+        3,
+        10,
+        5
+      ]
+    ],
+    "squareLate": [
+      [
+        4,
+        9,
+        2
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        8,
+        1,
+        6
+      ]
+    ],
+    "dotEarly": [
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        8,
+        null,
+        4
+      ],
+      [
+        3,
+        10,
+        5
+      ]
+    ],
+    "dotLate": [
+      [
+        4,
+        9,
+        2
+      ],
+      [
+        3,
+        null,
+        7
+      ],
+      [
+        8,
+        1,
+        6
+      ]
+    ],
+    "edgesEarly": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ]
+    ],
+    "edgesLate": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "scope": "above/below refers to magic-square procedure described in book; ring and square are distinct; center circle is numeric label not counted dots; links undirected, no confirmed historical stroke order; page orientation not geographic compass"
+  },
+  "audit": {
+    "prelookup": {
+      "patterns": true,
+      "early": true,
+      "late": true,
+      "squares_recalled": false,
+      "independent_score": null
+    },
+    "passes": [
+      {
+        "pass": 1,
+        "checks": {
+          "patterns": true,
+          "early": true,
+          "late": true,
+          "squareEarly": true,
+          "squareLate": true,
+          "dotEarly": true,
+          "dotLate": true,
+          "edgesEarly": true,
+          "edgesLate": true
+        },
+        "accepted": true
+      },
+      {
+        "pass": 2,
+        "checks": {
+          "patterns": true,
+          "early": true,
+          "late": true,
+          "squareEarly": true,
+          "squareLate": true,
+          "dotEarly": true,
+          "dotLate": true,
+          "edgesEarly": true,
+          "edgesLate": true
+        },
+        "accepted": true
+      },
+      {
+        "pass": 3,
+        "checks": {
+          "patterns": true,
+          "early": true,
+          "late": true,
+          "squareEarly": true,
+          "squareLate": true,
+          "dotEarly": true,
+          "dotLate": true,
+          "edgesEarly": true,
+          "edgesLate": true
+        },
+        "accepted": true
+      }
+    ],
+    "controls": [
+      {
+        "name": "swap circles",
+        "rejected": true,
+        "failed": [
+          "early",
+          "late"
+        ]
+      },
+      {
+        "name": "swap squares",
+        "rejected": true,
+        "failed": [
+          "squareEarly",
+          "squareLate"
+        ]
+      },
+      {
+        "name": "reverse line bits",
+        "rejected": true,
+        "failed": [
+          "patterns"
+        ]
+      },
+      {
+        "name": "replace early with unshifted Lo Shu",
+        "rejected": true,
+        "failed": [
+          "squareEarly"
+        ]
+      },
+      {
+        "name": "missing early edge",
+        "rejected": true,
+        "failed": [
+          "edgesEarly"
+        ]
+      },
+      {
+        "name": "invent central dots",
+        "rejected": true,
+        "failed": [
+          "dotEarly"
+        ]
+      },
+      {
+        "name": "rotate page without recording",
+        "rejected": true,
+        "failed": [
+          "squareLate"
+        ]
+      },
+      {
+        "name": "duplicate ring symbol",
+        "rejected": true,
+        "failed": [
+          "early"
+        ]
+      },
+      {
+        "name": "missing square cell",
+        "rejected": true,
+        "failed": [
+          "squareLate"
+        ]
+      }
+    ],
+    "valid_control_accepted": true,
+    "trapAudit": [
+      {
+        "id": 1,
+        "answer": false,
+        "expected": false,
+        "match": true,
+        "kind": "structural"
+      },
+      {
+        "id": 2,
+        "answer": true,
+        "expected": true,
+        "match": true,
+        "kind": "structural"
+      },
+      {
+        "id": 3,
+        "answer": true,
+        "expected": true,
+        "match": true,
+        "kind": "structural"
+      },
+      {
+        "id": 4,
+        "answer": false,
+        "expected": false,
+        "match": true,
+        "kind": "structural"
+      },
+      {
+        "id": 5,
+        "answer": false,
+        "expected": false,
+        "match": true,
+        "kind": "structural"
+      },
+      {
+        "id": 6,
+        "answer": true,
+        "expected": true,
+        "match": true,
+        "kind": "structural"
+      },
+      {
+        "id": 7,
+        "answer": false,
+        "expected": false,
+        "match": true,
+        "kind": "structural"
+      },
+      {
+        "id": 8,
+        "answer": true,
+        "expected": true,
+        "match": true,
+        "kind": "visual_or_semantic_self_audit"
+      },
+      {
+        "id": 9,
+        "answer": false,
+        "expected": false,
+        "match": true,
+        "kind": "visual_or_semantic_self_audit"
+      },
+      {
+        "id": 10,
+        "answer": false,
+        "expected": false,
+        "match": true,
+        "kind": "visual_or_semantic_self_audit"
+      },
+      {
+        "id": 11,
+        "answer": true,
+        "expected": true,
+        "match": true,
+        "kind": "visual_or_semantic_self_audit"
+      },
+      {
+        "id": 12,
+        "answer": true,
+        "expected": true,
+        "match": true,
+        "kind": "structural"
+      }
+    ],
+    "trap_assisted_score": 12,
+    "trap_truth_balance": 6,
+    "earlySums": [
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18
+    ],
+    "lateSums": [
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "cellwise_sum_11": true,
+    "rotate_180_after_subtract_one_matches": true,
+    "same_undirected_connector_geometry_under_complement": true,
+    "scope": "expected values are own visual transcription; no independent evaluator or historical stroke-direction proof"
+  },
+  "source": {
+    "sha256": "9c974f38698a78b26a43566d132af1221f8ac2c111bdda880cae3a6cef80fc2e",
+    "recomputed": true,
+    "visual_pages": [
+      234,
+      235
+    ],
+    "figures": [
+      "1.231",
+      "1.232"
+    ]
+  },
+  "full_passes_completed": 3,
+  "session_complete_under_three_pass_rule": true,
+  "scope": "textual ring and supplementary square reconstruction, not embodied ritual or stroke-order verification",
+  "independent_score": null,
+  "delayed_isolated_recall": false,
+  "mastered": false,
+  "reward_experiment": false
+}
