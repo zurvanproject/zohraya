@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-14",
+  "session": "R02",
+  "prelookup_commit": "f3b7776876252f7a6223986a60bfafc521790c7e",
+  "original_pdf": {
+    "sha256": "9c974f38698a78b26a43566d132af1221f8ac2c111bdda880cae3a6cef80fc2e",
+    "hash_recomputed": true,
+    "text_pages": [
+      233,
+      234,
+      235
+    ],
+    "visual_pages": [
+      234,
+      235
+    ],
+    "figures": [
+      "1.231",
+      "1.232"
+    ]
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "guided_original_pdf_visual_and_text",
+      "patterns": {
+        "Qian": "111",
+        "Zhen": "100",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000",
+        "Xun": "011",
+        "Li": "101",
+        "Dui": "110"
+      },
+      "prenatal": {
+        "top": "Qian",
+        "upper_left": "Dui",
+        "upper_right": "Xun",
+        "left": "Li",
+        "right": "Kan",
+        "lower_left": "Zhen",
+        "lower_right": "Gen",
+        "bottom": "Kun"
+      },
+      "postnatal": {
+        "top": "Li",
+        "upper_left": "Xun",
+        "upper_right": "Kun",
+        "left": "Zhen",
+        "right": "Dui",
+        "lower_left": "Gen",
+        "lower_right": "Qian",
+        "bottom": "Kan"
+      },
+      "prenatal_numbered_ring": [
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui",
+        "Qian"
+      ],
+      "postnatal_numbered_ring": [
+        "Zhen",
+        "Xun",
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen"
+      ],
+      "scope": "Circular diagrams on left are separate from right-side magic squares. Book describes prenatal square above altar and postnatal square below. No actual square trace or priestly execution claimed."
+    },
+    {
+      "pass": 2,
+      "mode": "attempted_reconstruction_same_context_after_guidance",
+      "patterns": {
+        "Kun": "000",
+        "Qian": "111",
+        "Kan": "010",
+        "Li": "101",
+        "Dui": "110",
+        "Gen": "001",
+        "Xun": "011",
+        "Zhen": "100"
+      },
+      "prenatal": {
+        "top": "Qian",
+        "bottom": "Kun",
+        "left": "Li",
+        "right": "Kan",
+        "upper_left": "Dui",
+        "lower_right": "Gen",
+        "upper_right": "Xun",
+        "lower_left": "Zhen"
+      },
+      "postnatal": {
+        "top": "Li",
+        "bottom": "Kan",
+        "left": "Zhen",
+        "right": "Dui",
+        "upper_left": "Xun",
+        "lower_right": "Qian",
+        "upper_right": "Kun",
+        "lower_left": "Gen"
+      },
+      "prenatal_numbered_ring": [
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui",
+        "Qian"
+      ],
+      "postnatal_numbered_ring": [
+        "Zhen",
+        "Xun",
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen"
+      ],
+      "scope": "Eight circular positions are page-relative; two square diagrams separate. Source locates prenatal square above and postnatal square below altar. Study only."
+    }
+  ],
+  "full_passes_completed": 2,
+  "session_complete_under_three_pass_rule": false,
+  "context_assisted": true,
+  "independent_score": null,
+  "scope_correction": "R01 circular eight-position diagrams must not be conflated with the separate 3x3 magic squares on the right of each figure. Numbered circular sequence added as descriptive supplemental practice, not the square tracing order or a new mastery gate."
+}

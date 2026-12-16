@@ -1,0 +1,724 @@
+{
+  "date": "2026-12-14",
+  "session": "R02",
+  "prelookup_commit": "f3b7776876252f7a6223986a60bfafc521790c7e",
+  "passes12_commit": "df8bfc8c713c87923180b72b11ba42277a3f2179",
+  "checker_commit": "12e37b00ee0d910e8d16c39ad0ff41e80bdb45b5",
+  "reference": {
+    "patterns": {
+      "Qian": "111",
+      "Zhen": "100",
+      "Kan": "010",
+      "Gen": "001",
+      "Kun": "000",
+      "Xun": "011",
+      "Li": "101",
+      "Dui": "110"
+    },
+    "prenatal": {
+      "top": "Qian",
+      "upper_left": "Dui",
+      "upper_right": "Xun",
+      "left": "Li",
+      "right": "Kan",
+      "lower_left": "Zhen",
+      "lower_right": "Gen",
+      "bottom": "Kun"
+    },
+    "postnatal": {
+      "top": "Li",
+      "upper_left": "Xun",
+      "upper_right": "Kun",
+      "left": "Zhen",
+      "right": "Dui",
+      "lower_left": "Gen",
+      "lower_right": "Qian",
+      "bottom": "Kan"
+    },
+    "prenatal_numbered_ring": [
+      "Xun",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Zhen",
+      "Li",
+      "Dui",
+      "Qian"
+    ],
+    "postnatal_numbered_ring": [
+      "Zhen",
+      "Xun",
+      "Li",
+      "Kun",
+      "Dui",
+      "Qian",
+      "Kan",
+      "Gen"
+    ]
+  },
+  "pass3": {
+    "pass": 3,
+    "mode": "corrected_after_source_feedback",
+    "patterns": {
+      "Qian": "111",
+      "Zhen": "100",
+      "Kan": "010",
+      "Gen": "001",
+      "Kun": "000",
+      "Xun": "011",
+      "Li": "101",
+      "Dui": "110"
+    },
+    "prenatal": {
+      "top": "Qian",
+      "upper_left": "Dui",
+      "upper_right": "Xun",
+      "left": "Li",
+      "right": "Kan",
+      "lower_left": "Zhen",
+      "lower_right": "Gen",
+      "bottom": "Kun"
+    },
+    "postnatal": {
+      "top": "Li",
+      "upper_left": "Xun",
+      "upper_right": "Kun",
+      "left": "Zhen",
+      "right": "Dui",
+      "lower_left": "Gen",
+      "lower_right": "Qian",
+      "bottom": "Kan"
+    },
+    "prenatal_numbered_ring": [
+      "Xun",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Zhen",
+      "Li",
+      "Dui",
+      "Qian"
+    ],
+    "postnatal_numbered_ring": [
+      "Zhen",
+      "Xun",
+      "Li",
+      "Kun",
+      "Dui",
+      "Qian",
+      "Kan",
+      "Gen"
+    ],
+    "scope": "Complete eight-symbol and two eight-position circular-diagram lesson; source describes two separate 3x3 magic squares for altar placements; no square geometry/tracing or complete historical rite claimed. Bottom-to-top code convention; page top is not automatically north."
+  },
+  "audit": {
+    "attempts": [
+      {
+        "pass": "prelookup",
+        "scores": {
+          "patterns": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          }
+        },
+        "accepted": true
+      },
+      {
+        "pass": 1,
+        "scores": {
+          "patterns": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          }
+        },
+        "accepted": true
+      },
+      {
+        "pass": 2,
+        "scores": {
+          "patterns": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          }
+        },
+        "accepted": true
+      },
+      {
+        "pass": 3,
+        "scores": {
+          "patterns": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          }
+        },
+        "accepted": true
+      }
+    ],
+    "controls": [
+      {
+        "name": "valid",
+        "expected": true,
+        "actual": true,
+        "scores": {
+          "patterns": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          }
+        }
+      },
+      {
+        "name": "reverse_all_line_codes",
+        "expected": false,
+        "actual": false,
+        "scores": {
+          "patterns": {
+            "correct": 4,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          }
+        }
+      },
+      {
+        "name": "swap_complete_layouts",
+        "expected": false,
+        "actual": false,
+        "scores": {
+          "patterns": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal": {
+            "correct": 0,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal": {
+            "correct": 0,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          }
+        }
+      },
+      {
+        "name": "missing_position",
+        "expected": false,
+        "actual": false,
+        "scores": {
+          "patterns": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal": {
+            "correct": 7,
+            "total": 8,
+            "extra": [],
+            "missing": [
+              "top"
+            ]
+          },
+          "postnatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          }
+        }
+      },
+      {
+        "name": "duplicate_position",
+        "expected": false,
+        "actual": false,
+        "scores": {
+          "patterns": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal": {
+            "correct": 7,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          }
+        }
+      },
+      {
+        "name": "extra_symbol",
+        "expected": false,
+        "actual": false,
+        "scores": {
+          "patterns": {
+            "correct": 8,
+            "total": 8,
+            "extra": [
+              "Unknown"
+            ],
+            "missing": []
+          },
+          "prenatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          }
+        }
+      },
+      {
+        "name": "single_line_error",
+        "expected": false,
+        "actual": false,
+        "scores": {
+          "patterns": {
+            "correct": 7,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "prenatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          },
+          "postnatal_numbered_ring": {
+            "correct": 8,
+            "total": 8,
+            "extra": [],
+            "missing": []
+          }
+        }
+      }
+    ],
+    "controls_all_expected": true,
+    "opposite_pairs": {
+      "prenatal": [
+        {
+          "positions": [
+            "top",
+            "bottom"
+          ],
+          "symbols": [
+            "Qian",
+            "Kun"
+          ],
+          "complement": true
+        },
+        {
+          "positions": [
+            "upper_left",
+            "lower_right"
+          ],
+          "symbols": [
+            "Dui",
+            "Gen"
+          ],
+          "complement": true
+        },
+        {
+          "positions": [
+            "upper_right",
+            "lower_left"
+          ],
+          "symbols": [
+            "Xun",
+            "Zhen"
+          ],
+          "complement": true
+        },
+        {
+          "positions": [
+            "left",
+            "right"
+          ],
+          "symbols": [
+            "Li",
+            "Kan"
+          ],
+          "complement": true
+        }
+      ],
+      "postnatal": [
+        {
+          "positions": [
+            "top",
+            "bottom"
+          ],
+          "symbols": [
+            "Li",
+            "Kan"
+          ],
+          "complement": true
+        },
+        {
+          "positions": [
+            "upper_left",
+            "lower_right"
+          ],
+          "symbols": [
+            "Xun",
+            "Qian"
+          ],
+          "complement": false
+        },
+        {
+          "positions": [
+            "upper_right",
+            "lower_left"
+          ],
+          "symbols": [
+            "Kun",
+            "Gen"
+          ],
+          "complement": false
+        },
+        {
+          "positions": [
+            "left",
+            "right"
+          ],
+          "symbols": [
+            "Zhen",
+            "Dui"
+          ],
+          "complement": false
+        }
+      ]
+    },
+    "trap_audit": [
+      {
+        "id": 1,
+        "claim": "Gen bottom-to-top 001",
+        "answer": true,
+        "expected": true,
+        "correct": true,
+        "basis": "computed from pinned maps and line codes"
+      },
+      {
+        "id": 2,
+        "claim": "Xun bottom-to-top 110",
+        "answer": false,
+        "expected": false,
+        "correct": true,
+        "basis": "computed from pinned maps and line codes"
+      },
+      {
+        "id": 3,
+        "claim": "Kan and Li are complements",
+        "answer": true,
+        "expected": true,
+        "correct": true,
+        "basis": "computed from pinned maps and line codes"
+      },
+      {
+        "id": 4,
+        "claim": "reversing Zhen gives Gen",
+        "answer": true,
+        "expected": true,
+        "correct": true,
+        "basis": "computed from pinned maps and line codes"
+      },
+      {
+        "id": 5,
+        "claim": "reversing every code leaves it unchanged",
+        "answer": false,
+        "expected": false,
+        "correct": true,
+        "basis": "computed from pinned maps and line codes"
+      },
+      {
+        "id": 6,
+        "claim": "prenatal page top Qian and bottom Kun",
+        "answer": true,
+        "expected": true,
+        "correct": true,
+        "basis": "computed from pinned maps and line codes"
+      },
+      {
+        "id": 7,
+        "claim": "postnatal page top Qian",
+        "answer": false,
+        "expected": false,
+        "correct": true,
+        "basis": "computed from pinned maps and line codes"
+      },
+      {
+        "id": 8,
+        "claim": "postnatal lower-right Qian",
+        "answer": true,
+        "expected": true,
+        "correct": true,
+        "basis": "computed from pinned maps and line codes"
+      },
+      {
+        "id": 9,
+        "claim": "both maps have all opposite pairs complementary",
+        "answer": false,
+        "expected": false,
+        "correct": true,
+        "basis": "computed from pinned maps and line codes"
+      },
+      {
+        "id": 10,
+        "claim": "page top necessarily geographic north",
+        "answer": false,
+        "expected": false,
+        "correct": true,
+        "basis": "manual scope/source text review, not computed"
+      },
+      {
+        "id": 11,
+        "claim": "source places prenatal above and postnatal below altar",
+        "answer": true,
+        "expected": true,
+        "correct": true,
+        "basis": "manual scope/source text review, not computed"
+      },
+      {
+        "id": 12,
+        "claim": "a text pass proves historical spell or physical mastery",
+        "answer": false,
+        "expected": false,
+        "correct": true,
+        "basis": "manual scope/source text review, not computed"
+      }
+    ],
+    "trap_balance": {
+      "true": 6,
+      "false": 6
+    },
+    "independent_score": null
+  },
+  "execution": "Actual JavaScript scoring functions executed in this session; CLI wrapper not executed in Node.",
+  "source_sha256": "9c974f38698a78b26a43566d132af1221f8ac2c111bdda880cae3a6cef80fc2e",
+  "source_visual_rechecked": true,
+  "full_passes_completed": 3,
+  "session_complete_under_three_pass_rule": true,
+  "scope": "Eight-symbol/two circular-diagram textual lesson only, not full source rite.",
+  "mastered": false,
+  "independent_assessor": false,
+  "independent_delayed_recall": false,
+  "independent_score": null,
+  "reward_pulse_experiment": false
+}
