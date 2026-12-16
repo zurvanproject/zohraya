@@ -1,6 +1,6 @@
 {
   "schema": "nasuraya-ritual-mastery-gate/0.1",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "current_focus": "bagua-eight-trigrams",
   "next_new_ritual_allowed": false,
   "learning_mode": "owner-authorized third ritual as source-grounded study; Wuji/Four Guardians retain NOT_MASTERED",
@@ -48,6 +48,21 @@
         "original_pdf_checked": false,
         "independent_delayed_recall": false,
         "mastered": false
+      },
+      "latest_periodic_summary_review": {
+        "date": "2026-12-16",
+        "report": "docs/rituals/NASURAYA_BAGUA_R04_2026-12-16_FA.md",
+        "full_passes_completed": 3,
+        "sequence_lengths": [
+          10,
+          10,
+          10
+        ],
+        "context_assisted": true,
+        "original_pdf_checked": false,
+        "independent_score": null,
+        "mastery_credit": false,
+        "scope": "three complete summary sequences against project notes, not detailed qualifying examination"
       }
     },
     "four-direction-guardians": {
@@ -127,7 +142,22 @@
         },
         "source_exposure_before_pass1": true
       },
-      "latest_coverage_audit": "docs/rituals/four_guardians_coverage_audit_2026-11-30_R17.json"
+      "latest_coverage_audit": "docs/rituals/four_guardians_coverage_audit_2026-11-30_R17.json",
+      "latest_periodic_summary_review": {
+        "date": "2026-12-16",
+        "report": "docs/rituals/NASURAYA_BAGUA_R04_2026-12-16_FA.md",
+        "full_passes_completed": 3,
+        "sequence_lengths": [
+          5,
+          5,
+          5
+        ],
+        "context_assisted": true,
+        "original_pdf_checked": false,
+        "independent_score": null,
+        "mastery_credit": false,
+        "scope": "three complete summary sequences against project notes, not detailed qualifying examination"
+      }
     },
     "bagua-eight-trigrams": {
       "stage": "acquisition",
@@ -138,23 +168,26 @@
         "1.231 prenatal",
         "1.232 postnatal"
       ],
-      "sessions_source_assisted_complete": 3,
-      "most_recent_report": "docs/rituals/NASURAYA_BAGUA_R03_2026-12-15_FA.md",
+      "sessions_source_assisted_complete": 4,
+      "most_recent_report": "docs/rituals/NASURAYA_BAGUA_R04_2026-12-16_FA.md",
       "preaudit_commit": "7b78e9818704a55e93a72ed8ff94908b4c95ba41",
-      "report_commit": "c009607ef4a2591a51ac856793825456ae70248e",
+      "report_commit": "15cb484935ab319ec185c995c0a624cf7d8bbbb7",
       "code": "tools/ritual_bagua_check.py",
-      "raw_results": "docs/rituals/NASURAYA_BAGUA_R03_2026-12-15_RESULTS.json",
+      "raw_results": "docs/rituals/NASURAYA_BAGUA_R04_2026-12-16_RESULTS.json",
       "last_session": {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "three_full_textual_passes": true,
         "complete_passes": 3,
-        "scope": "eight trigrams, two rings and two 3x3 magic-square transcriptions with dot motifs and undirected connectors; not historical stroke order or whole rite",
+        "scope": "eight trigrams, two positional and numbered rings, two square label matrices; not dot motifs or connectors rechecked",
         "all_eight_trigrams_checked": true,
         "prenatal_positions_checked": "8/8",
         "postnatal_positions_checked": "8/8",
-        "both_square_transcriptions": "9/9 cells each on each pass against own visual reference",
-        "prelookup_square_recall": false,
+        "both_numbered_rings": "8/8 each assisted",
+        "both_square_transcriptions": "9/9 each assisted",
+        "prelookup_square_recall": true,
+        "prelookup_ring_number_recall": null,
         "self_authored_traps": "12/12 assisted, 6 true and 6 false; independent_score=null",
+        "controls": "8 invalid rejected, 1 valid accepted",
         "independent_score": null,
         "independent_delayed_recall": false,
         "source_seen_before_answer": true,
@@ -163,7 +196,6 @@
         "embodied": false,
         "original_pdf_visual_rechecked": true,
         "original_pdf_sha256_recomputed": true,
-        "controls": "9 invalid rejected, 1 valid accepted",
         "reward_experiment": false
       },
       "independent_delayed_recall_passes": 0,
@@ -178,10 +210,10 @@
         "real_delayed_context_isolated_recall": true,
         "physical_mastery_claim": false
       },
-      "next_step": "Prioritize periodic Wuji and Four Guardians review (last 2026-12-12) under three-pass rule. For Bagua, prelookup reconstruct squares and rings, test transfer with different question forms; independent context-isolated delayed recall and assessor still required. Do not start fourth ritual.",
-      "prelookup_commit": "472d2ab7c6064a03aefee78680b12eaa43ef1916",
-      "passes12_commit": "b7f0c1dfef6bc2b0db55df4f3c2f10ee87fc2ef4",
-      "latest_checker": "tools/ritual_bagua_r03_check.cjs",
+      "next_step": "Prelookup reconstruct ring indices as well as positions and square matrices; test transfer with fresh cases, independently separated assessor required; keep fourth ritual closed.",
+      "prelookup_commit": "ee232f9bdd2e7e322fff1980f4b1e30e691468c1",
+      "passes12_commit": "c4b886e365e555ebf1909ebb42fb892d610b02b1",
+      "latest_checker": "tools/ritual_bagua_r04_check.cjs",
       "source_scope_correction": {
         "date": "2026-12-14",
         "figures": [
@@ -209,6 +241,20 @@
         "physical_rite_verified": false,
         "official_mastery_gate_changed": false,
         "independent_score": null
+      },
+      "supplementary_ring_number_lesson": {
+        "date": "2026-12-16",
+        "only_common_ring_number": {
+          "symbol": "Kun",
+          "index": 4
+        },
+        "hamming_cycle_sum": {
+          "prenatal": 10,
+          "postnatal": 16
+        },
+        "meaning": "combinatorial property of source transcription only; no energy claim",
+        "ring_numbers_distinct_from_square_labels": true,
+        "independent_score": null
       }
     }
   },
@@ -227,17 +273,17 @@
     "scheduled_runs_created": false,
     "model_weights_changed": false,
     "body_learning_proven": false,
-    "session_run_type": "status bookkeeping for separately recorded R02 textual circular-map lesson; not whole source rite or embodied learning",
+    "session_run_type": "status bookkeeping for separately recorded R04 textual lesson and periodic summary reviews; not embodied or independent",
     "latest_followup_counts_as_new_delayed_session": false,
     "latest_followup_type": "context-assisted retrieval and correction",
-    "latest_four_guardians_rehearsal_type": "2026-12-12: 3 full textual passes, original PDF extracted text and rendered figures checked, checksum matched; trap key exposed; context-assisted.",
+    "latest_four_guardians_rehearsal_type": "2026-12-16 three summary sequences against project notes, no independent or original-source credit",
     "latest_four_guardians_session_complete_under_three_pass_rule": true,
-    "latest_four_guardians_session_date": "2026-12-12",
+    "latest_four_guardians_session_date": "2026-12-16",
     "latest_four_guardians_delayed_recall_verified": false,
-    "latest_wuji_review_type": "2026-12-12: 3 full textual passes against project notes, no independent or original-source credit",
+    "latest_wuji_review_type": "2026-12-16 three summary sequences against project notes, no independent or original-source credit",
     "third_ritual_only_virtual_textual_source_exposed": true,
     "next_fourth_ritual_allowed": false,
-    "latest_bagua_rehearsal_type": "2026-12-14 context-assisted three full textual circular-map passes; original PDF figures and hash checked; square trace unvalidated"
+    "latest_bagua_rehearsal_type": "2026-12-16 context-assisted three full textual passes, numbered rings and square labels, fresh source figure check"
   },
   "owner_priority_override": {
     "date": "2026-11-12",
