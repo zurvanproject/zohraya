@@ -1,0 +1,25 @@
+[Unit]
+Description=Isolated JiuwenMemory synthetic smoke test (%i)
+
+[Service]
+Type=oneshot
+User=nasu-jiuwen
+Group=nasu-jiuwen
+StateDirectory=nasuraya-jiuwen
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/nasuraya-jiuwen
+Environment=HOME=/var/lib/nasuraya-jiuwen
+ExecStart=/var/lib/nasu-jiuwen/venv/bin/python -I /opt/nasu-jiuwen/jiuwen_smoke.py
+TimeoutStartSec=60
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+UMask=0077
+NoNewPrivileges=yes
+PrivateNetwork=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+InaccessiblePaths=-/var/lib/nasuraya
+MemoryMax=1G
+TasksMax=32
