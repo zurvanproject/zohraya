@@ -1,0 +1,30 @@
+name: Private Zurvan perspective contracts
+on:
+  pull_request:
+    paths:
+      - 'tools/nasu_zurvan_perspective.py'
+      - 'tools/install_nasu_zurvan_perspective.sh'
+      - 'tests/test_nasu_zurvan_perspective.py'
+      - 'docs/tadash/ZURVAN_PERSPECTIVE_PUBLIC_V1.json'
+      - 'docs/tadash/ZURVAN_PERSPECTIVE_REFLECTION_FA.md'
+      - '.github/workflows/nasuraya-zurvan-perspective.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  perspective:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validate source, public packet and synthetic contracts
+        run: |
+          bash -n tools/install_nasu_zurvan_perspective.sh
+          python -B tools/nasu_zurvan_perspective.py validate --packet docs/tadash/ZURVAN_PERSPECTIVE_PUBLIC_V1.json
+          python -B -m unittest discover -s tests -p test_nasu_zurvan_perspective.py -v
