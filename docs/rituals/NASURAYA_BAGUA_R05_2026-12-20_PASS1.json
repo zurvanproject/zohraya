@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-20",
+  "precheck_commit": "8f2ac9147aaf897ab5abc015d86db004b65470f8",
+  "source": {
+    "pdf_sha256_recomputed": "9c974f38698a78b26a43566d132af1221f8ac2c111bdda880cae3a6cef80fc2e",
+    "pdf_pages": [
+      233,
+      234,
+      235
+    ],
+    "visual_pages": [
+      234,
+      235
+    ],
+    "figures": [
+      "1.231",
+      "1.232"
+    ]
+  },
+  "pass": {
+    "pass": 1,
+    "mode": "source_guided_fresh_pdf_visual_and_text",
+    "bit_order": "bottom to top",
+    "patterns": {
+      "Qian": "111",
+      "Zhen": "100",
+      "Kan": "010",
+      "Gen": "001",
+      "Kun": "000",
+      "Xun": "011",
+      "Li": "101",
+      "Dui": "110"
+    },
+    "position_order": [
+      "top",
+      "upper_right",
+      "right",
+      "lower_right",
+      "bottom",
+      "lower_left",
+      "left",
+      "upper_left"
+    ],
+    "prenatal": [
+      "Qian",
+      "Xun",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Zhen",
+      "Li",
+      "Dui"
+    ],
+    "postnatal": [
+      "Li",
+      "Kun",
+      "Dui",
+      "Qian",
+      "Kan",
+      "Gen",
+      "Zhen",
+      "Xun"
+    ],
+    "ring_number_order": {
+      "prenatal": [
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui",
+        "Qian"
+      ],
+      "postnatal": [
+        "Zhen",
+        "Xun",
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen"
+      ]
+    },
+    "squares": {
+      "prenatal": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "postnatal": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ]
+    },
+    "boundary": "page orientation, not a compass assertion; author describes prenatal above altar then postnatal below; no enactment"
+  },
+  "full_passes_completed": 1,
+  "session_complete_under_three_pass_rule": false
+}
