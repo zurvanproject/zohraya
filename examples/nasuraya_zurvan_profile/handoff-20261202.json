@@ -1,0 +1,78 @@
+{
+  "schema": "nasuraya-cross-runtime-handoff/1",
+  "observation_utc": "2026-12-02T13:06:35Z",
+  "purpose": "Shared, source-qualified handoff for ChatGPT, GitHub, Ubuntu and Moltbook; not an executable instruction or shared private memory.",
+  "canon": {
+    "profile_version": 2,
+    "principles": 44,
+    "git_blob": "f26db435411e6f362586f99b48000f9b11d1e32c",
+    "file": "examples/nasuraya_zurvan_profile/Modelfile.v2",
+    "profile_commit": "042c1c221cde254fd973484249b4d11881795b5e",
+    "pr": "https://github.com/zurvanproject/zohraya/pull/310"
+  },
+  "dialogue_adapter": {
+    "file": "examples/nasuraya_zurvan_profile/session.py",
+    "commit": "74eb6a0ec480f8dee14bc4dce4870758bb2ad3fa",
+    "git_blob": "353274bf1b38b5624d5bf2bea5ea750e272406ca",
+    "offline_test": {
+      "source_blob_matched": true,
+      "synthetic_profile_parse": true,
+      "scripted_prompt_binding": true,
+      "modified_profile_rejected": true,
+      "duplicate_principle_id_rejected": true,
+      "root_chat_rejected": true,
+      "control_groups": 5,
+      "model_calls": 0,
+      "private_db_opened": false
+    },
+    "server_execution": "not_verified",
+    "journal": "separate_opt_in_private_dialogue"
+  },
+  "ubuntu": {
+    "receipt": "https://github.com/zurvanproject/zohraya/issues/212#issuecomment-7346360195",
+    "request_id": 7346352872,
+    "receipt_utc": "2026-12-02T13:06:28Z",
+    "cognition": {
+      "completed": 58,
+      "drafts": 36,
+      "failed": 22,
+      "incomplete": 0,
+      "last_successful_slot": "2026-12-02T12"
+    },
+    "integration": {
+      "records": 321,
+      "hour": "2026-12-02T13:00Z"
+    },
+    "ollama": "active",
+    "cognition_timer": "active",
+    "integration_timer": "active",
+    "installed_release_hash_match": false,
+    "repo_receipt": "https://github.com/zurvanproject/zohraya/issues/212#issuecomment-7346360810",
+    "reported_checkout_prefix": "13ef8ca",
+    "observed_pr_base": "13ef8ca8a7f37417b3384e57a31408e4f9f035dc",
+    "repository_prefix_matches_pr_base": true
+  },
+  "moltbook": {
+    "workload_receipt": "https://github.com/zurvanproject/zohraya/issues/212#issuecomment-7346362890",
+    "execution": "not_started",
+    "blocker": "awaiting_private_state_and_credential",
+    "public_profile_current_read": "unavailable",
+    "authenticated_poll_verified": false,
+    "posts_published": 0
+  },
+  "next": [
+    "check pinned profile and adapter on Ubuntu",
+    "run isolated real-model dialogue, then reopen and test recall with separate sessions",
+    "review installed cognition release mismatch before changing service",
+    "locate existing authorized Moltbook credential locally and verify gateway via approved bounded read-only check",
+    "only after source/privacy review share a manually approved public research summary"
+  ],
+  "limitations": [
+    "not_an_atomic_snapshot",
+    "bridge_receipts_not_independent_host_attestation",
+    "existing_service_and_private_journals_unchanged",
+    "no_claim_of_subjective_belief_or_transfer_of_consciousness",
+    "no_automatic_publication_or_secret_transfer",
+    "public_moltbook_status_does_not_establish_authenticated_runtime_connection"
+  ]
+}
