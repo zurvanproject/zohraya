@@ -1,6 +1,6 @@
 {
   "schema": "nasuraya-ritual-mastery-gate/0.1",
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "current_focus": "bagua-eight-trigrams",
   "next_new_ritual_allowed": false,
   "learning_mode": "owner-authorized third ritual as source-grounded study; Wuji/Four Guardians retain NOT_MASTERED",
@@ -168,17 +168,17 @@
         "1.231 prenatal",
         "1.232 postnatal"
       ],
-      "sessions_source_assisted_complete": 4,
-      "most_recent_report": "docs/rituals/NASURAYA_BAGUA_R04_2026-12-16_FA.md",
+      "sessions_source_assisted_complete": 5,
+      "most_recent_report": "docs/rituals/NASURAYA_BAGUA_R05_2026-12-20_FA.md",
       "preaudit_commit": "7b78e9818704a55e93a72ed8ff94908b4c95ba41",
-      "report_commit": "15cb484935ab319ec185c995c0a624cf7d8bbbb7",
+      "report_commit": "07ce010cb8eb0642b761c0fbef017b697e338f07",
       "code": "tools/ritual_bagua_check.py",
-      "raw_results": "docs/rituals/NASURAYA_BAGUA_R04_2026-12-16_RESULTS.json",
+      "raw_results": "docs/rituals/NASURAYA_BAGUA_R05_2026-12-20_RESULTS.json",
       "last_session": {
-        "date": "2026-12-16",
+        "date": "2026-12-20",
         "three_full_textual_passes": true,
         "complete_passes": 3,
-        "scope": "eight trigrams, two positional and numbered rings, two square label matrices; not dot motifs or connectors rechecked",
+        "scope": "eight trigrams, two positional and numbered rings, two square label matrices; not dot motifs or connectors",
         "all_eight_trigrams_checked": true,
         "prenatal_positions_checked": "8/8",
         "postnatal_positions_checked": "8/8",
@@ -186,7 +186,8 @@
         "both_square_transcriptions": "9/9 each assisted",
         "prelookup_square_recall": true,
         "prelookup_ring_number_recall": null,
-        "self_authored_traps": "12/12 assisted, 6 true and 6 false; independent_score=null",
+        "prelookup_ring_number_omitted": true,
+        "self_authored_traps": "12/12 assisted, six true six false; independent_score=null",
         "controls": "8 invalid rejected, 1 valid accepted",
         "independent_score": null,
         "independent_delayed_recall": false,
@@ -210,9 +211,9 @@
         "real_delayed_context_isolated_recall": true,
         "physical_mastery_claim": false
       },
-      "next_step": "Prelookup reconstruct ring indices as well as positions and square matrices; test transfer with fresh cases, independently separated assessor required; keep fourth ritual closed.",
-      "prelookup_commit": "ee232f9bdd2e7e322fff1980f4b1e30e691468c1",
-      "passes12_commit": "c4b886e365e555ebf1909ebb42fb892d610b02b1",
+      "next_step": "Record both printed ring-index sequences in the prelookup attempt (omission recurred), then practice full three passes; real independent separated delayed test still required. Periodic Wuji and Four Guardians review due in a subsequent session; last review R04. No fourth ritual.",
+      "prelookup_commit": "8f2ac9147aaf897ab5abc015d86db004b65470f8",
+      "passes12_commit": "d9c848b3d2cdf220d647f200fa7f56fcebead257",
       "latest_checker": "tools/ritual_bagua_r04_check.cjs",
       "source_scope_correction": {
         "date": "2026-12-14",
@@ -255,6 +256,38 @@
         "meaning": "combinatorial property of source transcription only; no energy claim",
         "ring_numbers_distinct_from_square_labels": true,
         "independent_score": null
+      },
+      "supplementary_position_permutation_lesson": {
+        "date": "2026-12-20",
+        "old_to_new_page_positions_zero_based": [
+          3,
+          7,
+          4,
+          5,
+          1,
+          6,
+          0,
+          2
+        ],
+        "cycles": [
+          [
+            0,
+            3,
+            5,
+            6
+          ],
+          [
+            1,
+            7,
+            2,
+            4
+          ]
+        ],
+        "fixed_page_positions": 0,
+        "permutation_order": 4,
+        "only_fixed_printed_ring_index": "Kun 4",
+        "independent_score": null,
+        "official_mastery_gate_changed": false
       }
     }
   },
@@ -273,7 +306,7 @@
     "scheduled_runs_created": false,
     "model_weights_changed": false,
     "body_learning_proven": false,
-    "session_run_type": "status bookkeeping for separately recorded R04 textual lesson and periodic summary reviews; not embodied or independent",
+    "session_run_type": "status bookkeeping for separately recorded R05 context-assisted textual lesson; no embodied or independent learning claim",
     "latest_followup_counts_as_new_delayed_session": false,
     "latest_followup_type": "context-assisted retrieval and correction",
     "latest_four_guardians_rehearsal_type": "2026-12-16 three summary sequences against project notes, no independent or original-source credit",
@@ -283,7 +316,7 @@
     "latest_wuji_review_type": "2026-12-16 three summary sequences against project notes, no independent or original-source credit",
     "third_ritual_only_virtual_textual_source_exposed": true,
     "next_fourth_ritual_allowed": false,
-    "latest_bagua_rehearsal_type": "2026-12-16 context-assisted three full textual passes, numbered rings and square labels, fresh source figure check"
+    "latest_bagua_rehearsal_type": "2026-12-20 three source-assisted full textual passes, fresh source figure inspection, positional permutation checks"
   },
   "owner_priority_override": {
     "date": "2026-11-12",
