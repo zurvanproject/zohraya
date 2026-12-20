@@ -94,6 +94,9 @@ class Bridge:
         with self._transaction() as (db, _):
             db.execute("UPDATE grants SET revoked=1 WHERE id=?", (grant,))
 
+    def _check_scope(self, db, grant, seed):
+        """Subclasses can further restrict a grant within the issuance transaction."""
+
     def issue(self, grant, seed):
         if type(seed) is not int or seed not in SAMPLES:
             raise ValueError("fixture")
@@ -106,6 +109,7 @@ class Bridge:
             if db.execute("""SELECT 1 FROM jobs LEFT JOIN receipts USING(digest)
                       WHERE grant_id=? AND expiry>? AND seq IS NULL""", (grant, now)).fetchone():
                 raise ValueError("busy")
+            self._check_scope(db, grant, seed)
             worker, expiry = row
             end = min(expiry, now + TTL)
             data = SAMPLES[seed]
