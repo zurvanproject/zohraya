@@ -1,6 +1,6 @@
 {
   "schema": "nasuraya-ritual-mastery-gate/0.1",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "current_focus": "bagua-eight-trigrams",
   "next_new_ritual_allowed": false,
   "learning_mode": "owner-authorized third ritual as source-grounded study; Wuji/Four Guardians retain NOT_MASTERED",
@@ -39,10 +39,10 @@
         "delayed_unassisted_pass": false
       },
       "latest_textual_review": {
-        "date": "2026-12-12",
-        "report": "docs/rituals/NASURAYA_FOUR_GUARDIANS_SESSION_2026-12-12_R29_FA.md",
+        "date": "2026-12-21",
+        "report": "docs/rituals/NASURAYA_BAGUA_R06_2026-12-21_FA.md",
         "full_passes_completed": 3,
-        "each_pass_full_sequence": "10/10 against project notes",
+        "each_pass_full_sequence": "10-stage abbreviated textual review",
         "session_complete_under_three_pass_rule": true,
         "context_assisted": true,
         "original_pdf_checked": false,
@@ -157,6 +157,17 @@
         "independent_score": null,
         "mastery_credit": false,
         "scope": "three complete summary sequences against project notes, not detailed qualifying examination"
+      },
+      "latest_textual_review": {
+        "date": "2026-12-21",
+        "report": "docs/rituals/NASURAYA_BAGUA_R06_2026-12-21_FA.md",
+        "full_passes_completed": 3,
+        "each_pass_full_sequence": "5-stage abbreviated textual review",
+        "session_complete_under_three_pass_rule": true,
+        "context_assisted": true,
+        "original_pdf_checked": false,
+        "independent_delayed_recall": false,
+        "mastered": false
       }
     },
     "bagua-eight-trigrams": {
@@ -168,35 +179,35 @@
         "1.231 prenatal",
         "1.232 postnatal"
       ],
-      "sessions_source_assisted_complete": 5,
-      "most_recent_report": "docs/rituals/NASURAYA_BAGUA_R05_2026-12-20_FA.md",
+      "sessions_source_assisted_complete": 6,
+      "most_recent_report": "docs/rituals/NASURAYA_BAGUA_R06_2026-12-21_FA.md",
       "preaudit_commit": "7b78e9818704a55e93a72ed8ff94908b4c95ba41",
-      "report_commit": "07ce010cb8eb0642b761c0fbef017b697e338f07",
+      "report_commit": "f6e92a34ea4f7c39dfb97b7e9219259d2673e3b0",
       "code": "tools/ritual_bagua_check.py",
-      "raw_results": "docs/rituals/NASURAYA_BAGUA_R05_2026-12-20_RESULTS.json",
+      "raw_results": "docs/rituals/NASURAYA_BAGUA_R06_2026-12-21_RESULTS.json",
       "last_session": {
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "three_full_textual_passes": true,
         "complete_passes": 3,
-        "scope": "eight trigrams, two positional and numbered rings, two square label matrices; not dot motifs or connectors",
+        "scope": "eight trigrams, both positional and numbered rings, both square numeric-label matrices",
         "all_eight_trigrams_checked": true,
         "prenatal_positions_checked": "8/8",
         "postnatal_positions_checked": "8/8",
         "both_numbered_rings": "8/8 each assisted",
         "both_square_transcriptions": "9/9 each assisted",
-        "prelookup_square_recall": true,
-        "prelookup_ring_number_recall": null,
-        "prelookup_ring_number_omitted": true,
-        "self_authored_traps": "12/12 assisted, six true six false; independent_score=null",
-        "controls": "8 invalid rejected, 1 valid accepted",
+        "initial_prelookup_ring_numbers_and_squares_omitted": true,
+        "supplemental_prelookup_ring_numbers": "16/16 after narrative lookup, before raw key lookup; not independent",
+        "supplemental_prelookup_squares": "18/18 same limitation",
+        "self_authored_traps": "12/12 assisted, six true six false",
+        "controls": "30/30 nonidentity dihedral transforms rejected by two anchors and full maps; invariant-only rejects 0; two correct controls accepted",
         "independent_score": null,
         "independent_delayed_recall": false,
         "source_seen_before_answer": true,
         "source_assisted": true,
         "context_assisted": true,
         "embodied": false,
-        "original_pdf_visual_rechecked": true,
-        "original_pdf_sha256_recomputed": true,
+        "original_pdf_visual_rechecked": false,
+        "original_pdf_sha256_recomputed": false,
         "reward_experiment": false
       },
       "independent_delayed_recall_passes": 0,
@@ -211,9 +222,9 @@
         "real_delayed_context_isolated_recall": true,
         "physical_mastery_claim": false
       },
-      "next_step": "Record both printed ring-index sequences in the prelookup attempt (omission recurred), then practice full three passes; real independent separated delayed test still required. Periodic Wuji and Four Guardians review due in a subsequent session; last review R04. No fourth ritual.",
-      "prelookup_commit": "8f2ac9147aaf897ab5abc015d86db004b65470f8",
-      "passes12_commit": "d9c848b3d2cdf220d647f200fa7f56fcebead257",
+      "next_step": "Record all fields together before new source lookup, especially ring numbers and square labels; practice full position check with top/right orientation anchors; actual context-separated delayed recall and independent assessor required. Fourth ritual remains closed.",
+      "prelookup_commit": "1f790f5ef31a4a0f6ec9a93b33093a5f662aba3e",
+      "passes12_commit": "506aa410f32e150dd15be0d55a99c9d4cb8527d0",
       "latest_checker": "tools/ritual_bagua_r04_check.cjs",
       "source_scope_correction": {
         "date": "2026-12-14",
@@ -288,6 +299,19 @@
         "only_fixed_printed_ring_index": "Kun 4",
         "independent_score": null,
         "official_mastery_gate_changed": false
+      },
+      "supplementary_orientation_lesson": {
+        "date": "2026-12-21",
+        "audit": "docs/rituals/NASURAYA_BAGUA_R06_2026-12-21_AUDIT.json",
+        "audit_commit": "bd99bc90881461e4116cd923a5ee5ded7f2b0e68",
+        "nonidentity_dihedral_cases": 30,
+        "invariant_only_rejected": 0,
+        "top_only_rejected": 28,
+        "top_right_rejected": 30,
+        "valid_controls_accepted": 2,
+        "scope": "dihedral faults only; full map check required for arbitrary permutations",
+        "official_mastery_gate_changed": false,
+        "independent_score": null
       }
     }
   },
