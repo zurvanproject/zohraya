@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-22",
+  "session": "R07",
+  "mode": "context_assisted_prior_conversation_contains_key; before new source fetch",
+  "independent_score": null,
+  "pattern_order": "bottom_to_top",
+  "patterns": {
+    "Qian": "111",
+    "Dui": "110",
+    "Li": "101",
+    "Zhen": "100",
+    "Xun": "011",
+    "Kan": "010",
+    "Gen": "001",
+    "Kun": "000"
+  },
+  "positions": [
+    "top",
+    "upper_right",
+    "right",
+    "lower_right",
+    "bottom",
+    "lower_left",
+    "left",
+    "upper_left"
+  ],
+  "prenatal": [
+    "Qian",
+    "Xun",
+    "Kan",
+    "Gen",
+    "Kun",
+    "Zhen",
+    "Li",
+    "Dui"
+  ],
+  "postnatal": [
+    "Li",
+    "Kun",
+    "Dui",
+    "Qian",
+    "Kan",
+    "Gen",
+    "Zhen",
+    "Xun"
+  ],
+  "square_prenatal": [
+    [
+      7,
+      2,
+      9
+    ],
+    [
+      8,
+      6,
+      4
+    ],
+    [
+      3,
+      10,
+      5
+    ]
+  ],
+  "square_postnatal": [
+    [
+      4,
+      9,
+      2
+    ],
+    [
+      3,
+      5,
+      7
+    ],
+    [
+      8,
+      1,
+      6
+    ]
+  ],
+  "ring_numbers": null,
+  "ring_numbers_note": "Not reconstructed before fresh lookup; omit rather than guess",
+  "source_boundary": "prenatal above altar, postnatal below; page top not necessarily geographical north; no historical tracing order inferred",
+  "hypothesis": "Two fixed anchors detect dihedral changes but not arbitrary swaps; test all 28 pair swaps per layout and add exact map verification."
+}
