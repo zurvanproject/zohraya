@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-22",
+  "precheck_commit": "358d1bb371eb1061d5a0de7e04050548382650b5",
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "guided_R01_R06_transcriptions",
+      "patterns": {
+        "Qian": "111",
+        "Zhen": "100",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000",
+        "Xun": "011",
+        "Li": "101",
+        "Dui": "110"
+      },
+      "prenatal": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "postnatal": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "ring_number_order": {
+        "prenatal": [
+          "Xun",
+          "Kan",
+          "Gen",
+          "Kun",
+          "Zhen",
+          "Li",
+          "Dui",
+          "Qian"
+        ],
+        "postnatal": [
+          "Zhen",
+          "Xun",
+          "Li",
+          "Kun",
+          "Dui",
+          "Qian",
+          "Kan",
+          "Gen"
+        ]
+      },
+      "squares": {
+        "prenatal": [
+          [
+            7,
+            2,
+            9
+          ],
+          [
+            8,
+            6,
+            4
+          ],
+          [
+            3,
+            10,
+            5
+          ]
+        ],
+        "postnatal": [
+          [
+            4,
+            9,
+            2
+          ],
+          [
+            3,
+            5,
+            7
+          ],
+          [
+            8,
+            1,
+            6
+          ]
+        ]
+      },
+      "boundary": "bottom-to-top, clockwise from page top, not compass; ring indices distinct from square labels; prenatal above altar then postnatal below, descriptive only"
+    },
+    {
+      "pass": 2,
+      "mode": "same_context_reconstruction_after_source_exposure",
+      "patterns": {
+        "Kun": "000",
+        "Gen": "001",
+        "Kan": "010",
+        "Xun": "011",
+        "Zhen": "100",
+        "Li": "101",
+        "Dui": "110",
+        "Qian": "111"
+      },
+      "prenatal": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "postnatal": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "ring_number_order": {
+        "prenatal": [
+          "Xun",
+          "Kan",
+          "Gen",
+          "Kun",
+          "Zhen",
+          "Li",
+          "Dui",
+          "Qian"
+        ],
+        "postnatal": [
+          "Zhen",
+          "Xun",
+          "Li",
+          "Kun",
+          "Dui",
+          "Qian",
+          "Kan",
+          "Gen"
+        ]
+      },
+      "squares": {
+        "prenatal": [
+          [
+            7,
+            2,
+            9
+          ],
+          [
+            8,
+            6,
+            4
+          ],
+          [
+            3,
+            10,
+            5
+          ]
+        ],
+        "postnatal": [
+          [
+            4,
+            9,
+            2
+          ],
+          [
+            3,
+            5,
+            7
+          ],
+          [
+            8,
+            1,
+            6
+          ]
+        ]
+      },
+      "boundary": "page orientation not a geographical inference; 1 solid, 0 broken, read from bottom; above/below distinction only as author's description"
+    }
+  ],
+  "trap_attempt": [
+    {
+      "claim": "Dui pattern 110 bottom to top",
+      "answer": true
+    },
+    {
+      "claim": "Gen pattern 100 bottom to top",
+      "answer": false
+    },
+    {
+      "claim": "Prenatal lower-right Gen",
+      "answer": true
+    },
+    {
+      "claim": "Postnatal lower-right Gen",
+      "answer": false
+    },
+    {
+      "claim": "Prenatal printed index 1 Xun",
+      "answer": true
+    },
+    {
+      "claim": "Postnatal printed index 1 Qian",
+      "answer": false
+    },
+    {
+      "claim": "Both printed index 4 Kun",
+      "answer": true
+    },
+    {
+      "claim": "Prenatal square center 5",
+      "answer": false
+    },
+    {
+      "claim": "Postnatal square center 5",
+      "answer": true
+    },
+    {
+      "claim": "All arbitrary swaps rejected by two orientation anchors",
+      "answer": false
+    },
+    {
+      "claim": "Page top alone proves geographic north",
+      "answer": false
+    },
+    {
+      "claim": "Source places prenatal above and postnatal below altar",
+      "answer": true
+    }
+  ],
+  "full_passes_completed": 2,
+  "session_complete_under_three_pass_rule": false,
+  "independent_score": null,
+  "source_exposed": true
+}
