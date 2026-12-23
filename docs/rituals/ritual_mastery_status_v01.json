@@ -1,6 +1,6 @@
 {
   "schema": "nasuraya-ritual-mastery-gate/0.1",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "current_focus": "bagua-eight-trigrams",
   "next_new_ritual_allowed": false,
   "learning_mode": "owner-authorized third ritual as source-grounded study; Wuji/Four Guardians retain NOT_MASTERED",
@@ -179,14 +179,14 @@
         "1.231 prenatal",
         "1.232 postnatal"
       ],
-      "sessions_source_assisted_complete": 7,
-      "most_recent_report": "docs/rituals/NASURAYA_BAGUA_R07_2026-12-22_FA.md",
+      "sessions_source_assisted_complete": 8,
+      "most_recent_report": "docs/rituals/NASURAYA_BAGUA_R08_2026-12-23_FA.md",
       "preaudit_commit": "7b78e9818704a55e93a72ed8ff94908b4c95ba41",
-      "report_commit": "47062b7e1eca46854485e558562ffad869b7deb5",
+      "report_commit": "678d899cc293e5719bcea692a9b333e81c9268a5",
       "code": "tools/ritual_bagua_check.py",
-      "raw_results": "docs/rituals/NASURAYA_BAGUA_R07_2026-12-22_RESULTS.json",
+      "raw_results": "docs/rituals/NASURAYA_BAGUA_R08_2026-12-23_RESULTS.json",
       "last_session": {
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "three_full_textual_passes": true,
         "complete_passes": 3,
         "scope": "eight patterns, both positional and numbered rings, both square numeric-label matrices",
@@ -195,7 +195,11 @@
         "postnatal_positions_checked": "8/8",
         "both_numbered_rings": "8/8 each assisted",
         "both_square_transcriptions": "9/9 each assisted",
-        "prelookup_ring_numbers_omitted": true,
+        "prelookup_ring_numbers_omitted": false,
+        "prelookup_ring_numbers": {
+          "prenatal": "8/8",
+          "postnatal": "0/8, uniform -1 mod 8"
+        },
         "prelookup_squares": "18/18 context-assisted",
         "self_authored_traps": "12/12 assisted",
         "independent_score": null,
@@ -220,9 +224,9 @@
         "real_delayed_context_isolated_recall": true,
         "physical_mastery_claim": false
       },
-      "next_step": "Prioritize initial recall of both numbered rings together with all other fields before opening sources; use exact mapping rather than anchors alone. Seek context-isolated delayed recall and independent assessor; no fourth ritual.",
-      "prelookup_commit": "358d1bb371eb1061d5a0de7e04050548382650b5",
-      "passes12_commit": "62775fd5d03269638bceacee124ca763f042cf02",
+      "next_step": "Recheck the numbered rings in prelookup, especially postnatal origin at page left; keep full exact field checking; periodic Wuji/Four Guardians review due in a subsequent session. Seek genuinely isolated delayed recall and independent assessor. No fourth ritual.",
+      "prelookup_commit": "a34346600335c6d03b4430bafe4d539cf7b85d68",
+      "passes12_commit": "399e062ec956f1e98ddf456440c1194ab6d10323",
       "latest_checker": "tools/ritual_bagua_r04_check.cjs",
       "source_scope_correction": {
         "date": "2026-12-14",
@@ -323,6 +327,23 @@
           "two_anchors_rejected_single_swaps": 13
         },
         "scope": "distinct-symbol permutations only; not source authenticity",
+        "official_mastery_gate_changed": false,
+        "independent_score": null
+      },
+      "supplementary_numbering_origin_lesson": {
+        "date": "2026-12-23",
+        "audit": "docs/rituals/NASURAYA_BAGUA_R08_2026-12-23_AUDIT.json",
+        "audit_commit": "f615c9ef076c4adf8ff7f43c2c8f5ff40f727454",
+        "prelookup_postnatal_offset_mod8": 7,
+        "number_one_page_positions": {
+          "prenatal": "upper_right",
+          "postnatal": "left"
+        },
+        "wrong_cyclic_or_reversed_numberings": 30,
+        "clockwise_only_rejected": 16,
+        "clockwise_and_origin_rejected": 30,
+        "correct_controls_accepted": 2,
+        "scope": "fixed correct symbol layouts and cyclic/reversed-cyclic numbering only",
         "official_mastery_gate_changed": false,
         "independent_score": null
       }
