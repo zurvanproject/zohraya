@@ -5,8 +5,10 @@ Run python -B -m tools.nasu_collect_project_status --report --pretty.
 Only fixed unauthenticated HTTPS GET endpoints are used. No credentials,
 environment tokens, model calls, commands, files, or remote mutations are used.
 Issue comments are a bounded tail, not a complete or atomic server history.
-Only the four supported owner request/receipt types survive projection; other
-comment bodies and private owner fields are never emitted.
+Use --github-only for a desktop observer without public social requests.
+Supported reports cover the agent, probe, repo, research, Awake and inventory.
+Owner notes and unrelated comment bodies are excluded from the projection.
+Each receipt has its own age. Reading the queue never posts a new request.
 Collection status describes source coverage, not runtime health or full history.
 """
 from __future__ import annotations
