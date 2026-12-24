@@ -1,9 +1,11 @@
 """Resume the installed Arcane -> Unity -> review chain on one Ubuntu host."""
+import ast
 import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import sqlite3
 import stat
 import subprocess
@@ -90,6 +92,14 @@ def verify(practice, report, history, old_p, old_r, old_lesson):
     raw, ps = read(practice)
     receipt, rs = read(report)
     require(ps != old_p and rs != old_r and rs[2] >= ps[2], "STALE_RECEIPT")
+    key, new_lesson = match(raw, receipt, history)
+    require(stamp(practice) == ps and stamp(report) == rs, "INPUT_CHANGED")
+    return key[:12], ("FIRST_OBSERVED" if old_lesson is None else
+                      "REPEATED_LESSON" if old_lesson == new_lesson else "CHANGED_LESSON")
+
+
+def match(raw, receipt, history):
+    """Content agreement only. Never infer that a new lesson was written."""
     new_lesson = lesson(raw)
     key = digest(raw)
     out = json.loads(receipt)
@@ -105,9 +115,7 @@ def verify(practice, report, history, old_p, old_r, old_lesson):
         row = db.execute("SELECT source FROM history WHERE sha=? AND length(source)<=? LIMIT 1",
                          (key, LIMIT)).fetchone()
     require(row and row[0] == raw, "HISTORY_MISMATCH")
-    require(stamp(practice) == ps and stamp(report) == rs, "INPUT_CHANGED")
-    return key[:12], ("FIRST_OBSERVED" if old_lesson is None else
-                      "REPEATED_LESSON" if old_lesson == new_lesson else "CHANGED_LESSON")
+    return key, new_lesson
 
 
 def preflight():
@@ -274,13 +282,263 @@ def resume():
         raise
 
 
+# The sidecar inherits the unit's working directory, identity and restrictions.
+# Keep the original program, its SQL, prompt, schema and validation in place.
+RESPONSE_HELPERS = '''
+import json as _json
+
+def _compact(payload):
+    msg = payload["messages"][0]
+    if msg["role"] != "system" or not isinstance(payload.get("format"), dict):
+        raise SystemExit("REVIEW_V2 REQUEST_SHAPE")
+    msg["content"] += (
+        "\\nReturn just one JSON object. Use only critique, revision and test. "
+        "Write one short Persian sentence per field, about 12 to 22 words. "
+        "Specify a measurable comparison in test. No markdown or extra commentary."
+    )
+    return payload
+
+def _envelope(response):
+    try:
+        packet = _json.load(response)
+    except (ValueError, UnicodeError):
+        raise SystemExit("REVIEW_V2 HTTP_JSON") from None
+    if not isinstance(packet, dict) or packet.get("error"):
+        raise SystemExit("REVIEW_V2 API_ERROR")
+    if packet.get("done_reason") == "length":
+        raise SystemExit("REVIEW_V2 TOKEN_LIMIT")
+    if packet.get("done") is not True or packet.get("done_reason") != "stop":
+        raise SystemExit("REVIEW_V2 INCOMPLETE")
+    return packet
+
+def _draft(packet):
+    message = packet.get("message")
+    text = message.get("content") if isinstance(message, dict) else None
+    if not isinstance(text, str) or not text.strip():
+        raise SystemExit("REVIEW_V2 EMPTY_CONTENT")
+    try:
+        data = _json.loads(text)
+    except ValueError:
+        raise SystemExit("REVIEW_V2 CONTENT_JSON") from None
+    if not isinstance(data, dict) or set(data) != {"critique", "revision", "test"}:
+        raise SystemExit("REVIEW_V2 DRAFT_SHAPE")
+    return data
+'''
+
+
+def sidecar(original, src):
+    """Apply four expression edits to a recognized v1 program, never run it here."""
+    code = src.decode("utf-8")
+    tree = ast.parse(code)
+    strings = [n.value for n in ast.walk(tree)
+               if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+    normalized = " ".join(" ".join(strings).lower().split()).replace(" ", "")
+    for marker in ("review_tries", "coalesce(t.n,0)<3", "orderbycoalesce(t.n,0),h.rowidlimit1",
+                   "review='pending'", "review='draft'", "invalid_draft", "auto_draft_ok",
+                   "critique", "revision", "test", "qwen3:4b-instruct", "textual-simulation"):
+        require(marker in normalized, "REVIEW_VERSION " + marker)
+    calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)]
+
+    def one(name, predicate=lambda node: True):
+        matches = [c for c in calls if ast.unparse(c.func) == name and predicate(c)]
+        require(len(matches) == 1, "REVIEW_CALL " + name)
+        return matches[0]
+
+    conn = one("http.client.HTTPConnection")
+    require([ast.literal_eval(arg) for arg in conn.args] == ["127.0.0.1", 11434],
+            "REVIEW_ENDPOINT")
+    timeout = [k.value for k in conn.keywords if k.arg == "timeout"]
+    require(len(timeout) == 1 and ast.literal_eval(timeout[0]) in (480, 1200), "REVIEW_TIMEOUT")
+    req = one("c.request")
+    require(len(req.args) >= 3 and [ast.literal_eval(arg) for arg in req.args[:2]]
+            == ["POST", "/api/chat"], "REVIEW_API")
+    body = one("json.dumps", lambda c: c.args and ast.unparse(c.args[0]) == "q")
+    require(body in ast.walk(req.args[2]), "REVIEW_PAYLOAD")
+    outer = one("json.load", lambda c: ast.unparse(c) == "json.load(res)")
+    inner = one("json.loads", lambda c: ast.unparse(c) == "json.loads(out['message']['content'])")
+    edits = [(timeout[0], b"1200"), (body.args[0], b"_compact(q)"),
+             (outer, b"_envelope(res)"), (inner, b"_draft(out)")]
+    lines = src.splitlines(keepends=True)
+    for node, new in sorted(edits, key=lambda pair: (pair[0].lineno, pair[0].col_offset),
+                            reverse=True):
+        require(node.lineno == node.end_lineno, "MULTILINE_EXPRESSION")
+        line = lines[node.lineno-1]
+        lines[node.lineno-1] = line[:node.col_offset] + new + line[node.end_col_offset:]
+    guard = ("import hashlib as _hash\n"
+             f"with open({str(original)!r},'rb') as _base:\n"
+             f"    if _hash.sha256(_base.read()).hexdigest() != {digest(src)!r}:\n"
+             "        raise SystemExit('REVIEW_V2 BASE_CHANGED')\n")
+    result = (guard + RESPONSE_HELPERS).encode() + b"".join(lines)
+    compile(result, "<review-sidecar>", "exec")
+    return result
+
+
+def snapshot():
+    practice = BASE/"arcane-v1/practice/latest.json"
+    report = BASE/"unity-core-v1/coordination.json"
+    history = BASE/"unity-core-v1/arcane-memory-v1/history.sqlite3"
+    raw, ps = read(practice)
+    receipt, rs = read(report)
+    key, _ = match(raw, receipt, history)
+    with closing(sqlite3.connect(history.as_uri()+"?mode=ro", uri=True, timeout=5)) as db:
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("PRAGMA query_only=ON")
+        db.execute("BEGIN")
+        joins = " FROM history h LEFT JOIN review_tries t ON h.id=t.id "
+        rows = db.execute("SELECT h.id,h.review,coalesce(t.n,0)" + joins +
+                          "WHERE h.sha=? AND h.source=? LIMIT 2", (key, raw)).fetchall()
+        require(len(rows) == 1, "AMBIGUOUS_HISTORY")
+        item, stage, attempts = rows[0]
+        require(isinstance(attempts, int) and 0 <= attempts <= 3, "ATTEMPT_STATE")
+        head = db.execute("SELECT h.id" + joins +
+                          "WHERE h.review='pending' AND coalesce(t.n,0)<3 "
+                          "ORDER BY coalesce(t.n,0),h.rowid LIMIT 1").fetchone()
+    require(stamp(practice) == ps and stamp(report) == rs, "INPUT_CHANGED")
+    return (key, item, ps, rs), stage, attempts, head == (item,)
+
+
+def create(path, data, changes, mode):
+    with path.open("xb") as f:
+        changes.append(("conf", (path, data)))
+        f.write(data)
+        os.fchmod(f.fileno(), mode)
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def service_matches(path):
+    line = prop(REVIEW, "ExecStart")
+    return (line.count("argv[]=") == 1 and
+            re.search(r"argv\[\]=/usr/bin/python3 (?:-I -B|-IB) " + re.escape(str(path)) +
+                      r"\s*;\s*ignore_errors=no\b", line) is not None)
+
+
+def install_review(changes):
+    original = SYSTEM/(UNITY + ".d")/"review-v1.py"
+    folder = SYSTEM/(REVIEW + ".d")
+    secure_dir(original.parent)
+    require(service_matches(original), "REVIEW_EXEC_CHANGED")
+    require(prop(REVIEW, "WorkingDirectory") == str(BASE/"unity-core-v1/arcane-memory-v1")
+            and prop(REVIEW, "Restart") == "no", "REVIEW_UNIT_CHANGED")
+    st = original.lstat()
+    require(st.st_uid == 0 and stat.S_ISREG(st.st_mode) and not st.st_mode & 0o022,
+            "UNSAFE_REVIEW_SOURCE")
+    src = read(original)[0]
+    new = sidecar(original, src)
+    if not folder.exists():
+        folder.mkdir(mode=0o755)
+        changes.append(("dir", folder))
+    secure_dir(folder)
+    script = folder/"review-compact.py"
+    conf = folder/"98-arcane-compact.conf"
+    require(not script.exists() and not conf.exists(), "REVIEW_CONFIG_EXISTS")
+    data = ("[Service]\nTimeoutStartSec=22min\nExecStart=\n"
+            f"ExecStart=/usr/bin/python3 -I -B {script}\n").encode()
+    create(script, new, changes, st.st_mode & 0o644)
+    os.chown(script, 0, st.st_gid)
+    create(conf, data, changes, 0o644)
+    ctl("daemon-reload")
+    require(service_matches(script) and read(original)[0] == src and read(script)[0] == new,
+            "REVIEW_OVERRIDE_NOT_APPLIED")
+    return script
+
+
+def failure_info(started):
+    """Classify only this invocation's messages. Do not copy prompts or logs."""
+    if not started:
+        return "NO_DETAIL"
+    try:
+        proc = subprocess.run(["/usr/bin/journalctl", "--no-pager", "-b", "-u", REVIEW,
+                               "-n", "60", "-o", "json", "--output-fields=MESSAGE"],
+                              capture_output=True, timeout=8, check=True)
+        messages = []
+        for line in reversed(proc.stdout.splitlines()):
+            record = json.loads(line)
+            if int(record["__MONOTONIC_TIMESTAMP"]) < started:
+                break
+            messages.append(str(record.get("MESSAGE", "")))
+        if any(re.search(r"Permission denied|Read-only file system|No space left|"
+                         r"database is locked|sqlite3\.\w+Error:|FileNotFoundError:", m)
+               for m in messages):
+            return "LOCAL_IO"
+        for m in messages:
+            category = re.search(
+                r"REVIEW_V2 [A-Z_]{1,32}|TimeoutError:|JSONDecodeError:|OSError:|"
+                r"OLLAMA_HTTP_[0-9]{3}|INVALID_DRAFT|RETRY_LIMIT|QUEUE_EMPTY", m)
+            if category:
+                if category.group() == "JSONDecodeError:":
+                    for msg in messages:
+                        code = "".join(msg.split()).replace("'", '"')
+                        if 'json.loads(out["message"]["content"])' in code:
+                            return "CONTENT_JSON"
+                        if "out=json.load(res)" in code:
+                            return "HTTP_JSON"
+                return category.group()
+    except Exception:
+        pass
+    return "NO_DETAIL"
+
+
+def explain_failure(previous):
+    started = start_time(REVIEW)
+    if started > previous:
+        say("REVIEW_ERROR", failure_info(started))
+
+
+def review_once():
+    preflight()
+    for s, d in EDGES:
+        require(d in prop(s, "OnSuccess").split(), "MISSING_HOOK " + s)
+    for s in SERVICES[:3]:
+        require(prop(s, "ActiveState") == "inactive" and
+                prop(s, "Result") in ("", "success"), "CHECK_UPSTREAM " + s)
+    before = snapshot()
+    identity, stage, attempts, first = before
+    say("CURRENT", identity[0][:12], "tries=" + str(attempts), "queue_head=" + str(first))
+    require(stage == "pending", "NOT_PENDING")
+    require(attempts < 3, "RETRY_LIMIT")
+    require(first, "ANOTHER_ITEM_FIRST")
+    changes = []
+    previous = start_time(REVIEW)
+    if prop(REVIEW, "ActiveState") == "failed":
+        prior = failure_info(previous)
+        say("LAST_REVIEW", prior)
+        require(prior != "LOCAL_IO", "CHECK_STORAGE_OR_PERMISSIONS")
+    try:
+        script = install_review(changes)
+        preflight()
+        require(snapshot() == before and start_time(REVIEW) == previous, "QUEUE_CHANGED")
+        say("ONE_REVIEW", "attempt=" + str(attempts+1))
+        ctl("start", "--no-block", REVIEW)
+        try:
+            wait_done(REVIEW, previous, time.monotonic() + 1370)
+        except Stop:
+            explain_failure(previous)
+            raise
+        expected = identity, "draft", attempts+1, False
+        require(snapshot() == expected, "NO_MATCHING_DRAFT")
+        say("DRAFT_SAVED", identity[0][:12], "approval=pending")
+        activate_timers(changes)
+        require(service_matches(script) and snapshot() == expected, "CHANGED_AFTER_TIMERS")
+        for s in SERVICES:
+            require(prop(s, "ActiveState") != "failed", "FAILED_AFTER_TIMERS " + s)
+        say("REVIEW_RESTORED", "current=draft", "timers=3/3")
+    except BaseException:
+        rollback(changes)
+        raise
+
+
 def main():
-    if os.geteuid() != 0 or sys.argv[1:] != ["activate"] or not sys.flags.isolated:
+    if (os.geteuid() != 0 or sys.argv[1:] not in (["activate"], ["review-once"])
+            or not sys.flags.isolated):
         raise Stop("ROOT_ISOLATED_ACTIVATION_ONLY")
     os.umask(0o022)
     with open("/run/nasuraya-arcane-resume.lock", "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        resume()
+        if sys.argv[1] == "review-once":
+            review_once()
+        else:
+            resume()
 
 
 if __name__ == "__main__":
