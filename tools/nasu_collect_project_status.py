@@ -5,8 +5,10 @@ Run python -B -m tools.nasu_collect_project_status --report --pretty.
 Only fixed unauthenticated HTTPS GET endpoints are used. No credentials,
 environment tokens, model calls, commands, files, or remote mutations are used.
 Issue comments are a bounded tail, not a complete or atomic server history.
-Only the four supported owner request/receipt types survive projection; other
-comment bodies and private owner fields are never emitted.
+Use --github-only for a desktop observer without public social requests.
+Supported reports cover the agent, probe, repo, research, Awake and inventory.
+Owner notes and unrelated comment bodies are excluded from the projection.
+Each receipt has its own age. Reading the queue never posts a new request.
 Collection status describes source coverage, not runtime health or full history.
 """
 from __future__ import annotations
@@ -39,17 +41,17 @@ MAX_RESPONSE_BYTES = 4 * 1024 * 1024
 MAX_OUTPUT_BYTES = 8 * 1024 * 1024
 TIMEOUT_SECONDS = 8
 TOTAL_SECONDS = 45
-ACTIONS = frozenset(("agent-status", "agent-probe", "repo", "research-status"))
+ACTIONS = frozenset(("agent-status", "agent-probe", "repo", "research-status", *integration.DEVICE_ACTIONS))
 OWNER = "zurvanproject"
 HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 UUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\Z")
-REQUEST = re.compile(r"nasu-linux: (agent-status|agent-probe|repo|research-status)\Z")
+REQUEST = integration.REQUEST
 RESULT_ID = re.compile(r"\Anasu-linux-result request_id=([1-9][0-9]{0,18})\n")
-RESULT_ACTION = re.compile(r"\Anasu-linux-result request_id=([1-9][0-9]{0,18})\naction=([a-z-]{1,40});")
+RESULT_ACTION = re.compile(r"\Anasu-linux-result request_id=([1-9][0-9]{0,18})\naction=([a-z0-9-]{1,40});")
 FENCE = chr(96) * 3
 FRAME = re.compile(
     r"\Anasu-linux-result request_id=([1-9][0-9]{0,18})\n"
-    r"action=(agent-status|agent-probe|repo|research-status); utc=([^\n]{1,40})\n"
+    r"action=(agent-status|agent-probe|repo|research-status|awake-status|v2-inventory); utc=([^\n]{1,40})\n"
     r"host=ubuntu-iran; result:\n" + FENCE + r"text\n([^\r]*)\n" + FENCE + r"\s*\Z"
 )
 
@@ -279,6 +281,12 @@ def _safe_body(body, now):
             value = strict_json(lines[1])
             integration._diagnostics(value, action, now)
             payload = "exit=0\n" + json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        elif action in integration.DEVICE_ACTIONS:
+            value = integration._device_payload(action, lines)
+            if action == "v2-inventory":
+                payload = "exit=0\n" + json.dumps(value, sort_keys=True, separators=(",", ":"))
+            else:
+                payload = "\n".join(lines)
         elif action == "repo":
             if len(lines) < 4 or not re.fullmatch(r"## main\.\.\.origin/main(?: \[(?:ahead|behind) [1-9][0-9]*(?:, (?:ahead|behind) [1-9][0-9]*)?\])?", lines[1]):
                 raise ValueError("invalid_repo")
@@ -310,7 +318,7 @@ def _safe_body(body, now):
 
 def project_comments(rows, now):
     owners = [r for r in rows if isinstance(r, dict) and isinstance(r.get("user"), dict) and r["user"].get("login") == OWNER]
-    known = {r.get("id") for r in owners if isinstance(r.get("body"), str) and REQUEST.fullmatch(r["body"].strip())}
+    known = {r.get("id") for r in owners if integration._request(r.get("body"))}
     result, rejected = [], 0
     for row in owners:
         body = row.get("body")
@@ -318,7 +326,7 @@ def project_comments(rows, now):
             rejected += 1
             continue
         # Prefix matching is bounded even if an unrelated comment is very large.
-        request = REQUEST.fullmatch(body.strip())
+        request = integration._request(body)
         candidate = RESULT_ID.match(body[:100])
         action = RESULT_ACTION.match(body[:200])
         if not request and not (candidate and (int(candidate[1]) in known or action and action[2] in ACTIONS)):
@@ -334,7 +342,7 @@ def project_comments(rows, now):
                     "created_at": valid_time(row["created_at"]),
                     "updated_at": valid_time(row["updated_at"]),
                     "html_url": row["html_url"]}
-            safe["body"] = body.strip() if request else _safe_body(body if len(body) <= 20000 else body[:100], now)
+            safe["body"] = request[0] if request else _safe_body(body if len(body) <= 20000 else body[:100], now)
             safe["body_projection"] = "request" if request else "validated_metadata_or_invalid_sentinel"
             safe["source_body_sha256"] = hashlib.sha256(body.encode()).hexdigest()
             result.append(safe)
@@ -361,6 +369,7 @@ def latest_groups_resolved(rows):
     """Only current events determine tail paging; old orphan receipts do not."""
     groups = {"agent-status": "diagnostics", "agent-probe": "diagnostics",
               "repo": "repo", "research-status": "research-status"}
+    groups.update({name: name for name in integration.DEVICE_ACTIONS})
     requests, events = {}, {group: [] for group in set(groups.values())}
     for row in rows:
         request = REQUEST.fullmatch(row["body"])
@@ -379,6 +388,8 @@ def latest_groups_resolved(rows):
             events[group].append((row["created_at"], row["id"], "receipt", request_id))
     for group, candidates in events.items():
         if not candidates:
+            if group in integration.DEVICE_ACTIONS:
+                continue  # optional, but never ignore a visible orphan reply
             return False
         latest = max(candidates, key=lambda item: (
             dt.datetime.fromisoformat(item[0].replace("Z", "+00:00")), item[1]))
@@ -389,7 +400,7 @@ def latest_groups_resolved(rows):
     return True
 
 
-def collect(*, client=None, now=utc_now):
+def collect(*, client=None, now=utc_now, github_only=False):
     client = client or PublicClient(now=now)
     started = stamp(now())
     errors = []
@@ -405,8 +416,8 @@ def collect(*, client=None, now=utc_now):
     raw_main, main_meta = read(MAIN_URL)
     # Reserve coverage of the second origin before potentially lengthy GitHub
     # pagination. These observations are reused below, never fetched twice.
-    profile, profile_meta = read(PROFILE_URL)
-    feed, feed_meta = read(FEED_URL)
+    profile, profile_meta = (None, None) if github_only else read(PROFILE_URL)
+    feed, feed_meta = (None, None) if github_only else read(FEED_URL)
     github = None
     try:
         sha = raw_main["commit"]["sha"]
@@ -548,16 +559,17 @@ def collect(*, client=None, now=utc_now):
     g = bundle.get("github", {})
     s = bundle.get("server", {}).get("collection_coverage", {})
     m = bundle.get("moltbook", {})
-    complete = (len(available) == 3 and not errors and g.get("pull_requests_complete") is True
+    requested = ["github", "server"] if github_only else ["github", "server", "moltbook"]
+    complete = (available == requested and not errors and g.get("pull_requests_complete") is True
         and g.get("workflow_coverage", {}).get("state") == "observed"
         and not g.get("workflow_coverage", {}).get("rejected_rows")
         and bool(s.get("pages_observed")) and not s.get("rejected_rows")
         and not s.get("conflicting_transport_rows") and not s.get("linked_request_ids_missing")
-        and "feed" in m and not m["feed"].get("rejected_rows"))
+        and (github_only or "feed" in m and not m["feed"].get("rejected_rows")))
     status = "unavailable" if not available else "complete" if complete else "partial"
     bundle["collection"] = {"schema": "nasuraya-public-collection/1", "started_at_utc": started,
         "completed_at_utc": stamp(now()), "mode": "PUBLIC_GET_ONLY", "authentication": "none",
-        "status": status, "available_components": available,
+        "status": status, "available_components": available, "requested_components": requested,
         "status_scope": "requested_bounded_sources_not_runtime_health_or_full_history",
         "requests": list(client.requests), "errors": errors, "requests_limit": MAX_REQUESTS,
         "per_request_bytes_limit": MAX_RESPONSE_BYTES, "time_budget_seconds": TOTAL_SECONDS,
@@ -568,11 +580,12 @@ def collect(*, client=None, now=utc_now):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", action="store_true", help="Project the collected bundle through the offline coordinator")
+    parser.add_argument("--github-only", action="store_true", help="Only read public GitHub data and Bridge receipts")
     parser.add_argument("--pretty", action="store_true")
     args = parser.parse_args(argv)
     try:
-        bundle = collect()
-        result = integration.assemble(bundle) if args.report else bundle
+        bundle = collect(github_only=args.github_only)
+        result = integration.assemble(bundle, github_only=args.github_only) if args.report else bundle
         if args.report:
             result["collection"] = bundle["collection"]
             result["collection_coverage"] = {name: {key: value for key, value in bundle.get(name, {}).items()
