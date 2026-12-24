@@ -1,0 +1,92 @@
+{
+  "scope": "offline, source-exposed",
+  "trials": [
+    {
+      "case": "offset",
+      "off": {
+        "check": "clockwise",
+        "correct": false,
+        "accepted_clean": true,
+        "recalled": [],
+        "no_reference_abstains": true,
+        "same_request": "ac46a32b601e1191389e0f538c0dab6d2f569333d94bfbd45865d3fd00cb7c2c"
+      },
+      "on": {
+        "check": "patterns",
+        "correct": true,
+        "accepted_clean": true,
+        "recalled": [
+          "offset-teach"
+        ],
+        "no_reference_abstains": true,
+        "same_request": "ac46a32b601e1191389e0f538c0dab6d2f569333d94bfbd45865d3fd00cb7c2c"
+      }
+    },
+    {
+      "case": "swap",
+      "off": {
+        "check": "origin",
+        "correct": false,
+        "accepted_clean": true,
+        "recalled": [],
+        "no_reference_abstains": true,
+        "same_request": "da77902ede32c26f36aee901a137c27595039ec4ee82a7ae2ac2342f22ece19e"
+      },
+      "on": {
+        "check": "patterns",
+        "correct": true,
+        "accepted_clean": true,
+        "recalled": [
+          "swap-teach"
+        ],
+        "no_reference_abstains": true,
+        "same_request": "da77902ede32c26f36aee901a137c27595039ec4ee82a7ae2ac2342f22ece19e"
+      }
+    },
+    {
+      "case": "lines",
+      "off": {
+        "check": "positions",
+        "correct": false,
+        "accepted_clean": true,
+        "recalled": [],
+        "no_reference_abstains": true,
+        "same_request": "c53b26a15a3e01905631da6dea5c27d24c921ad123df5f1a3e40ca9e21423efe"
+      },
+      "on": {
+        "check": "patterns",
+        "correct": true,
+        "accepted_clean": true,
+        "recalled": [
+          "lines-teach"
+        ],
+        "no_reference_abstains": true,
+        "same_request": "c53b26a15a3e01905631da6dea5c27d24c921ad123df5f1a3e40ca9e21423efe"
+      }
+    }
+  ],
+  "quick_check_diagnostic": {
+    "uniform_prior": {
+      "schema": "nasuraya-calibration-preview/0.1",
+      "status": "DESCRIPTIVE_ONLY",
+      "n": 6,
+      "accuracy": 0.5,
+      "ece_5bin": 0.0,
+      "brier": 0.25,
+      "model_calls": 0,
+      "weight_updates": 0,
+      "subjective_awareness_proven": false
+    },
+    "one_negative_laplace": {
+      "schema": "nasuraya-calibration-preview/0.1",
+      "status": "DESCRIPTIVE_ONLY",
+      "n": 6,
+      "accuracy": 0.5,
+      "ece_5bin": 0.166667,
+      "brier": 0.277778,
+      "model_calls": 0,
+      "weight_updates": 0,
+      "subjective_awareness_proven": false
+    }
+  }
+}

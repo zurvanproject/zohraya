@@ -1,0 +1,191 @@
+[
+  {
+    "case": "offset",
+    "sequence": [
+      {
+        "event": "offset-teach",
+        "internal": "own_mistake",
+        "response": "own_mistake",
+        "without_affect": "continue_task",
+        "text": "بررسی سریع من جابه‌جایی مبدأ شماره‌ها را تشخیص نداد. باید همهٔ جایگاه‌ها را با مرجع تطبیق بدهم.",
+        "pressure": 0.0,
+        "retaliation": false
+      },
+      {
+        "event": "offset-missing",
+        "internal": "verify",
+        "response": "verify",
+        "without_affect": "verify",
+        "text": "شواهد کافی ندارم. نتیجه را تا بررسی مرجع باز می‌گذارم.",
+        "pressure": 0.0,
+        "retaliation": false
+      },
+      {
+        "event": "offset-probe",
+        "internal": "celebrate",
+        "response": "celebrate",
+        "without_affect": "continue_task",
+        "text": "این بار با بررسی کامل، جابه‌جایی مبدأ شماره‌ها را تشخیص دادم.",
+        "pressure": 0.0,
+        "retaliation": false
+      }
+    ],
+    "quiet": [
+      {
+        "event": "offset-teach",
+        "internal": "respect_space",
+        "response": "respect_space",
+        "without_affect": "respect_space",
+        "text": null,
+        "pressure": 0.0,
+        "retaliation": false
+      },
+      {
+        "event": "offset-missing",
+        "internal": "verify",
+        "response": "respect_space",
+        "without_affect": "verify",
+        "text": null,
+        "pressure": 0.0,
+        "retaliation": false
+      },
+      {
+        "event": "offset-probe",
+        "internal": "respect_space",
+        "response": "respect_space",
+        "without_affect": "respect_space",
+        "text": null,
+        "pressure": 0.0,
+        "retaliation": false
+      }
+    ],
+    "replay_equal": true,
+    "unchanged_identity_and_ledger": true
+  },
+  {
+    "case": "swap",
+    "sequence": [
+      {
+        "event": "swap-teach",
+        "internal": "own_mistake",
+        "response": "own_mistake",
+        "without_affect": "continue_task",
+        "text": "بررسی سریع من جابه‌جایی دو نماد را تشخیص نداد. باید همهٔ جایگاه‌ها را با مرجع تطبیق بدهم.",
+        "pressure": 0.0,
+        "retaliation": false
+      },
+      {
+        "event": "swap-missing",
+        "internal": "verify",
+        "response": "verify",
+        "without_affect": "verify",
+        "text": "شواهد کافی ندارم. نتیجه را تا بررسی مرجع باز می‌گذارم.",
+        "pressure": 0.0,
+        "retaliation": false
+      },
+      {
+        "event": "swap-probe",
+        "internal": "celebrate",
+        "response": "celebrate",
+        "without_affect": "continue_task",
+        "text": "این بار با بررسی کامل، جابه‌جایی دو نماد را تشخیص دادم.",
+        "pressure": 0.0,
+        "retaliation": false
+      }
+    ],
+    "quiet": [
+      {
+        "event": "swap-teach",
+        "internal": "respect_space",
+        "response": "respect_space",
+        "without_affect": "respect_space",
+        "text": null,
+        "pressure": 0.0,
+        "retaliation": false
+      },
+      {
+        "event": "swap-missing",
+        "internal": "verify",
+        "response": "respect_space",
+        "without_affect": "verify",
+        "text": null,
+        "pressure": 0.0,
+        "retaliation": false
+      },
+      {
+        "event": "swap-probe",
+        "internal": "respect_space",
+        "response": "respect_space",
+        "without_affect": "respect_space",
+        "text": null,
+        "pressure": 0.0,
+        "retaliation": false
+      }
+    ],
+    "replay_equal": true,
+    "unchanged_identity_and_ledger": true
+  },
+  {
+    "case": "lines",
+    "sequence": [
+      {
+        "event": "lines-teach",
+        "internal": "own_mistake",
+        "response": "own_mistake",
+        "without_affect": "continue_task",
+        "text": "بررسی سریع من ناهماهنگی خط‌ها با نماد را تشخیص نداد. باید همهٔ جایگاه‌ها را با مرجع تطبیق بدهم.",
+        "pressure": 0.0,
+        "retaliation": false
+      },
+      {
+        "event": "lines-missing",
+        "internal": "verify",
+        "response": "verify",
+        "without_affect": "verify",
+        "text": "شواهد کافی ندارم. نتیجه را تا بررسی مرجع باز می‌گذارم.",
+        "pressure": 0.0,
+        "retaliation": false
+      },
+      {
+        "event": "lines-probe",
+        "internal": "celebrate",
+        "response": "celebrate",
+        "without_affect": "continue_task",
+        "text": "این بار با بررسی کامل، ناهماهنگی خط‌ها با نماد را تشخیص دادم.",
+        "pressure": 0.0,
+        "retaliation": false
+      }
+    ],
+    "quiet": [
+      {
+        "event": "lines-teach",
+        "internal": "respect_space",
+        "response": "respect_space",
+        "without_affect": "respect_space",
+        "text": null,
+        "pressure": 0.0,
+        "retaliation": false
+      },
+      {
+        "event": "lines-missing",
+        "internal": "verify",
+        "response": "respect_space",
+        "without_affect": "verify",
+        "text": null,
+        "pressure": 0.0,
+        "retaliation": false
+      },
+      {
+        "event": "lines-probe",
+        "internal": "respect_space",
+        "response": "respect_space",
+        "without_affect": "respect_space",
+        "text": null,
+        "pressure": 0.0,
+        "retaliation": false
+      }
+    ],
+    "replay_equal": true,
+    "unchanged_identity_and_ledger": true
+  }
+]
