@@ -403,5 +403,78 @@ class ProjectIntegrationTests(unittest.TestCase):
             hub.assemble(bundle(), now=NOW.replace(tzinfo=None))
 
 
+class LinkedStatusTests(unittest.TestCase):
+    awake = ("AWAKE_CURRENT=PAUSED:0;EV=5;Q=8;T=2;L=3\n"
+             "AWAKE_HEALTH=OK;STATE=VERSIONED;INTEGRITY=ok;GATE=ENABLED;TIMER=active;BOOT=enabled;LAST=success")
+    inventory = {"state": "PINNED_INVENTORY_OK", "counts": {"nodes": 5, "routes": 2, "systems": 1},
+                 "unverified_requirements": 7, "body_modified": False, "memory_modified": False, "body_validated": False}
+
+    def pair(self, action, payload, ident=120):
+        req = comment(ident, "nasu-linux: " + action, "2026-11-22T13:04:20Z")
+        res = receipt(None, request=ident, action=action, number=ident + 1)
+        res["body"] = res["body"].replace("null", payload)
+        return [req, res]
+
+    def linked(self, comments, now=NOW):
+        data = bundle()
+        data["server"]["comments"].extend(comments)
+        return hub.assemble(data, now=now)["components"]["server"]["related_receipts"]
+
+    def test_receipts_keep_independent_times_and_inventory_scope(self):
+        rows = self.pair("awake-status", self.awake) + self.pair("v2-inventory", json.dumps(self.inventory), 122)
+        result = self.linked(list(reversed(rows)))
+        self.assertIs(result["awake-status"]["observation"]["paused"], False)
+        self.assertEqual(result["awake-status"]["observation"]["counters"]["Q"], 8)
+        self.assertEqual(result["awake-status"]["observation"]["flags"]["timer"], "active")
+        self.assertEqual(result["v2-inventory"]["observation"], self.inventory)
+        self.assertEqual(result["v2-inventory"]["receipt_freshness"]["state"], "fresh")
+        stale = self.linked(rows, NOW + dt.timedelta(hours=3))
+        self.assertEqual(stale["awake-status"]["receipt_freshness"]["state"], "stale")
+        self.assertEqual(stale["v2-inventory"]["receipt_freshness"]["state"], "stale")
+
+    def test_pending_duplicate_edited_and_wrong_action_never_reuse_success(self):
+        action = "awake-status"
+        a, b = self.pair(action, self.awake)
+        c, d = self.pair(action, self.awake, 122)
+        self.assertEqual(self.linked([a, b, c])[action]["state"], "awaiting_receipt")
+        self.assertEqual(self.linked([a, b, c, d, d])[action]["state"], "invalid_receipt")
+        self.assertEqual(self.linked([a, b, c, d, comment(124, d["body"])])[action]["state"], "ambiguous_receipts")
+        self.assertEqual(self.linked([a, b, c, dict(d, updated_at="2026-11-22T13:04:27Z")])[action]["state"],
+                         "awaiting_receipt")
+        for altered in (d["body"].replace(action, "repo"), d["body"].replace("ubuntu-iran", "other"),
+                        d["body"].replace("exit=0", "exit=1"), d["body"].replace("13:04:25", "13:04:15")):
+            self.assertEqual(self.linked([a, b, c, dict(d, body=altered)])[action]["state"], "invalid_receipt")
+        self.assertEqual(self.linked([a, dict(b, user={"login": "other"})])[action]["state"], "awaiting_receipt")
+        self.assertEqual(self.linked([dict(a, body=a["body"] + "\nextra"), b])[action]["state"], "not_provided")
+
+    def test_reject_unexpected_fields_counts_and_side_effects(self):
+        bad = [dict(self.inventory, body_validated=True), dict(self.inventory, body_modified=0),
+               dict(self.inventory, memory_modified=True), dict(self.inventory, unverified_requirements=-3),
+               dict(self.inventory, counts=dict(self.inventory["counts"], systems=True)),
+               dict(self.inventory, counts=dict(self.inventory["counts"], extra=SECRET))]
+        for encoded in [json.dumps(x) for x in bad] + ['{"state":"duplicate",' + json.dumps(self.inventory)[1:]]:
+            result = self.linked(self.pair("v2-inventory", encoded))
+            self.assertEqual(result["v2-inventory"]["state"], "invalid_receipt")
+            self.assertNotIn(SECRET, json.dumps(result))
+        for bad in (self.awake.replace("PAUSED:0", "PAUSED:2"), self.awake + SECRET,
+                    self.awake.replace("EV=5", "EV=9223372036854775808")):
+            self.assertEqual(self.linked(self.pair("awake-status", bad))["awake-status"]["state"], "invalid_receipt")
+
+    def test_source_pins_leave_mismatch_visible_and_keep_runtime_review(self):
+        data = bundle()
+        d = diagnostics()
+        installed, release = hub.COGNITION_SOURCES
+        d["executables"].update(installed=installed[0], release=release[0])
+        data["server"]["comments"][1] = receipt(d)
+        result = hub.assemble(data, now=NOW)
+        deployment = result["components"]["server"]["deployment"]
+        self.assertFalse(deployment["raw_match"])
+        self.assertIn(installed[1], deployment["recognition_source_url"])
+        self.assertIn(release[1], deployment["release_source_url"])
+        self.assertIn("verify_active_process_version", [f["action"] for f in result["next_steps"]])
+        d["executables"]["release"] = "0" * 64
+        self.assertEqual(hub._deployment(d["executables"], [])["relationship"], "different_versions_unexplained")
+
+
 if __name__ == "__main__":
     unittest.main()
