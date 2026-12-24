@@ -316,7 +316,7 @@ def _safe_body(body, now):
 
 def project_comments(rows, now):
     owners = [r for r in rows if isinstance(r, dict) and isinstance(r.get("user"), dict) and r["user"].get("login") == OWNER]
-    known = {r.get("id") for r in owners if isinstance(r.get("body"), str) and REQUEST.fullmatch(r["body"].strip())}
+    known = {r.get("id") for r in owners if integration._request(r.get("body"))}
     result, rejected = [], 0
     for row in owners:
         body = row.get("body")
@@ -324,7 +324,7 @@ def project_comments(rows, now):
             rejected += 1
             continue
         # Prefix matching is bounded even if an unrelated comment is very large.
-        request = REQUEST.fullmatch(body.strip())
+        request = integration._request(body)
         candidate = RESULT_ID.match(body[:100])
         action = RESULT_ACTION.match(body[:200])
         if not request and not (candidate and (int(candidate[1]) in known or action and action[2] in ACTIONS)):
@@ -340,7 +340,7 @@ def project_comments(rows, now):
                     "created_at": valid_time(row["created_at"]),
                     "updated_at": valid_time(row["updated_at"]),
                     "html_url": row["html_url"]}
-            safe["body"] = body.strip() if request else _safe_body(body if len(body) <= 20000 else body[:100], now)
+            safe["body"] = request[0] if request else _safe_body(body if len(body) <= 20000 else body[:100], now)
             safe["body_projection"] = "request" if request else "validated_metadata_or_invalid_sentinel"
             safe["source_body_sha256"] = hashlib.sha256(body.encode()).hexdigest()
             result.append(safe)
@@ -583,7 +583,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         bundle = collect(github_only=args.github_only)
-        result = integration.assemble(bundle) if args.report else bundle
+        result = integration.assemble(bundle, github_only=args.github_only) if args.report else bundle
         if args.report:
             result["collection"] = bundle["collection"]
             result["collection_coverage"] = {name: {key: value for key, value in bundle.get(name, {}).items()

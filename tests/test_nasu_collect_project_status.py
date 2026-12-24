@@ -401,6 +401,30 @@ class LinkedCollectorTests(unittest.TestCase):
         self.assertEqual(aux["v2-inventory"]["observation"], self.inventory)
         self.assertNotIn(SECRET, json.dumps(bundle))
 
+    def test_annotated_request_is_linked_and_note_is_redacted(self):
+        for sep in ("\n\n", "\r\n\r\n"):
+            data = fixtures()
+            data[collector.comments_url(1)][0]["body"] += sep + SECRET
+            bundle = collector.collect(client=FixtureClient(data), now=lambda: NOW, github_only=True)
+            self.assertNotIn(SECRET, json.dumps(bundle))
+            self.assertEqual(bundle["server"]["collection_coverage"]["linked_request_ids_missing"], [])
+            self.assertEqual(integration.assemble(bundle, now=NOW)["components"]["server"]["state"], "observed")
+
+    def test_ambiguous_request_annotations_are_not_accepted(self):
+        for note in ("\nextra", "\n\nnasu-linux: repo", "\n\nnasu-linux-result request_id=5"):
+            rows, _ = collector.project_comments([row(10, "nasu-linux: agent-status" + note)], NOW)
+            self.assertEqual(rows, [])
+
+    def test_github_only_cli_does_not_request_out_of_scope_sources(self):
+        data = collector.collect(client=FixtureClient(fixtures()), now=lambda: NOW, github_only=True)
+        out = io.StringIO()
+        with patch.object(collector, "collect", return_value=data) as collect, redirect_stdout(out):
+            self.assertEqual(collector.main(["--github-only", "--report"]), 0)
+        collect.assert_called_once_with(github_only=True)
+        result = json.loads(out.getvalue())
+        self.assertEqual(result["components"]["moltbook"]["state"], "out_of_scope")
+        self.assertNotIn("collect_public_moltbook_observation", str(result["next_steps"]))
+
     def test_orphan_optional_receipts_require_the_matching_page(self):
         rows = [row(3, "nasu-linux: repo"), row(4, "nasu-linux: research-status"), row(5, "nasu-linux: agent-status")]
         self.assertTrue(collector.latest_groups_resolved(rows))

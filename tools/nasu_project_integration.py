@@ -193,6 +193,16 @@ def _github(data, now):
             "all_required_checks_verified": False}, findings
 
 
+def _request(body):
+    """Allow a blank-line-separated owner note. Never copy or run that note."""
+    if not isinstance(body, str) or len(body) > 20000:
+        return None
+    line, _, note = body.strip().replace("\r\n", "\n").partition("\n\n")
+    if "nasu-linux:" in note or "nasu-linux-result" in note:
+        return None
+    return REQUEST.fullmatch(line)
+
+
 def _comment(row, now, *, issue_url=ISSUE):
     _require(isinstance(row, dict) and type(row.get("id")) is int and row["id"] > 0, "invalid_comment")
     _require(row.get("html_url") == issue_url + "#issuecomment-" + str(row["id"]), "wrong_comment_source")
@@ -428,7 +438,7 @@ def _server(data, now):
                 continue
             seen.add(row["id"])
             body = row["body"]
-            match = REQUEST.fullmatch(body.strip())
+            match = _request(body)
             if match:
                 requests[row["id"]] = {"id": row["id"], "action": match.group(1), "created": created}
             result = RESULT_ID.match(body)
@@ -622,12 +632,15 @@ def _legacy(data, now):
             "validates_current_ubuntu_or_moltbook": False}, []
 
 
-def assemble(bundle, *, now=None):
+def assemble(bundle, *, now=None, github_only=False):
     """Pure projection: return sanitized observations and unexecuted next steps."""
     now = _now(now)
     _require(isinstance(bundle, dict) and bundle.get("schema") == INPUT_SCHEMA, "unknown_evidence_bundle")
     output, findings = {}, []
     for name, reader in (("github", _github), ("server", _server), ("moltbook", _moltbook), ("legacy", _legacy)):
+        if github_only and name == "moltbook":
+            output[name] = {"state": "out_of_scope"}
+            continue
         try:
             component, actions = reader(bundle.get(name), now)
         except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
