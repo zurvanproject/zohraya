@@ -73,7 +73,7 @@ class ReviewTest(unittest.TestCase):
         real_lstat = Path.lstat
         def owner(path):
             st = real_lstat(path)
-            if path != self.original:
+            if path not in (self.original, self.script, self.override):
                 return st
             return Mock(st_uid=0,st_gid=0,st_mode=st.st_mode)
         for mock in (patch.object(a,"BASE",h.home), patch.object(a,"SYSTEM",h.system),
@@ -408,6 +408,153 @@ class ReviewTest(unittest.TestCase):
             a.main()
         self.assertIn("INSPECTION_ONLY",self.log.getvalue())
         self.assertFalse(self.host.started)
+
+    def stage_fixture(self, other=True):
+        self.sql("update review_tries set n=2 where id='latest'")
+        if other:
+            self.sql("update history set rowid=1000 where id='latest'")
+        return a.snapshot()[0][0][:12]+":2"
+
+    def stage(self, ticket, error=""):
+        before = self.host.history.read_bytes()
+        with patch.object(a, "ctl", wraps=self.ctl) as commands, redirect_stdout(self.log):
+            if error:
+                with self.assertRaisesRegex(a.Stop, error):
+                    a.stage_review(ticket)
+            else:
+                a.stage_review(ticket)
+        self.assertTrue(all(c.args[0] in ("show","daemon-reload") for c in commands.call_args_list))
+        self.assertFalse(self.host.started)
+        self.assertEqual(self.original.read_text(),MODEL)
+        self.assertEqual(self.host.history.read_bytes(),before)
+        return self.log.getvalue()
+
+    def test_stage_behind_another_item(self):
+        ticket = self.stage_fixture()
+        with patch.object(a.subprocess,"run",return_value=Mock(stdout=self.journal(self.crash_lines()))):
+            result = self.stage(ticket)
+        self.assertIn("APPORT_CRASH_WRITE", result)
+        self.assertIn("LAST_REVIEW CONTENT_JSON",result)
+        self.assertIn("OTHER_FIRST",result)
+        self.assertIn("REVIEW_STAGED tries=2 no_manual_start",result)
+        self.assertIn("TIMERS_WAITING 3",result)
+        self.assertTrue(self.override.exists())
+        self.assertEqual(a.snapshot()[1:],("pending",2,False))
+        self.assertEqual(self.unit["ActiveState"],"failed")
+
+    def test_stage_when_first_does_not_run(self):
+        result = self.stage(self.stage_fixture(False))
+        self.assertIn("REVIEW_STAGED tries=2 no_manual_start",result)
+        self.assertEqual(a.snapshot()[1:],("pending",2,True))
+
+    def test_stage_idempotent(self):
+        ticket = self.stage_fixture()
+        self.stage(ticket)
+        old = a.stamp(self.script),a.stamp(self.override)
+        result = self.stage(ticket)
+        self.assertIn("REVIEW_ALREADY_STAGED",result)
+        self.assertEqual((a.stamp(self.script),a.stamp(self.override)),old)
+
+    def test_stage_reject_config_drift(self):
+        ticket = self.stage_fixture()
+        self.stage(ticket)
+        self.override.write_text("changed")
+        self.stage(ticket,"STAGED_VERSION_MISMATCH")
+        self.assertEqual(self.override.read_text(),"changed")
+
+    def test_stage_reject_changed_tries(self):
+        ticket = self.stage_fixture()
+        self.sql("update review_tries set n=3 where id='latest'")
+        self.stage(ticket,"DIFFERENT_ITEM_OR_TRIES")
+        self.assertFalse(self.folder.exists())
+
+    def test_stage_only_on_known_failure(self):
+        ticket = self.stage_fixture()
+        for message in ("TimeoutError:", "Permission denied", "JSONDecodeError:", "unknown"):
+            with patch.object(a.subprocess,"run",return_value=Mock(stdout=self.journal([message]))):
+                self.stage(ticket, "DIFFERENT_FAILURE")
+                self.assertFalse(self.folder.exists())
+
+    def test_stage_rollback_on_config_failure(self):
+        ticket = self.stage_fixture()
+        with patch.object(a,"verify_staged_review",side_effect=a.Stop("unverified")):
+            result = self.stage(ticket,"unverified")
+        self.assertFalse(self.folder.exists())
+        self.assertIn("ROLLBACK_ATTEMPTED",result)
+        self.assertEqual(self.unit["ExecStart"],self.command(self.original))
+
+    def test_stage_timer_race_labeled(self):
+        ticket = self.stage_fixture()
+        verify = a.verify_staged_review
+        def triggered():
+            verify()
+            self.unit["ExecMainStartTimestampMonotonic"]="3000"
+            self.unit["ActiveState"]="activating"
+        with patch.object(a,"verify_staged_review",side_effect=triggered):
+            result = self.stage(ticket)
+        self.assertIn("REVIEW_CONFIGURED STATE_CHANGED",result)
+        self.assertNotIn("REVIEW_STAGED",result)
+        self.assertTrue(self.script.exists())
+
+    def test_stage_busy_stops(self):
+        ticket = self.stage_fixture()
+        self.unit["ActiveState"]="activating"
+        self.stage(ticket, "BUSY")
+        self.assertFalse(self.folder.exists())
+
+    def test_stage_following_request_constrained(self):
+        ticket = self.stage_fixture()
+        self.stage(ticket)
+        self.execute_fixture(packet())
+        schema = self.saved_payload["format"]
+        self.assertEqual(schema["required"],["critique","revision","test"])
+        self.assertEqual(schema["properties"], {k: {"type":"string"} for k in schema["required"]})
+        self.assertIs(schema["additionalProperties"],False)
+        self.assertIs(self.saved_payload["stream"],False)
+        self.assertEqual(self.saved_payload["model"],"qwen3:4b-instruct")
+        with self.assertRaisesRegex(SystemExit,"DUPLICATE_KEY"):
+            self.execute_fixture(packet('{"critique":"a","revision":"a","revision":"b","test":"t"}'))
+
+    def test_stage_rejects_bad_cli_ticket(self):
+        for args in (["stage-review"],["stage-review","bad"],["stage-review","ffffffffffff:3"]):
+            with patch.object(a.sys,"argv",["test",*args]),patch.object(a.sys,"flags",
+                  Mock(isolated=1)),patch.object(a.os,"geteuid",return_value=0),self.assertRaises(a.Stop):
+                a.main()
+
+    def test_stage_cli_no_manual_activation(self):
+        ticket = self.stage_fixture()
+        with patch.object(a.sys,"argv",["test","stage-review",ticket]),patch.object(a.sys,"flags",
+                Mock(isolated=1)),patch.object(a.os,"geteuid",return_value=0),patch.object(a.os,"umask"), \
+                patch("builtins.open",unittest.mock.mock_open()),patch.object(a.fcntl,"flock"), \
+                patch.object(a,"stage_review") as stage,patch.object(a,"resume",side_effect=AssertionError), \
+                patch.object(a,"review_once",side_effect=AssertionError):
+            a.main()
+        stage.assert_called_once_with(ticket)
+
+    def test_scheduled_fixture_processes_other_then_target(self):
+        ticket = self.stage_fixture()
+        # Simulate the installed selector in a local SQLite fixture only.
+        schedule = MODEL.replace('fields=["critique"', '''import sqlite3
+from contextlib import closing
+with closing(sqlite3.connect("history.sqlite3")) as db, db:
+    item = db.execute(sql).fetchone()[0]
+    db.execute("UPDATE review_tries SET n=n+1 WHERE id=?", (item,))
+fields=["critique"''') + '''
+with closing(sqlite3.connect("history.sqlite3")) as db, db:
+    db.execute(draft,(item,))
+'''
+        self.original.write_text(schedule)
+        before = self.host.history.read_bytes()
+        with redirect_stdout(self.log):
+            a.stage_review(ticket)
+        self.assertEqual(self.host.history.read_bytes(), before)
+        self.assertFalse(self.host.started)
+        self.execute_fixture(packet())
+        self.assertEqual(self.sql("SELECT review FROM history WHERE id='old0'"),[("draft",)])
+        self.assertEqual(a.snapshot()[1:],("pending",2,True))
+        self.execute_fixture(packet())
+        self.assertEqual(a.snapshot()[1:],("draft",3,False))
+        self.assertEqual(self.sql("SELECT max(n) FROM review_tries"),[(3,)])
 
     def test_validation_retained(self):
         self.folder.mkdir()

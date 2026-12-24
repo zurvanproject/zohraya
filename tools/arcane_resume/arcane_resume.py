@@ -317,14 +317,35 @@ _check_storage()
 
 def _compact(payload):
     msg = payload["messages"][0]
-    if msg["role"] != "system" or not isinstance(payload.get("format"), dict):
+    schema = payload.get("format")
+    if msg["role"] != "system" or not isinstance(schema, dict) or schema.get("type") != "object":
         raise SystemExit("REVIEW_V2 REQUEST_SHAPE")
+    names = ("critique", "revision", "test")
+    props = schema.get("properties", {})
+    if (not isinstance(props, dict) or set(props).difference(names)
+            or set(schema.get("required", ())).difference(names)):
+        raise SystemExit("REVIEW_V2 REQUEST_FIELDS")
+    # Keep any existing field constraints. No fallback to unstructured generation.
+    props = {k: props.get(k, {"type": "string"}) for k in names}
+    if not all(isinstance(v, dict) and v.get("type") == "string" for v in props.values()):
+        raise SystemExit("REVIEW_V2 REQUEST_FIELDS")
+    payload["format"] = dict(schema, properties=props, required=list(names), additionalProperties=False)
+    payload["stream"] = False
     msg["content"] += (
-        "\\nReturn just one JSON object. Use only critique, revision and test. "
+        "\\nReturn exactly one JSON object. Start with { and end with }. "
+        "Use these required keys in order: critique, revision, test. "
         "Write one short Persian sentence per field, about 12 to 22 words. "
         "Specify a measurable comparison in test. No markdown or extra commentary."
     )
     return payload
+
+
+def _unique_pairs(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise SystemExit("REVIEW_V2 DUPLICATE_KEY")
+    return obj
+
 
 def _envelope(response):
     try:
@@ -345,7 +366,7 @@ def _draft(packet):
     if not isinstance(text, str) or not text.strip():
         raise SystemExit("REVIEW_V2 EMPTY_CONTENT")
     try:
-        data = _json.loads(text)
+        data = _json.loads(text, object_pairs_hook=_unique_pairs)
     except ValueError:
         raise SystemExit("REVIEW_V2 CONTENT_JSON") from None
     if not isinstance(data, dict) or set(data) != {"critique", "revision", "test"}:
@@ -441,6 +462,11 @@ def service_matches(path):
                       r"\s*;\s*ignore_errors=no\b", line) is not None)
 
 
+def review_config(script):
+    return ("[Service]\nTimeoutStartSec=22min\nExecStart=\n"
+            f"ExecStart=/usr/bin/python3 -I -B {script}\n").encode()
+
+
 def install_review(changes):
     original = SYSTEM/(UNITY + ".d")/"review-v1.py"
     folder = SYSTEM/(REVIEW + ".d")
@@ -460,8 +486,7 @@ def install_review(changes):
     script = folder/"review-compact.py"
     conf = folder/"98-arcane-compact.conf"
     require(not script.exists() and not conf.exists(), "REVIEW_CONFIG_EXISTS")
-    data = ("[Service]\nTimeoutStartSec=22min\nExecStart=\n"
-            f"ExecStart=/usr/bin/python3 -I -B {script}\n").encode()
+    data = review_config(script)
     create(script, new, changes, st.st_mode & 0o644)
     os.chown(script, 0, st.st_gid)
     create(conf, data, changes, 0o644)
@@ -615,6 +640,70 @@ def review_once(ticket=None):
         raise
 
 
+def verify_staged_review():
+    original = SYSTEM/(UNITY + ".d")/"review-v1.py"
+    folder = SYSTEM/(REVIEW + ".d")
+    script = folder/"review-compact.py"
+    conf = folder/"98-arcane-compact.conf"
+    for parent in (original.parent, folder):
+        secure_dir(parent)
+    for path in (original, script, conf):
+        st = path.lstat()
+        require(st.st_uid == 0 and stat.S_ISREG(st.st_mode) and not st.st_mode & 0o022,
+                "UNSAFE_REVIEW_FILE")
+    require(service_matches(script) and read(conf)[0] == review_config(script)
+            and read(script)[0] == sidecar(original, read(original)[0]),
+            "STAGED_VERSION_MISMATCH")
+    require(prop(REVIEW, "WorkingDirectory") == str(BASE/"unity-core-v1/arcane-memory-v1")
+            and prop(REVIEW, "Restart") == "no", "REVIEW_UNIT_CHANGED")
+
+
+def stage_review(ticket):
+    """Install for the existing triggers only. Do not select or run a queue item."""
+    preflight()
+    for src, dst in EDGES:
+        require(dst in prop(src, "OnSuccess").split(), "MISSING_HOOK " + src)
+    before = snapshot()
+    identity, stage, attempts, first = before
+    require(ticket == identity[0][:12] + ":" + str(attempts), "DIFFERENT_ITEM_OR_TRIES")
+    require(stage == "pending" and attempts < 3, "NOT_ELIGIBLE")
+    say("TARGET", "pending", "tries=" + str(attempts), "FIRST" if first else "OTHER_FIRST")
+    script = SYSTEM/(REVIEW + ".d")/"review-compact.py"
+    previous = start_time(REVIEW)
+    existing = service_matches(script)
+    changes = []
+    try:
+        if not existing:
+            require(prop(REVIEW, "ActiveState") == "failed", "REVIEW_STATE_CHANGED")
+            cause = failure_info(previous)
+            say("LAST_REVIEW", cause)
+            require(cause == "CONTENT_JSON", "DIFFERENT_FAILURE")
+            require(snapshot() == before and start_time(REVIEW) == previous
+                    and prop(REVIEW, "ActiveState") == "failed", "QUEUE_CHANGED")
+            install_review(changes)
+        verify_staged_review()
+        require(prop(REVIEW, "NeedDaemonReload") != "yes", "PENDING_RELOAD")
+        waiting = sum(prop(t, "SubState") == "waiting" for t in TIMERS)
+        say("TIMERS_WAITING", waiting)
+        next_unity = prop(TIMERS[2], "NextElapseUSecRealtime")
+        if next_unity and next_unity not in ("n/a", "0"):
+            say("NEXT_UNITY", next_unity)
+        # A timer can fire independently during daemon-reload. Never stop that job
+        # or unlink its executable while it may be starting.
+        if (start_time(REVIEW) != previous or prop(REVIEW, "ActiveState") not in
+                ("inactive", "failed") or snapshot() != before):
+            say("REVIEW_CONFIGURED", "STATE_CHANGED", "inspect-review")
+            return
+        say("REVIEW_ALREADY_STAGED" if existing else "REVIEW_STAGED",
+            "tries=" + str(attempts), "no_manual_start")
+    except BaseException:
+        if changes and prop(REVIEW, "ActiveState") not in ("inactive", "failed"):
+            say("CHECK_ROLLBACK", "REVIEW_BUSY")
+        else:
+            rollback(changes)
+        raise
+
+
 def inspect_review(prefix):
     """Report one queue position and test compatibility without installing or starting anything."""
     require(isinstance(prefix, str) and re.fullmatch(r"[a-f0-9]{12}", prefix), "INVALID_ID")
@@ -674,7 +763,7 @@ def main():
         require(len(args) == 2 and sys.flags.isolated and sys.flags.dont_write_bytecode,
                 "USE_ISOLATED_INSPECTION")
         return inspect_review(args[1])
-    pinned = (len(args) == 2 and args[0] == "review-once"
+    pinned = (len(args) == 2 and args[0] in ("review-once", "stage-review")
               and re.fullmatch(r"[a-f0-9]{12}:[012]", args[1]))
     if (os.geteuid() != 0 or not sys.flags.isolated
             or not (pinned or args in (["activate"], ["review-once"]))):
@@ -682,7 +771,9 @@ def main():
     os.umask(0o022)
     with open("/run/nasuraya-arcane-resume.lock", "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        if sys.argv[1] == "review-once":
+        if args[0] == "stage-review":
+            stage_review(args[1])
+        elif args[0] == "review-once":
             review_once(args[1] if pinned else None)
         else:
             resume()
