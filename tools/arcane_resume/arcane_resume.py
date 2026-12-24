@@ -615,8 +615,65 @@ def review_once(ticket=None):
         raise
 
 
+def inspect_review(prefix):
+    """Report one queue position and test compatibility without installing or starting anything."""
+    require(isinstance(prefix, str) and re.fullmatch(r"[a-f0-9]{12}", prefix), "INVALID_ID")
+    fields = ("ExecMainStartTimestampMonotonic", "ActiveState", "Result", "ExecMainStatus")
+    status = show(REVIEW, *fields)
+    say("REVIEW", status.get("ActiveState", "?"), status.get("Result", "?"),
+        "exit=" + status.get("ExecMainStatus", "?"))
+    if status.get("ActiveState") == "failed":
+        say("LAST_REVIEW", failure_info(int(status.get(fields[0]) or "0")))
+
+    history = BASE/"unity-core-v1/arcane-memory-v1/history.sqlite3"
+    require(history.resolve() == history and history.is_file(), "NO_HISTORY")
+    with closing(sqlite3.connect(history.as_uri()+"?mode=ro", uri=True, timeout=5)) as db:
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("PRAGMA query_only=ON")
+        db.execute("BEGIN")
+        joins = " FROM history h LEFT JOIN review_tries t ON h.id=t.id "
+        rows = db.execute("SELECT h.id,h.review,coalesce(t.n,0)" + joins +
+                          "WHERE substr(h.sha,1,12)=? LIMIT 2", (prefix,)).fetchall()
+        require(len(rows) == 1, "MISSING_OR_AMBIGUOUS_TARGET")
+        item, stage, attempts = rows[0]
+        require(isinstance(attempts, int) and 0 <= attempts <= 3, "ATTEMPT_STATE")
+        head = db.execute("SELECT h.id" + joins +
+                          "WHERE h.review='pending' AND coalesce(t.n,0)<3 "
+                          "ORDER BY coalesce(t.n,0),h.rowid LIMIT 1").fetchone()
+        position = "EMPTY" if head is None else "FIRST" if head == (item,) else "OTHER_FIRST"
+        say("TARGET", stage if stage in ("pending", "draft") else "other",
+            "tries=" + str(attempts), position)
+    try:
+        identity, _, _, _ = snapshot()
+        say("LATEST_UNITY", "MATCH" if identity[1] == item else "OTHER_LESSON")
+    except Stop as exc:
+        say("LATEST_UNITY", str(exc))
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        say("LATEST_UNITY", type(exc).__name__)
+
+    path = SYSTEM/(UNITY + ".d")/"review-v1.py"
+    folder = SYSTEM/(REVIEW + ".d")
+    say("CONFIG", "COMPACT" if service_matches(folder/"review-compact.py") else
+        "ORIGINAL" if service_matches(path) else "OTHER")
+    try:
+        # Compile bytes only. Do not execute the review program, including the write probe.
+        sidecar(path, read(path)[0])
+        say("PATCH_SHAPE", "MATCH")
+    except Stop as exc:
+        say("PATCH_SHAPE", str(exc))
+    except (OSError, ValueError, SyntaxError) as exc:
+        say("PATCH_SHAPE", type(exc).__name__)
+    say("TIMERS_WAITING", sum(prop(t, "SubState") == "waiting" for t in TIMERS))
+    require(status == show(REVIEW, *fields), "REVIEW_CHANGED_DURING_CHECK")
+    say("INSPECTION_ONLY")
+
+
 def main():
     args = sys.argv[1:]
+    if args[:1] == ["inspect-review"]:
+        require(len(args) == 2 and sys.flags.isolated and sys.flags.dont_write_bytecode,
+                "USE_ISOLATED_INSPECTION")
+        return inspect_review(args[1])
     pinned = (len(args) == 2 and args[0] == "review-once"
               and re.fullmatch(r"[a-f0-9]{12}:[012]", args[1]))
     if (os.geteuid() != 0 or not sys.flags.isolated

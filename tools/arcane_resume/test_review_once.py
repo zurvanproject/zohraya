@@ -358,6 +358,57 @@ class ReviewTest(unittest.TestCase):
         self.execute_fixture(packet())
         self.assertEqual(before,self.host.history.read_bytes())
 
+    def inspect(self):
+        key = a.digest(self.host.practice.read_bytes())[:12]
+        before = self.host.history.read_bytes()
+        with redirect_stdout(self.log), patch.object(a, "install_review") as install, \
+                patch.object(a, "activate_timers") as timers, patch.object(a, "create") as create:
+            a.inspect_review(key)
+        for func in (install, timers, create):
+            func.assert_not_called()
+        self.assertEqual(before, self.host.history.read_bytes())
+        self.assertFalse(self.host.started)
+        self.assertFalse(self.folder.exists())
+        self.assertIn("INSPECTION_ONLY",self.log.getvalue())
+        return self.log.getvalue()
+
+    def test_inspect_pending_at_two(self):
+        self.sql("update review_tries set n=2 where id='latest'")
+        result = self.inspect()
+        for line in ("TARGET pending tries=2 FIRST", "LATEST_UNITY MATCH",
+                     "CONFIG ORIGINAL", "PATCH_SHAPE MATCH","LAST_REVIEW CONTENT_JSON"):
+            self.assertIn(line, result)
+
+    def test_inspect_older_and_equal_count(self):
+        self.sql("update review_tries set n=2 where id='latest'")
+        self.sql("update history set rowid=1000 where id='latest'")
+        self.assertIn("TARGET pending tries=2 OTHER_FIRST", self.inspect())
+
+    def test_inspect_no_retry_with_three(self):
+        self.sql("update review_tries set n=3")
+        self.assertIn("TARGET pending tries=3 EMPTY",self.inspect())
+
+    def test_inspect_wrong_script(self):
+        self.original.write_text('raise RuntimeError("never run this")')
+        self.assertIn("PATCH_SHAPE REVIEW_VERSION", self.inspect())
+
+    def test_inspect_ambiguous_id_fails(self):
+        self.sql("update history set sha=(select sha from history where id='latest')||'1' where id='old0'")
+        with self.assertRaisesRegex(a.Stop,"AMBIGUOUS_TARGET"):
+            self.inspect()
+        self.assertFalse(self.host.started)
+
+    def test_inspect_entry_does_not_take_write_lock(self):
+        key = a.digest(self.host.practice.read_bytes())[:12]
+        with redirect_stdout(self.log), patch.object(a.sys,"argv",["test","inspect-review",key]), \
+                patch.object(a.sys,"flags", Mock(isolated=1,dont_write_bytecode=1)), \
+                patch.object(a.fcntl,"flock",side_effect=AssertionError), \
+                patch.object(a,"review_once",side_effect=AssertionError), \
+                patch.object(a,"resume",side_effect=AssertionError):
+            a.main()
+        self.assertIn("INSPECTION_ONLY",self.log.getvalue())
+        self.assertFalse(self.host.started)
+
     def test_validation_retained(self):
         self.folder.mkdir()
         self.script.write_bytes(a.sidecar(self.original,self.original.read_bytes()))
