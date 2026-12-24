@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-24",
+  "preaudit_commit": "063431213a646103069972ae62f60fe00f92cdaa",
+  "position_order": [
+    "top",
+    "upper_right",
+    "right",
+    "lower_right",
+    "bottom",
+    "lower_left",
+    "left",
+    "upper_left"
+  ],
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "guided_R01_R08",
+      "patterns": {
+        "Qian": "111",
+        "Zhen": "100",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000",
+        "Xun": "011",
+        "Li": "101",
+        "Dui": "110"
+      },
+      "prenatal": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "postnatal": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "ring_number_order": {
+        "prenatal": [
+          "Xun",
+          "Kan",
+          "Gen",
+          "Kun",
+          "Zhen",
+          "Li",
+          "Dui",
+          "Qian"
+        ],
+        "postnatal": [
+          "Zhen",
+          "Xun",
+          "Li",
+          "Kun",
+          "Dui",
+          "Qian",
+          "Kan",
+          "Gen"
+        ]
+      },
+      "squares": {
+        "prenatal": [
+          [
+            7,
+            2,
+            9
+          ],
+          [
+            8,
+            6,
+            4
+          ],
+          [
+            3,
+            10,
+            5
+          ]
+        ],
+        "postnatal": [
+          [
+            4,
+            9,
+            2
+          ],
+          [
+            3,
+            5,
+            7
+          ],
+          [
+            8,
+            1,
+            6
+          ]
+        ]
+      },
+      "boundary": "Bottom to top: solid 1, broken 0; page positions only; printed ring indices differ from square labels. In Johnson's account earlier is above altar, later below, historical description only."
+    },
+    {
+      "pass": 2,
+      "mode": "reconstruction_same_context_no_fresh_lookup",
+      "patterns": {
+        "Kun": "000",
+        "Gen": "001",
+        "Kan": "010",
+        "Xun": "011",
+        "Zhen": "100",
+        "Li": "101",
+        "Dui": "110",
+        "Qian": "111"
+      },
+      "prenatal": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "postnatal": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "ring_number_order": {
+        "prenatal": [
+          "Xun",
+          "Kan",
+          "Gen",
+          "Kun",
+          "Zhen",
+          "Li",
+          "Dui",
+          "Qian"
+        ],
+        "postnatal": [
+          "Zhen",
+          "Xun",
+          "Li",
+          "Kun",
+          "Dui",
+          "Qian",
+          "Kan",
+          "Gen"
+        ]
+      },
+      "squares": {
+        "prenatal": [
+          [
+            7,
+            2,
+            9
+          ],
+          [
+            8,
+            6,
+            4
+          ],
+          [
+            3,
+            10,
+            5
+          ]
+        ],
+        "postnatal": [
+          [
+            4,
+            9,
+            2
+          ],
+          [
+            3,
+            5,
+            7
+          ],
+          [
+            8,
+            1,
+            6
+          ]
+        ]
+      },
+      "boundary": "Read up from lowest line; earlier starts at upper right, later at left, clockwise on paper. Earlier square equals 11 minus corresponding later square value. Top is not automatically a compass direction; no enacted rite."
+    }
+  ],
+  "traps": [
+    {
+      "id": 1,
+      "claim": "Zhen is 100 when read bottom to top",
+      "answer": true,
+      "reason": "solid bottom only"
+    },
+    {
+      "id": 2,
+      "claim": "Gen is 100 in that convention",
+      "answer": false,
+      "reason": "Gen is 001"
+    },
+    {
+      "id": 3,
+      "claim": "Earlier top on the page is Qian",
+      "answer": true,
+      "reason": "Fig 1.231 transcription"
+    },
+    {
+      "id": 4,
+      "claim": "Later top on the page is Qian",
+      "answer": false,
+      "reason": "Li occupies top"
+    },
+    {
+      "id": 5,
+      "claim": "Both printed ring indices increase clockwise on page",
+      "answer": true,
+      "reason": "R08 verified transcription"
+    },
+    {
+      "id": 6,
+      "claim": "Earlier index one is Qian",
+      "answer": false,
+      "reason": "Xun is first"
+    },
+    {
+      "id": 7,
+      "claim": "Later index one is Zhen",
+      "answer": true,
+      "reason": "left page origin"
+    },
+    {
+      "id": 8,
+      "claim": "The earlier square center is 5",
+      "answer": false,
+      "reason": "6, later center 5"
+    },
+    {
+      "id": 9,
+      "claim": "The two square centers sum to 11",
+      "answer": true,
+      "reason": "6+5"
+    },
+    {
+      "id": 10,
+      "claim": "Top of a page alone establishes physical north",
+      "answer": false,
+      "reason": "orientation convention is required"
+    },
+    {
+      "id": 11,
+      "claim": "The two diagrams share eight symbols but not their positions",
+      "answer": true,
+      "reason": "distinct permutations"
+    },
+    {
+      "id": 12,
+      "claim": "A textual reconstruction establishes supernatural effects",
+      "answer": false,
+      "reason": "no empirical test"
+    }
+  ],
+  "periodic_review": {
+    "source": "R06 project summary only",
+    "wuji": [
+      [
+        "1 Wuji five region passes",
+        "2 Extended Fan Palm five directions",
+        "3 Sword Fingers roots twice height five directions",
+        "4 Open/Bellows palms golden light imagery",
+        "5 outward palms",
+        "6 inward palms six directions",
+        "7 Mighty Light",
+        "8 ring finger released Celestial Fire",
+        "9 middle released Extended Fan Palm",
+        "10 transition to Three Invocations"
+      ],
+      [
+        "1 Wuji front/back/head-arms/trunk/legs",
+        "2 fan palms five directions",
+        "3 sword fingers five-direction twice-height roots imagery",
+        "4 open and bellows palms",
+        "5 palms out",
+        "6 palms in six directions",
+        "7 Mighty Light",
+        "8 Gate ring finger release",
+        "9 Shine middle finger release",
+        "10 Begin transition not closure"
+      ]
+    ],
+    "four_guardians": [
+      [
+        "East green dragon Qing Lin/Mengzhang",
+        "South red bird Chi Lin/Lingguang",
+        "West white tiger Bai Lin/Jianbing",
+        "North black turtle/snake Hei Lin/Zhiming",
+        "Center return not fifth guardian, respectful request"
+      ],
+      [
+        "East Qing Lin Mengzhang green dragon",
+        "South Chi Lin Lingguang red bird",
+        "West Bai Lin Jianbing white tiger",
+        "North Hei Lin Zhiming black turtle/snake",
+        "Center return, request not command"
+      ]
+    ],
+    "mastery_credit": false
+  },
+  "source_exposed": true,
+  "context_assisted": true,
+  "independent_score": null,
+  "full_passes_completed": 2,
+  "session_complete": false
+}
