@@ -287,6 +287,34 @@ def resume():
 RESPONSE_HELPERS = '''
 import json as _json
 
+def _check_storage():
+    # Run inside the review unit with its real user and filesystem protections.
+    import os, sqlite3
+    from contextlib import closing
+    db = "history.sqlite3"
+    if not os.path.isfile(db) or os.path.islink(db):
+        raise SystemExit("REVIEW_V2 DB_PATH")
+    try:
+        for path in (".", db):
+            st = os.statvfs(path)
+            if st.f_flag & os.ST_RDONLY:
+                raise SystemExit("REVIEW_V2 READ_ONLY")
+            if not st.f_bavail or (st.f_files and not st.f_favail):
+                raise SystemExit("REVIEW_V2 NO_SPACE")
+            if not os.access(path, os.W_OK, effective_ids=True):
+                raise SystemExit("REVIEW_V2 NOT_WRITABLE")
+        with closing(sqlite3.connect("file:history.sqlite3?mode=rw", uri=True, timeout=3)) as c:
+            c.execute("PRAGMA trusted_schema=OFF")
+            c.execute("BEGIN IMMEDIATE")
+            c.rollback()
+    except sqlite3.Error as exc:
+        name = getattr(exc, "sqlite_errorname", "DB_ERROR")
+        raise SystemExit("REVIEW_V2 " + name) from None
+    except OSError:
+        raise SystemExit("REVIEW_V2 STORAGE_OS_ERROR") from None
+
+_check_storage()
+
 def _compact(payload):
     msg = payload["messages"][0]
     if msg["role"] != "system" or not isinstance(payload.get("format"), dict):
@@ -443,40 +471,93 @@ def install_review(changes):
     return script
 
 
+# The traceback for the reporter can precede the traceback for the program.
+# Exempt only a proven failed .crash write, never a whole traceback.
+CRASH_WRITE = re.compile(
+    r"""(?:OSError: \[Errno 30\] Read-only file system|PermissionError: \[Errno 13\] Permission denied): ['"]/var/crash/[^/'"\n]+\.crash['"]""")
+LOCAL_ERRORS = (
+    ("DB_LOCKED", r"database (?:table |schema )?is locked"),
+    ("DB_READONLY", r"readonly database|read-only database"),
+    ("DB_OPEN", r"unable to open database file"),
+    ("NO_SPACE", r"No space left|database or disk is full|Disk quota exceeded"),
+    ("FS_READONLY", r"Read-only file system"),
+    ("PERMISSION", r"Permission denied|Operation not permitted"),
+    ("NOT_FOUND", r"FileNotFoundError:|No such file or directory"),
+    ("SQLITE", r"sqlite3\.\w+Error:"),
+    ("OS_ERROR", r"(?:OSError|PermissionError|IsADirectoryError|NotADirectoryError):"),
+)
+
+
+def response_stage(lines):
+    if not any(re.match(r"(?:json\.decoder\.)?JSONDecodeError:", m) for m in lines):
+        return None
+    for m in reversed(lines):
+        code = "".join(m.split()).replace("'", '"')
+        if 'json.loads(out["message"]["content"])' in code:
+            return "CONTENT_JSON"
+        if "out=json.load(res)" in code:
+            return "HTTP_JSON"
+    return None
+
+
+def classify(lines):
+    """Use chronological messages. Return fixed codes, never a path or a free-form exception."""
+    problems = []
+    for i, line in enumerate(lines):
+        for label, pattern in LOCAL_ERRORS:
+            if re.search(pattern, line, re.I):
+                problems.append((i, label))
+                break
+    if problems:
+        hook = "Error in sys.excepthook:"
+        original = "Original exception was:"
+        i = problems[0][0]
+        if (len(problems) == 1 and CRASH_WRITE.fullmatch(lines[i])
+                and lines.count(hook) == 1 and lines.count(original) == 1
+                and lines.index(hook) < i < lines.index(original)):
+            trace = lines[lines.index(original)+1:]
+            stage = response_stage(trace)
+            if (stage and any("apport_python_hook.py" in m for m in lines[lines.index(hook):i])
+                    and any('review-v1.py", line ' in m or 'review-compact.py", line ' in m
+                            for m in trace)):
+                say("SECONDARY", "APPORT_CRASH_WRITE")
+                return stage
+        for pos, label in problems:
+            target = ("CRASH_REPORT" if CRASH_WRITE.fullmatch(lines[pos]) else
+                      "HISTORY" if "history.sqlite3" in lines[pos] else "OTHER")
+            say("IO_DETAIL", label, target)
+        return "LOCAL_IO"
+    for m in reversed(lines):
+        category = re.search(
+            r"REVIEW_V2 [A-Z_]{1,32}|TimeoutError:|JSONDecodeError:|"
+            r"OLLAMA_HTTP_[0-9]{3}|INVALID_DRAFT|RETRY_LIMIT|QUEUE_EMPTY", m)
+        if category:
+            if category.group() == "JSONDecodeError:":
+                return response_stage(lines) or "UNKNOWN_JSON"
+            return category.group()
+    return "NO_DETAIL"
+
+
 def failure_info(started):
-    """Classify only this invocation's messages. Do not copy prompts or logs."""
+    """Classify this boot's review output since the start of this invocation."""
     if not started:
         return "NO_DETAIL"
     try:
         proc = subprocess.run(["/usr/bin/journalctl", "--no-pager", "-b", "-u", REVIEW,
-                               "-n", "60", "-o", "json", "--output-fields=MESSAGE"],
+                               "-n", "160", "-o", "json", "--output-fields=MESSAGE"],
                               capture_output=True, timeout=8, check=True)
         messages = []
-        for line in reversed(proc.stdout.splitlines()):
+        for line in proc.stdout.splitlines():
             record = json.loads(line)
             if int(record["__MONOTONIC_TIMESTAMP"]) < started:
-                break
-            messages.append(str(record.get("MESSAGE", "")))
-        if any(re.search(r"Permission denied|Read-only file system|No space left|"
-                         r"database is locked|sqlite3\.\w+Error:|FileNotFoundError:", m)
-               for m in messages):
-            return "LOCAL_IO"
-        for m in messages:
-            category = re.search(
-                r"REVIEW_V2 [A-Z_]{1,32}|TimeoutError:|JSONDecodeError:|OSError:|"
-                r"OLLAMA_HTTP_[0-9]{3}|INVALID_DRAFT|RETRY_LIMIT|QUEUE_EMPTY", m)
-            if category:
-                if category.group() == "JSONDecodeError:":
-                    for msg in messages:
-                        code = "".join(msg.split()).replace("'", '"')
-                        if 'json.loads(out["message"]["content"])' in code:
-                            return "CONTENT_JSON"
-                        if "out=json.load(res)" in code:
-                            return "HTTP_JSON"
-                return category.group()
-    except Exception:
-        pass
-    return "NO_DETAIL"
+                continue
+            message = record.get("MESSAGE")
+            if not isinstance(message, str):
+                return "INCOMPLETE_JOURNAL"
+            messages.extend(m.strip() for m in message.splitlines())
+        return classify(messages)
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError):
+        return "NO_DETAIL"
 
 
 def explain_failure(previous):
@@ -485,7 +566,7 @@ def explain_failure(previous):
         say("REVIEW_ERROR", failure_info(started))
 
 
-def review_once():
+def review_once(ticket=None):
     preflight()
     for s, d in EDGES:
         require(d in prop(s, "OnSuccess").split(), "MISSING_HOOK " + s)
@@ -495,6 +576,8 @@ def review_once():
     before = snapshot()
     identity, stage, attempts, first = before
     say("CURRENT", identity[0][:12], "tries=" + str(attempts), "queue_head=" + str(first))
+    if ticket is not None:
+        require(ticket == identity[0][:12] + ":" + str(attempts), "DIFFERENT_ITEM_OR_TRIES")
     require(stage == "pending", "NOT_PENDING")
     require(attempts < 3, "RETRY_LIMIT")
     require(first, "ANOTHER_ITEM_FIRST")
@@ -504,6 +587,10 @@ def review_once():
         prior = failure_info(previous)
         say("LAST_REVIEW", prior)
         require(prior != "LOCAL_IO", "CHECK_STORAGE_OR_PERMISSIONS")
+        require(prior in ("CONTENT_JSON", "HTTP_JSON", "TimeoutError:"),
+                "UNCONFIRMED_REVIEW_CAUSE")
+    elif ticket is not None:
+        raise Stop("REVIEW_STATE_CHANGED")
     try:
         script = install_review(changes)
         preflight()
@@ -529,14 +616,17 @@ def review_once():
 
 
 def main():
-    if (os.geteuid() != 0 or sys.argv[1:] not in (["activate"], ["review-once"])
-            or not sys.flags.isolated):
+    args = sys.argv[1:]
+    pinned = (len(args) == 2 and args[0] == "review-once"
+              and re.fullmatch(r"[a-f0-9]{12}:[012]", args[1]))
+    if (os.geteuid() != 0 or not sys.flags.isolated
+            or not (pinned or args in (["activate"], ["review-once"]))):
         raise Stop("ROOT_ISOLATED_ACTIVATION_ONLY")
     os.umask(0o022)
     with open("/run/nasuraya-arcane-resume.lock", "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if sys.argv[1] == "review-once":
-            review_once()
+            review_once(args[1] if pinned else None)
         else:
             resume()
 

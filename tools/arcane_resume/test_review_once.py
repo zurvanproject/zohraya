@@ -1,5 +1,5 @@
 """Simulated unit manager, throwaway history and deterministic Ollama responses."""
-from contextlib import closing, redirect_stdout
+from contextlib import chdir, closing, redirect_stdout
 import http.client
 import io
 import json
@@ -79,7 +79,9 @@ class ReviewTest(unittest.TestCase):
         for mock in (patch.object(a,"BASE",h.home), patch.object(a,"SYSTEM",h.system),
                      patch.object(a,"ctl",self.ctl), patch.object(a,"secure_dir"),
                      patch.object(a.os,"chown"), patch.object(Path,"lstat",owner),
-                     patch.object(a.subprocess,"run",side_effect=AssertionError)):
+                     patch.object(a.subprocess,"run",return_value=Mock(stdout=self.journal([
+                         "z=json.loads(out['message']['content'])", "json.decoder.JSONDecodeError:"
+                     ])))):
             mock.start()
             self.addCleanup(mock.stop)
 
@@ -88,12 +90,17 @@ class ReviewTest(unittest.TestCase):
             return db.execute(sql).fetchall()
 
     @staticmethod
+    def journal(lines):
+        return b"\n".join(json.dumps(dict(__MONOTONIC_TIMESTAMP=str(101+i),MESSAGE=m)).encode()
+                          for i,m in enumerate(lines))
+
+    @staticmethod
     def command(path):
         return ("{ path=/usr/bin/python3 ; argv[]=/usr/bin/python3 -I -B " +
                 str(path) + " ; ignore_errors=no ; }")
 
     def execute_fixture(self, data):
-        with patch.object(http.client, "HTTPConnection") as conn:
+        with chdir(self.host.history.parent), patch.object(http.client, "HTTPConnection") as conn:
             conn.return_value.getresponse.return_value = io.BytesIO(data)
             namespace = {}
             exec(self.script.read_bytes(), namespace)
@@ -128,13 +135,13 @@ class ReviewTest(unittest.TestCase):
             return ""
         return h.ctl(cmd,*args)
 
-    def run_review(self, error=""):
+    def run_review(self, error="", ticket=None):
         with redirect_stdout(self.log):
             if error:
                 with self.assertRaisesRegex(a.Stop, error):
-                    a.review_once()
+                    a.review_once(ticket)
             else:
-                a.review_once()
+                a.review_once(ticket)
         self.assertEqual(self.original.read_text(), MODEL)
         self.assertEqual("REVIEW_RESTORED" in self.log.getvalue(), not error)
         self.assertNotIn(a.LEARN,self.host.started)
@@ -261,6 +268,95 @@ class ReviewTest(unittest.TestCase):
             self.run_review("CHECK_STORAGE_OR_PERMISSIONS")
         self.assertFalse(self.host.started)
         self.assertFalse(self.folder.exists())
+
+    @staticmethod
+    def crash_lines():
+        return [
+            "Error in sys.excepthook:",
+            "Traceback (most recent call last):",
+            '  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 151, in hook',
+            "json.decoder.JSONDecodeError: Expecting value",
+            "During handling of the above exception, another exception occurred:",
+            "OSError: [Errno 30] Read-only file system: '/var/crash/_review-v1.py.0.crash'",
+            "Original exception was:",
+            "Traceback (most recent call last):",
+            '  File "/etc/example/review-v1.py", line 39, in <module>',
+            '    z = json.loads(out["message"]["content"])',
+            "json.decoder.JSONDecodeError: Expecting value",
+        ]
+
+    def test_reporter_failure_and_model_json(self):
+        ticket = a.snapshot()[0][0][:12]+":1"
+        with patch.object(a.subprocess, "run",return_value=Mock(stdout=self.journal(self.crash_lines()))):
+            self.run_review(ticket=ticket)
+        self.assertIn("APPORT_CRASH_WRITE", self.log.getvalue())
+        self.assertIn("LAST_REVIEW CONTENT_JSON", self.log.getvalue())
+        self.assertNotIn("/var/crash", self.log.getvalue())
+        self.assertEqual(self.host.started, [a.REVIEW])
+        self.assertEqual(a.snapshot()[1:3], ("draft",2))
+
+    def test_unrelated_io_failure_must_still_stop(self):
+        lines = self.crash_lines()+["sqlite3.OperationalError: database is locked"]
+        with patch.object(a.subprocess, "run",return_value=Mock(stdout=self.journal(lines))):
+            self.run_review("CHECK_STORAGE_OR_PERMISSIONS")
+        self.assertIn("DB_LOCKED",self.log.getvalue())
+        self.assertFalse(self.host.started)
+        self.assertFalse(self.folder.exists())
+
+    def test_io_scope_is_narrow(self):
+        for index, value in ((0,""), (2,""), (6,""), (8,""), (9,"json.loads(local_data)"),
+                             (10,"ValueError: unexpected"),
+                             (5,"OSError: [Errno 30] Read-only file system: '/var/lib/review.crash'"),
+                             (5,"OSError: [Errno 28] No space left on device: '/var/crash/test.crash'"),
+                             (5,"FileNotFoundError: '/var/lib/app/history.sqlite3'")):
+            lines = self.crash_lines()
+            lines[index] = value
+            with self.subTest(index=index,value=value), redirect_stdout(self.log):
+                self.assertEqual(a.classify(lines),"LOCAL_IO")
+
+    def test_error_reading_http_body_is_distinct(self):
+        lines = self.crash_lines()
+        lines[9] = "out=json.load(res)"
+        with redirect_stdout(self.log):
+            self.assertEqual(a.classify(lines),"HTTP_JSON")
+
+    def test_missing_journal_must_not_consume_try(self):
+        with patch.object(a.subprocess,"run",side_effect=OSError):
+            self.run_review("UNCONFIRMED_REVIEW_CAUSE")
+        self.assertFalse(self.host.started)
+        self.assertFalse(self.folder.exists())
+
+    def test_target_changes_or_multiple_pastes(self):
+        key = a.snapshot()[0][0][:12]
+        for value in (key+":2", "0"*12+":1"):
+            self.run_review("DIFFERENT_ITEM_OR_TRIES", ticket=value)
+        self.assertFalse(self.host.started)
+        self.assertFalse(self.folder.exists())
+
+    def test_storage_check_permissions(self):
+        self.folder.mkdir()
+        self.script.write_bytes(a.sidecar(self.original,self.original.read_bytes()))
+        with patch.object(a.os,"access",return_value=False), self.assertRaisesRegex(
+                SystemExit, "REVIEW_V2 NOT_WRITABLE"):
+            self.execute_fixture(packet())
+        self.assertEqual(a.snapshot()[1:3],("pending",1))
+
+    def test_storage_check_read_only_or_no_space(self):
+        self.folder.mkdir()
+        self.script.write_bytes(a.sidecar(self.original,self.original.read_bytes()))
+        for result, label in ((Mock(f_flag=a.os.ST_RDONLY),"READ_ONLY"),
+                              (Mock(f_flag=0,f_bavail=0),"NO_SPACE")):
+            with patch.object(a.os, "statvfs", return_value=result), self.assertRaisesRegex(
+                    SystemExit, "REVIEW_V2 "+label):
+                self.execute_fixture(packet())
+        self.assertEqual(a.snapshot()[1:3],("pending",1))
+
+    def test_storage_check_does_not_change_rows(self):
+        self.folder.mkdir()
+        self.script.write_bytes(a.sidecar(self.original,self.original.read_bytes()))
+        before = self.host.history.read_bytes()
+        self.execute_fixture(packet())
+        self.assertEqual(before,self.host.history.read_bytes())
 
     def test_validation_retained(self):
         self.folder.mkdir()
