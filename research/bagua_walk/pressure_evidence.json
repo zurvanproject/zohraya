@@ -1,0 +1,467 @@
+{
+  "fixture": "Tadash V06",
+  "hard_limit_kpa": 300,
+  "tick_seconds": 0.05,
+  "episodes": [
+    {
+      "case": "plain",
+      "mode": "native",
+      "step_cm": 12,
+      "planning_kpa": 300.0,
+      "ticks": 2031,
+      "walk_ticks": [
+        74,
+        201,
+        328,
+        455,
+        582,
+        709,
+        836,
+        963,
+        1090,
+        1217,
+        1344,
+        1471,
+        1598,
+        1725,
+        1852,
+        1979
+      ],
+      "excluded": [],
+      "end": "double_support",
+      "com_y_m": 1.854495,
+      "peak_kpa": 300.0,
+      "p95_kpa": 279.788694,
+      "mean_peak_kpa": 143.664192,
+      "ticks_at_300": 80,
+      "ticks_at_or_above_285": 96,
+      "patch_ticks_at_300": {
+        "L_toe_3": 40,
+        "R_toe_3": 40
+      },
+      "patch_ticks_at_or_above_285": {
+        "L_toe_3": 48,
+        "R_toe_3": 48
+      },
+      "peak_tail_torque_Nm": 1.502057,
+      "audited_ticks": {
+        "physics": 2031,
+        "gas": 2031,
+        "resources": 2031
+      },
+      "replay": null
+    },
+    {
+      "case": "plain",
+      "mode": "short",
+      "step_cm": 9,
+      "planning_kpa": 300.0,
+      "ticks": 2016,
+      "walk_ticks": [
+        74,
+        200,
+        326,
+        452,
+        578,
+        704,
+        830,
+        956,
+        1082,
+        1208,
+        1334,
+        1460,
+        1586,
+        1712,
+        1838,
+        1964
+      ],
+      "excluded": [],
+      "end": "double_support",
+      "com_y_m": 1.391159,
+      "peak_kpa": 300.0,
+      "p95_kpa": 284.200034,
+      "mean_peak_kpa": 143.83064,
+      "ticks_at_300": 80,
+      "ticks_at_or_above_285": 96,
+      "patch_ticks_at_300": {
+        "L_toe_3": 40,
+        "R_toe_3": 40
+      },
+      "patch_ticks_at_or_above_285": {
+        "L_toe_3": 48,
+        "R_toe_3": 48
+      },
+      "peak_tail_torque_Nm": 1.989434,
+      "audited_ticks": {
+        "physics": 2016,
+        "gas": 2016,
+        "resources": 2016
+      },
+      "replay": null
+    },
+    {
+      "case": "plain",
+      "mode": "reserve",
+      "step_cm": 12,
+      "planning_kpa": 270.0,
+      "ticks": 2031,
+      "walk_ticks": [
+        74,
+        201,
+        328,
+        455,
+        582,
+        709,
+        836,
+        963,
+        1090,
+        1217,
+        1344,
+        1471,
+        1598,
+        1725,
+        1852,
+        1979
+      ],
+      "excluded": [],
+      "end": "double_support",
+      "com_y_m": 1.854495,
+      "peak_kpa": 270.0,
+      "p95_kpa": 270.0,
+      "mean_peak_kpa": 142.454823,
+      "ticks_at_300": 0,
+      "ticks_at_or_above_285": 0,
+      "patch_ticks_at_300": {},
+      "patch_ticks_at_or_above_285": {},
+      "peak_tail_torque_Nm": 3.885461,
+      "audited_ticks": {
+        "physics": 2031,
+        "gas": 2031,
+        "resources": 2031
+      },
+      "replay": {
+        "cut": 1076,
+        "equal_frames": 955,
+        "equal_end": true
+      }
+    },
+    {
+      "case": "pause",
+      "mode": "native",
+      "step_cm": 12,
+      "planning_kpa": 300.0,
+      "ticks": 2164,
+      "walk_ticks": [
+        74,
+        201,
+        328,
+        588,
+        715,
+        842,
+        969,
+        1096,
+        1223,
+        1350,
+        1477,
+        1604,
+        1731,
+        1858,
+        1985,
+        2112
+      ],
+      "excluded": [
+        [
+          462,
+          "lower"
+        ]
+      ],
+      "end": "double_support",
+      "com_y_m": 1.854495,
+      "peak_kpa": 300.0,
+      "p95_kpa": 279.788694,
+      "mean_peak_kpa": 143.812737,
+      "ticks_at_300": 85,
+      "ticks_at_or_above_285": 102,
+      "patch_ticks_at_300": {
+        "L_toe_3": 40,
+        "R_toe_3": 45
+      },
+      "patch_ticks_at_or_above_285": {
+        "L_toe_3": 48,
+        "R_toe_3": 54
+      },
+      "peak_tail_torque_Nm": 1.92902,
+      "audited_ticks": {
+        "physics": 2164,
+        "gas": 2164,
+        "resources": 2164
+      },
+      "replay": null
+    },
+    {
+      "case": "pause",
+      "mode": "short",
+      "step_cm": 9,
+      "planning_kpa": 300.0,
+      "ticks": 2152,
+      "walk_ticks": [
+        74,
+        200,
+        326,
+        588,
+        714,
+        840,
+        966,
+        1092,
+        1218,
+        1344,
+        1470,
+        1596,
+        1722,
+        1848,
+        1974,
+        2100
+      ],
+      "excluded": [
+        [
+          462,
+          "lower"
+        ]
+      ],
+      "end": "double_support",
+      "com_y_m": 1.391159,
+      "peak_kpa": 300.0,
+      "p95_kpa": 284.200034,
+      "mean_peak_kpa": 144.019256,
+      "ticks_at_300": 85,
+      "ticks_at_or_above_285": 102,
+      "patch_ticks_at_300": {
+        "L_toe_3": 40,
+        "R_toe_3": 45
+      },
+      "patch_ticks_at_or_above_285": {
+        "L_toe_3": 48,
+        "R_toe_3": 54
+      },
+      "peak_tail_torque_Nm": 2.027413,
+      "audited_ticks": {
+        "physics": 2152,
+        "gas": 2152,
+        "resources": 2152
+      },
+      "replay": null
+    },
+    {
+      "case": "pause",
+      "mode": "reserve",
+      "step_cm": 12,
+      "planning_kpa": 270.0,
+      "ticks": 2164,
+      "walk_ticks": [
+        74,
+        201,
+        328,
+        588,
+        715,
+        842,
+        969,
+        1096,
+        1223,
+        1350,
+        1477,
+        1604,
+        1731,
+        1858,
+        1985,
+        2112
+      ],
+      "excluded": [
+        [
+          462,
+          "lower"
+        ]
+      ],
+      "end": "double_support",
+      "com_y_m": 1.854495,
+      "peak_kpa": 270.0,
+      "p95_kpa": 270.0,
+      "mean_peak_kpa": 142.604458,
+      "ticks_at_300": 0,
+      "ticks_at_or_above_285": 0,
+      "patch_ticks_at_300": {},
+      "patch_ticks_at_or_above_285": {},
+      "peak_tail_torque_Nm": 4.312424,
+      "audited_ticks": {
+        "physics": 2164,
+        "gas": 2164,
+        "resources": 2164
+      },
+      "replay": {
+        "cut": 454,
+        "equal_frames": 1710,
+        "equal_end": true
+      }
+    },
+    {
+      "case": "slip",
+      "mode": "native",
+      "step_cm": 12,
+      "planning_kpa": 300.0,
+      "ticks": 1935,
+      "walk_ticks": [
+        303,
+        409,
+        515,
+        621,
+        727,
+        833,
+        939,
+        1045,
+        1151,
+        1257,
+        1363,
+        1469,
+        1575,
+        1681,
+        1787,
+        1893
+      ],
+      "excluded": [
+        [
+          168,
+          "protective"
+        ]
+      ],
+      "end": "double_support",
+      "com_y_m": 1.853132,
+      "peak_kpa": 300.0,
+      "p95_kpa": 279.580593,
+      "mean_peak_kpa": 148.935892,
+      "ticks_at_300": 74,
+      "ticks_at_or_above_285": 90,
+      "patch_ticks_at_300": {
+        "L_toe_1": 7,
+        "L_toe_3": 32,
+        "R_toe_3": 35
+      },
+      "patch_ticks_at_or_above_285": {
+        "L_toe_1": 7,
+        "L_toe_3": 40,
+        "R_toe_3": 43
+      },
+      "peak_tail_torque_Nm": 57.129249,
+      "audited_ticks": {
+        "physics": 1935,
+        "gas": 1935,
+        "resources": 1935
+      },
+      "replay": null
+    },
+    {
+      "case": "slip",
+      "mode": "short",
+      "step_cm": 9,
+      "planning_kpa": 300.0,
+      "ticks": 1904,
+      "walk_ticks": [
+        303,
+        407,
+        511,
+        615,
+        719,
+        823,
+        927,
+        1031,
+        1135,
+        1239,
+        1343,
+        1447,
+        1551,
+        1655,
+        1759,
+        1863
+      ],
+      "excluded": [
+        [
+          168,
+          "protective"
+        ]
+      ],
+      "end": "double_support",
+      "com_y_m": 1.389713,
+      "peak_kpa": 300.0,
+      "p95_kpa": 285.206463,
+      "mean_peak_kpa": 149.821712,
+      "ticks_at_300": 90,
+      "ticks_at_or_above_285": 106,
+      "patch_ticks_at_300": {
+        "L_toe_1": 7,
+        "L_toe_3": 40,
+        "R_toe_3": 43
+      },
+      "patch_ticks_at_or_above_285": {
+        "L_toe_1": 7,
+        "L_toe_3": 48,
+        "R_toe_3": 51
+      },
+      "peak_tail_torque_Nm": 57.129249,
+      "audited_ticks": {
+        "physics": 1904,
+        "gas": 1904,
+        "resources": 1904
+      },
+      "replay": null
+    },
+    {
+      "case": "slip",
+      "mode": "reserve",
+      "step_cm": 12,
+      "planning_kpa": 270.0,
+      "ticks": 1935,
+      "walk_ticks": [
+        303,
+        409,
+        515,
+        621,
+        727,
+        833,
+        939,
+        1045,
+        1151,
+        1257,
+        1363,
+        1469,
+        1575,
+        1681,
+        1787,
+        1893
+      ],
+      "excluded": [
+        [
+          168,
+          "protective"
+        ]
+      ],
+      "end": "double_support",
+      "com_y_m": 1.853132,
+      "peak_kpa": 270.0,
+      "p95_kpa": 270.0,
+      "mean_peak_kpa": 147.67043,
+      "ticks_at_300": 0,
+      "ticks_at_or_above_285": 0,
+      "patch_ticks_at_300": {},
+      "patch_ticks_at_or_above_285": {},
+      "peak_tail_torque_Nm": 57.234743,
+      "audited_ticks": {
+        "physics": 1935,
+        "gas": 1935,
+        "resources": 1935
+      },
+      "replay": {
+        "cut": 163,
+        "equal_frames": 1772,
+        "equal_end": true
+      }
+    }
+  ]
+}
