@@ -1,0 +1,445 @@
+{
+  "scope": "offline_reference_assisted",
+  "lesson_sha256": "e6435cb8675732bf423b72154e7c32a4383d77b28690197e596ba04d08d15847",
+  "prenatal_transfer": [
+    {
+      "rule": "clockwise",
+      "false_accepts": [
+        "offset",
+        "swap",
+        "lines"
+      ]
+    },
+    {
+      "rule": "origin",
+      "false_accepts": [
+        "swap",
+        "lines"
+      ]
+    },
+    {
+      "rule": "positions",
+      "false_accepts": [
+        "lines"
+      ]
+    },
+    {
+      "rule": "patterns",
+      "false_accepts": []
+    }
+  ],
+  "episodes": [
+    {
+      "case": "plain",
+      "ticks": 2031,
+      "walk_landings": 16,
+      "excluded_contacts": [],
+      "end_phase": "double_support",
+      "restart": {
+        "tick": 1076,
+        "phase": "walk_swing",
+        "cues_before": 8,
+        "frames_identical": 955,
+        "same_final_checkpoint": true
+      },
+      "pressure_peak_kpa": 300.0,
+      "unity_rows": 10155,
+      "physics_valid_ticks": 2031,
+      "gas_audit_ticks": 2031,
+      "resource_audit_ticks": 2031,
+      "events_sha256": "a1c0309175ad9cfcf089a09ad61fdfa4f7c00ad0fec7172025188b73ae73d8b7",
+      "landings": [
+        {
+          "tick": 74,
+          "ring": "prenatal",
+          "symbol": "Xun",
+          "number": 1,
+          "bits": "011"
+        },
+        {
+          "tick": 201,
+          "ring": "prenatal",
+          "symbol": "Kan",
+          "number": 2,
+          "bits": "010"
+        },
+        {
+          "tick": 328,
+          "ring": "prenatal",
+          "symbol": "Gen",
+          "number": 3,
+          "bits": "001"
+        },
+        {
+          "tick": 455,
+          "ring": "prenatal",
+          "symbol": "Kun",
+          "number": 4,
+          "bits": "000"
+        },
+        {
+          "tick": 582,
+          "ring": "prenatal",
+          "symbol": "Zhen",
+          "number": 5,
+          "bits": "100"
+        },
+        {
+          "tick": 709,
+          "ring": "prenatal",
+          "symbol": "Li",
+          "number": 6,
+          "bits": "101"
+        },
+        {
+          "tick": 836,
+          "ring": "prenatal",
+          "symbol": "Dui",
+          "number": 7,
+          "bits": "110"
+        },
+        {
+          "tick": 963,
+          "ring": "prenatal",
+          "symbol": "Qian",
+          "number": 8,
+          "bits": "111"
+        },
+        {
+          "tick": 1090,
+          "ring": "postnatal",
+          "symbol": "Zhen",
+          "number": 1,
+          "bits": "100"
+        },
+        {
+          "tick": 1217,
+          "ring": "postnatal",
+          "symbol": "Xun",
+          "number": 2,
+          "bits": "011"
+        },
+        {
+          "tick": 1344,
+          "ring": "postnatal",
+          "symbol": "Li",
+          "number": 3,
+          "bits": "101"
+        },
+        {
+          "tick": 1471,
+          "ring": "postnatal",
+          "symbol": "Kun",
+          "number": 4,
+          "bits": "000"
+        },
+        {
+          "tick": 1598,
+          "ring": "postnatal",
+          "symbol": "Dui",
+          "number": 5,
+          "bits": "110"
+        },
+        {
+          "tick": 1725,
+          "ring": "postnatal",
+          "symbol": "Qian",
+          "number": 6,
+          "bits": "111"
+        },
+        {
+          "tick": 1852,
+          "ring": "postnatal",
+          "symbol": "Kan",
+          "number": 7,
+          "bits": "010"
+        },
+        {
+          "tick": 1979,
+          "ring": "postnatal",
+          "symbol": "Gen",
+          "number": 8,
+          "bits": "001"
+        }
+      ]
+    },
+    {
+      "case": "pause",
+      "ticks": 2164,
+      "walk_landings": 16,
+      "excluded_contacts": [
+        [
+          462,
+          "lower"
+        ]
+      ],
+      "end_phase": "double_support",
+      "restart": {
+        "tick": 454,
+        "phase": "lower",
+        "cues_before": 3,
+        "frames_identical": 1710,
+        "same_final_checkpoint": true
+      },
+      "pressure_peak_kpa": 300.0,
+      "unity_rows": 10820,
+      "physics_valid_ticks": 2164,
+      "gas_audit_ticks": 2164,
+      "resource_audit_ticks": 2164,
+      "events_sha256": "0b0a180a3b4bba770d5252a9469d88360c3e8863f236bae1c7932719e61a3888",
+      "landings": [
+        {
+          "tick": 74,
+          "ring": "prenatal",
+          "symbol": "Xun",
+          "number": 1,
+          "bits": "011"
+        },
+        {
+          "tick": 201,
+          "ring": "prenatal",
+          "symbol": "Kan",
+          "number": 2,
+          "bits": "010"
+        },
+        {
+          "tick": 328,
+          "ring": "prenatal",
+          "symbol": "Gen",
+          "number": 3,
+          "bits": "001"
+        },
+        {
+          "tick": 588,
+          "ring": "prenatal",
+          "symbol": "Kun",
+          "number": 4,
+          "bits": "000"
+        },
+        {
+          "tick": 715,
+          "ring": "prenatal",
+          "symbol": "Zhen",
+          "number": 5,
+          "bits": "100"
+        },
+        {
+          "tick": 842,
+          "ring": "prenatal",
+          "symbol": "Li",
+          "number": 6,
+          "bits": "101"
+        },
+        {
+          "tick": 969,
+          "ring": "prenatal",
+          "symbol": "Dui",
+          "number": 7,
+          "bits": "110"
+        },
+        {
+          "tick": 1096,
+          "ring": "prenatal",
+          "symbol": "Qian",
+          "number": 8,
+          "bits": "111"
+        },
+        {
+          "tick": 1223,
+          "ring": "postnatal",
+          "symbol": "Zhen",
+          "number": 1,
+          "bits": "100"
+        },
+        {
+          "tick": 1350,
+          "ring": "postnatal",
+          "symbol": "Xun",
+          "number": 2,
+          "bits": "011"
+        },
+        {
+          "tick": 1477,
+          "ring": "postnatal",
+          "symbol": "Li",
+          "number": 3,
+          "bits": "101"
+        },
+        {
+          "tick": 1604,
+          "ring": "postnatal",
+          "symbol": "Kun",
+          "number": 4,
+          "bits": "000"
+        },
+        {
+          "tick": 1731,
+          "ring": "postnatal",
+          "symbol": "Dui",
+          "number": 5,
+          "bits": "110"
+        },
+        {
+          "tick": 1858,
+          "ring": "postnatal",
+          "symbol": "Qian",
+          "number": 6,
+          "bits": "111"
+        },
+        {
+          "tick": 1985,
+          "ring": "postnatal",
+          "symbol": "Kan",
+          "number": 7,
+          "bits": "010"
+        },
+        {
+          "tick": 2112,
+          "ring": "postnatal",
+          "symbol": "Gen",
+          "number": 8,
+          "bits": "001"
+        }
+      ]
+    },
+    {
+      "case": "slip",
+      "ticks": 1935,
+      "walk_landings": 16,
+      "excluded_contacts": [
+        [
+          168,
+          "protective"
+        ]
+      ],
+      "end_phase": "double_support",
+      "restart": {
+        "tick": 163,
+        "phase": "protective_swing",
+        "cues_before": 0,
+        "frames_identical": 1772,
+        "same_final_checkpoint": true
+      },
+      "pressure_peak_kpa": 300.0,
+      "unity_rows": 9675,
+      "physics_valid_ticks": 1935,
+      "gas_audit_ticks": 1935,
+      "resource_audit_ticks": 1935,
+      "events_sha256": "ef6c2db61dcf6379631139bbc92ef12667c9b371c9ee1048e3678b179b1e744b",
+      "landings": [
+        {
+          "tick": 303,
+          "ring": "prenatal",
+          "symbol": "Xun",
+          "number": 1,
+          "bits": "011"
+        },
+        {
+          "tick": 409,
+          "ring": "prenatal",
+          "symbol": "Kan",
+          "number": 2,
+          "bits": "010"
+        },
+        {
+          "tick": 515,
+          "ring": "prenatal",
+          "symbol": "Gen",
+          "number": 3,
+          "bits": "001"
+        },
+        {
+          "tick": 621,
+          "ring": "prenatal",
+          "symbol": "Kun",
+          "number": 4,
+          "bits": "000"
+        },
+        {
+          "tick": 727,
+          "ring": "prenatal",
+          "symbol": "Zhen",
+          "number": 5,
+          "bits": "100"
+        },
+        {
+          "tick": 833,
+          "ring": "prenatal",
+          "symbol": "Li",
+          "number": 6,
+          "bits": "101"
+        },
+        {
+          "tick": 939,
+          "ring": "prenatal",
+          "symbol": "Dui",
+          "number": 7,
+          "bits": "110"
+        },
+        {
+          "tick": 1045,
+          "ring": "prenatal",
+          "symbol": "Qian",
+          "number": 8,
+          "bits": "111"
+        },
+        {
+          "tick": 1151,
+          "ring": "postnatal",
+          "symbol": "Zhen",
+          "number": 1,
+          "bits": "100"
+        },
+        {
+          "tick": 1257,
+          "ring": "postnatal",
+          "symbol": "Xun",
+          "number": 2,
+          "bits": "011"
+        },
+        {
+          "tick": 1363,
+          "ring": "postnatal",
+          "symbol": "Li",
+          "number": 3,
+          "bits": "101"
+        },
+        {
+          "tick": 1469,
+          "ring": "postnatal",
+          "symbol": "Kun",
+          "number": 4,
+          "bits": "000"
+        },
+        {
+          "tick": 1575,
+          "ring": "postnatal",
+          "symbol": "Dui",
+          "number": 5,
+          "bits": "110"
+        },
+        {
+          "tick": 1681,
+          "ring": "postnatal",
+          "symbol": "Qian",
+          "number": 6,
+          "bits": "111"
+        },
+        {
+          "tick": 1787,
+          "ring": "postnatal",
+          "symbol": "Kan",
+          "number": 7,
+          "bits": "010"
+        },
+        {
+          "tick": 1893,
+          "ring": "postnatal",
+          "symbol": "Gen",
+          "number": 8,
+          "bits": "001"
+        }
+      ]
+    }
+  ]
+}
