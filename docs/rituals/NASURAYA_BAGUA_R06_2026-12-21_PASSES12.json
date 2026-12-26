@@ -1,0 +1,254 @@
+{
+  "schema": "nasuraya-bagua-r06-passes12/v1",
+  "date": "2026-12-21",
+  "precheck_commit": "1f790f5ef31a4a0f6ec9a93b33093a5f662aba3e",
+  "supplemental_precheck_commit": "dffebd2e2eb7ff2e24b9e69e9021c6dbae078897",
+  "position_order": [
+    "top",
+    "upper_right",
+    "right",
+    "lower_right",
+    "bottom",
+    "lower_left",
+    "left",
+    "upper_left"
+  ],
+  "bit_order": "bottom to top",
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "guided_R01_R05_verified_transcription",
+      "patterns": {
+        "Qian": "111",
+        "Zhen": "100",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000",
+        "Xun": "011",
+        "Li": "101",
+        "Dui": "110"
+      },
+      "prenatal": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "postnatal": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "ring_number_order": {
+        "prenatal": [
+          "Xun",
+          "Kan",
+          "Gen",
+          "Kun",
+          "Zhen",
+          "Li",
+          "Dui",
+          "Qian"
+        ],
+        "postnatal": [
+          "Zhen",
+          "Xun",
+          "Li",
+          "Kun",
+          "Dui",
+          "Qian",
+          "Kan",
+          "Gen"
+        ]
+      },
+      "squares": {
+        "prenatal": [
+          [
+            7,
+            2,
+            9
+          ],
+          [
+            8,
+            6,
+            4
+          ],
+          [
+            3,
+            10,
+            5
+          ]
+        ],
+        "postnatal": [
+          [
+            4,
+            9,
+            2
+          ],
+          [
+            3,
+            5,
+            7
+          ],
+          [
+            8,
+            1,
+            6
+          ]
+        ]
+      },
+      "boundary": "bottom-to-top bits; page top/right not geographic directions; prenatal above altar then postnatal below in Johnson's account; no enactment"
+    },
+    {
+      "pass": 2,
+      "mode": "context_assisted_reconstruction_after_source_exposure",
+      "patterns": {
+        "Kun": "000",
+        "Gen": "001",
+        "Kan": "010",
+        "Xun": "011",
+        "Zhen": "100",
+        "Li": "101",
+        "Dui": "110",
+        "Qian": "111"
+      },
+      "prenatal": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "postnatal": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "ring_number_order": {
+        "prenatal": [
+          "Xun",
+          "Kan",
+          "Gen",
+          "Kun",
+          "Zhen",
+          "Li",
+          "Dui",
+          "Qian"
+        ],
+        "postnatal": [
+          "Zhen",
+          "Xun",
+          "Li",
+          "Kun",
+          "Dui",
+          "Qian",
+          "Kan",
+          "Gen"
+        ]
+      },
+      "squares": {
+        "prenatal": [
+          [
+            7,
+            2,
+            9
+          ],
+          [
+            8,
+            6,
+            4
+          ],
+          [
+            3,
+            10,
+            5
+          ]
+        ],
+        "postnatal": [
+          [
+            4,
+            9,
+            2
+          ],
+          [
+            3,
+            5,
+            7
+          ],
+          [
+            8,
+            1,
+            6
+          ]
+        ]
+      },
+      "boundary": "line code from bottom upward; positions counted clockwise from page top, not compass; ring indices and square labels are separate; above then below altar in descriptive text"
+    }
+  ],
+  "periodic_review": {
+    "source": "project notes only, not original PDF in this run",
+    "wuji": [
+      [
+        "One is Fun: Wuji, five passes front/back/head-arms/trunk/legs",
+        "Two is Shoe: Extended Fan Palm, five directions",
+        "Three is Tree: Sword Fingers, imagined roots twice height in five directions",
+        "Four is Core: Open and Bellows Palm, golden-light imagery",
+        "Five is Alive: outward palms",
+        "Six is Thick: inward palms, six directions",
+        "Seven is Heaven: Mighty Light",
+        "Eight is Gate: release ring finger, Celestial Fire",
+        "Nine is Shine: release middle finger, Extended Fan Palm",
+        "Ten is Begin: transition to Three Invocations, not end"
+      ],
+      [
+        "1 Fun: five distinct body-region passes",
+        "2 Shoe: fan palms link five directions",
+        "3 Tree: sword fingers, five-direction roots twice height",
+        "4 Core: open/bellows, imagery through back/head/front",
+        "5 Alive: palms outward",
+        "6 Thick: palms inward and six directions",
+        "7 Heaven: Mighty Light",
+        "8 Gate: ring finger released, Celestial Fire",
+        "9 Shine: middle released, Extended Fan Palm",
+        "10 Begin: threshold of invocations"
+      ]
+    ],
+    "four_guardians": [
+      [
+        "East: green dragon / Qing Lin / Mengzhang, respectful request",
+        "South: red bird / Chi Lin / Lingguang",
+        "West: white tiger / Bai Lin / Jianbing",
+        "North: black turtle and snake / Hei Lin / Zhiming",
+        "Center: return, not fifth guardian"
+      ],
+      [
+        "E: Qing Lin, Mengzhang, green dragon",
+        "S: Chi Lin, Lingguang, red bird",
+        "W: Bai Lin, Jianbing, white tiger",
+        "N: Hei Lin, Zhiming, black turtle/snake",
+        "C: return, no fifth guardian; request rather than command"
+      ]
+    ],
+    "mastery_credit": false
+  },
+  "independent_score": null,
+  "full_passes_completed": 2,
+  "session_complete": false
+}

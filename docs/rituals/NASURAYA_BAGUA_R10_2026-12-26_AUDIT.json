@@ -1,0 +1,440 @@
+{
+  "session": "R10",
+  "preaudit_commit": "60e3c71a4235765997f2ddd543863baa5d3a2830",
+  "passes12_commit": "f685969cea5fab0ec0f18e1fc875708c8b02b56f",
+  "precheck": {
+    "patterns": 8,
+    "earlier": 8,
+    "later": 8,
+    "earlier_ring": 0,
+    "later_ring": 2,
+    "earlier_square": 9,
+    "later_square": 9
+  },
+  "pass_checks": [
+    {
+      "patterns": true,
+      "earlier": true,
+      "later": true,
+      "earlier_ring": true,
+      "later_ring": true,
+      "earlier_square": true,
+      "later_square": true
+    },
+    {
+      "patterns": true,
+      "earlier": true,
+      "later": true,
+      "earlier_ring": true,
+      "later_ring": true,
+      "earlier_square": true,
+      "later_square": true
+    }
+  ],
+  "traps": [
+    {
+      "claim": "Qian 111",
+      "answer": true,
+      "key": true,
+      "correct": true,
+      "reason": "Qian=111"
+    },
+    {
+      "claim": "Zhen 001 bottom-first",
+      "answer": false,
+      "key": false,
+      "correct": true,
+      "reason": "Zhen=100 not 001"
+    },
+    {
+      "claim": "Xun 011 bottom-first",
+      "answer": true,
+      "key": true,
+      "correct": true,
+      "reason": "Xun=011"
+    },
+    {
+      "claim": "Kun 111",
+      "answer": false,
+      "key": false,
+      "correct": true,
+      "reason": "Kun=000"
+    },
+    {
+      "claim": "earlier top Qian",
+      "answer": true,
+      "key": true,
+      "correct": true,
+      "reason": "Fig 1.231 top Qian"
+    },
+    {
+      "claim": "earlier right Dui",
+      "answer": false,
+      "key": false,
+      "correct": true,
+      "reason": "Fig 1.231 right Kan"
+    },
+    {
+      "claim": "later top Li",
+      "answer": true,
+      "key": true,
+      "correct": true,
+      "reason": "Fig 1.232 top Li"
+    },
+    {
+      "claim": "later bottom Qian",
+      "answer": false,
+      "key": false,
+      "correct": true,
+      "reason": "Fig 1.232 bottom Kan"
+    },
+    {
+      "claim": "earlier bottom Kun",
+      "answer": true,
+      "key": true,
+      "correct": true,
+      "reason": "Fig 1.231 bottom Kun"
+    },
+    {
+      "claim": "swap maps preserves all labeled positions",
+      "answer": false,
+      "key": false,
+      "correct": true,
+      "reason": "different positions at all eight slots"
+    },
+    {
+      "claim": "page top is not automatically north",
+      "answer": true,
+      "key": true,
+      "correct": true,
+      "reason": "page direction distinct from geography"
+    },
+    {
+      "claim": "read lines top-first under bottom-first convention",
+      "answer": false,
+      "key": false,
+      "correct": true,
+      "reason": "bottom-first means start at bottom"
+    }
+  ],
+  "balanced": true,
+  "negative_controls": {
+    "swapped_earlier_rejected": true,
+    "swapped_later_rejected": true,
+    "global_bit_reversal_rejected": true
+  },
+  "reversal_experiment": {
+    "scope": "only distinct observable subsets of reversals of four non-palindromic named bit codes; four palindromic codes cannot reveal reversal",
+    "cases": [
+      {
+        "mask": 0,
+        "changed": [],
+        "unique_codes": true,
+        "exact_name_code": true,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "100",
+          "Kan": "010",
+          "Gen": "001",
+          "Kun": "000",
+          "Xun": "011",
+          "Li": "101",
+          "Dui": "110"
+        }
+      },
+      {
+        "mask": 1,
+        "changed": [
+          "Zhen"
+        ],
+        "unique_codes": false,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "001",
+          "Kan": "010",
+          "Gen": "001",
+          "Kun": "000",
+          "Xun": "011",
+          "Li": "101",
+          "Dui": "110"
+        }
+      },
+      {
+        "mask": 2,
+        "changed": [
+          "Gen"
+        ],
+        "unique_codes": false,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "100",
+          "Kan": "010",
+          "Gen": "100",
+          "Kun": "000",
+          "Xun": "011",
+          "Li": "101",
+          "Dui": "110"
+        }
+      },
+      {
+        "mask": 3,
+        "changed": [
+          "Zhen",
+          "Gen"
+        ],
+        "unique_codes": true,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "001",
+          "Kan": "010",
+          "Gen": "100",
+          "Kun": "000",
+          "Xun": "011",
+          "Li": "101",
+          "Dui": "110"
+        }
+      },
+      {
+        "mask": 4,
+        "changed": [
+          "Xun"
+        ],
+        "unique_codes": false,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "100",
+          "Kan": "010",
+          "Gen": "001",
+          "Kun": "000",
+          "Xun": "110",
+          "Li": "101",
+          "Dui": "110"
+        }
+      },
+      {
+        "mask": 5,
+        "changed": [
+          "Zhen",
+          "Xun"
+        ],
+        "unique_codes": false,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "001",
+          "Kan": "010",
+          "Gen": "001",
+          "Kun": "000",
+          "Xun": "110",
+          "Li": "101",
+          "Dui": "110"
+        }
+      },
+      {
+        "mask": 6,
+        "changed": [
+          "Gen",
+          "Xun"
+        ],
+        "unique_codes": false,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "100",
+          "Kan": "010",
+          "Gen": "100",
+          "Kun": "000",
+          "Xun": "110",
+          "Li": "101",
+          "Dui": "110"
+        }
+      },
+      {
+        "mask": 7,
+        "changed": [
+          "Zhen",
+          "Gen",
+          "Xun"
+        ],
+        "unique_codes": false,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "001",
+          "Kan": "010",
+          "Gen": "100",
+          "Kun": "000",
+          "Xun": "110",
+          "Li": "101",
+          "Dui": "110"
+        }
+      },
+      {
+        "mask": 8,
+        "changed": [
+          "Dui"
+        ],
+        "unique_codes": false,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "100",
+          "Kan": "010",
+          "Gen": "001",
+          "Kun": "000",
+          "Xun": "011",
+          "Li": "101",
+          "Dui": "011"
+        }
+      },
+      {
+        "mask": 9,
+        "changed": [
+          "Zhen",
+          "Dui"
+        ],
+        "unique_codes": false,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "001",
+          "Kan": "010",
+          "Gen": "001",
+          "Kun": "000",
+          "Xun": "011",
+          "Li": "101",
+          "Dui": "011"
+        }
+      },
+      {
+        "mask": 10,
+        "changed": [
+          "Gen",
+          "Dui"
+        ],
+        "unique_codes": false,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "100",
+          "Kan": "010",
+          "Gen": "100",
+          "Kun": "000",
+          "Xun": "011",
+          "Li": "101",
+          "Dui": "011"
+        }
+      },
+      {
+        "mask": 11,
+        "changed": [
+          "Zhen",
+          "Gen",
+          "Dui"
+        ],
+        "unique_codes": false,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "001",
+          "Kan": "010",
+          "Gen": "100",
+          "Kun": "000",
+          "Xun": "011",
+          "Li": "101",
+          "Dui": "011"
+        }
+      },
+      {
+        "mask": 12,
+        "changed": [
+          "Xun",
+          "Dui"
+        ],
+        "unique_codes": true,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "100",
+          "Kan": "010",
+          "Gen": "001",
+          "Kun": "000",
+          "Xun": "110",
+          "Li": "101",
+          "Dui": "011"
+        }
+      },
+      {
+        "mask": 13,
+        "changed": [
+          "Zhen",
+          "Xun",
+          "Dui"
+        ],
+        "unique_codes": false,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "001",
+          "Kan": "010",
+          "Gen": "001",
+          "Kun": "000",
+          "Xun": "110",
+          "Li": "101",
+          "Dui": "011"
+        }
+      },
+      {
+        "mask": 14,
+        "changed": [
+          "Gen",
+          "Xun",
+          "Dui"
+        ],
+        "unique_codes": false,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "100",
+          "Kan": "010",
+          "Gen": "100",
+          "Kun": "000",
+          "Xun": "110",
+          "Li": "101",
+          "Dui": "011"
+        }
+      },
+      {
+        "mask": 15,
+        "changed": [
+          "Zhen",
+          "Gen",
+          "Xun",
+          "Dui"
+        ],
+        "unique_codes": true,
+        "exact_name_code": false,
+        "patterns": {
+          "Qian": "111",
+          "Zhen": "001",
+          "Kan": "010",
+          "Gen": "100",
+          "Kun": "000",
+          "Xun": "110",
+          "Li": "101",
+          "Dui": "011"
+        }
+      }
+    ],
+    "wrong_cases": 15,
+    "wrong_accepted_by_uniqueness": 3,
+    "wrong_rejected_by_exact": 15
+  },
+  "independent_score": null,
+  "source_exposed": true,
+  "context_assisted": true
+}

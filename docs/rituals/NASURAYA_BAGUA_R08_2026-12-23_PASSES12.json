@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-23",
+  "session": "R08",
+  "source": "R01 and R04/R07 verified project transcriptions; source exposed",
+  "prelookup_commit": "a34346600335c6d03b4430bafe4d539cf7b85d68",
+  "position_order": [
+    "top",
+    "upper_right",
+    "right",
+    "lower_right",
+    "bottom",
+    "lower_left",
+    "left",
+    "upper_left"
+  ],
+  "pass_1": {
+    "mode": "guided",
+    "patterns": {
+      "Qian": "111",
+      "Zhen": "100",
+      "Kan": "010",
+      "Gen": "001",
+      "Kun": "000",
+      "Xun": "011",
+      "Li": "101",
+      "Dui": "110"
+    },
+    "prenatal": [
+      "Qian",
+      "Xun",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Zhen",
+      "Li",
+      "Dui"
+    ],
+    "postnatal": [
+      "Li",
+      "Kun",
+      "Dui",
+      "Qian",
+      "Kan",
+      "Gen",
+      "Zhen",
+      "Xun"
+    ],
+    "ring_number_order": {
+      "prenatal": [
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui",
+        "Qian"
+      ],
+      "postnatal": [
+        "Zhen",
+        "Xun",
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen"
+      ]
+    },
+    "squares": {
+      "prenatal": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "postnatal": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ]
+    },
+    "boundary": "1 solid yang, 0 broken yin, bottom to top; page axes not compass; ring labels not square labels; source places prenatal above and postnatal below altar, descriptive only"
+  },
+  "pass_2": {
+    "mode": "same_context_reconstruction_after_source_exposure",
+    "patterns": {
+      "Kun": "000",
+      "Gen": "001",
+      "Kan": "010",
+      "Xun": "011",
+      "Zhen": "100",
+      "Li": "101",
+      "Dui": "110",
+      "Qian": "111"
+    },
+    "prenatal": [
+      "Qian",
+      "Xun",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Zhen",
+      "Li",
+      "Dui"
+    ],
+    "postnatal": [
+      "Li",
+      "Kun",
+      "Dui",
+      "Qian",
+      "Kan",
+      "Gen",
+      "Zhen",
+      "Xun"
+    ],
+    "ring_number_order": {
+      "prenatal": [
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui",
+        "Qian"
+      ],
+      "postnatal": [
+        "Zhen",
+        "Xun",
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen"
+      ]
+    },
+    "squares": {
+      "prenatal": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "postnatal": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ]
+    },
+    "boundary": "Read bits bottom to top; number 1 at upper right in early ring and left in late ring; advance clockwise on page; no compass inference, separate square labels; above/below altar only source description"
+  },
+  "traps": [
+    {
+      "id": 1,
+      "claim": "Prenatal top is numbered 8",
+      "answer": true,
+      "reason": "Qian is the eighth symbol in its numbered order."
+    },
+    {
+      "id": 2,
+      "claim": "Postnatal top is numbered 2",
+      "answer": false,
+      "reason": "Li is third, not second."
+    },
+    {
+      "id": 3,
+      "claim": "Postnatal number 1 is at page left",
+      "answer": true,
+      "reason": "Zhen is left and first."
+    },
+    {
+      "id": 4,
+      "claim": "Prenatal number 1 is at page top",
+      "answer": false,
+      "reason": "Xun is upper right; Qian is top."
+    },
+    {
+      "id": 5,
+      "claim": "Both numbered rings advance clockwise on the printed page",
+      "answer": true,
+      "reason": "Each successive index follows the next clockwise position, wrapping 8 to 1."
+    },
+    {
+      "id": 6,
+      "claim": "Both rings share number 4 at page bottom",
+      "answer": false,
+      "reason": "Kun is bottom early but upper right late."
+    },
+    {
+      "id": 7,
+      "claim": "Kun is number 4 in both rings",
+      "answer": true,
+      "reason": "It occupies index 4 in both transcribed lists."
+    },
+    {
+      "id": 8,
+      "claim": "The two numbered symbol orders are identical",
+      "answer": false,
+      "reason": "Their first symbols are Xun and Zhen respectively."
+    },
+    {
+      "id": 9,
+      "claim": "Ring indices and magic square labels are separate systems",
+      "answer": true,
+      "reason": "Ring labels 1–8 differ from the 3x3 cell labels."
+    },
+    {
+      "id": 10,
+      "claim": "Page top necessarily denotes geographical north",
+      "answer": false,
+      "reason": "No verified compass mapping is implied by page positions."
+    },
+    {
+      "id": 11,
+      "claim": "Reversing Xun's bottom-up bit sequence gives Dui's code",
+      "answer": true,
+      "reason": "011 reversed is 110."
+    },
+    {
+      "id": 12,
+      "claim": "Reversing the bit convention has no effect on any trigram",
+      "answer": false,
+      "reason": "Xun/Dui and Zhen/Gen exchange codes."
+    }
+  ],
+  "independent_score": null,
+  "full_passes_completed": 2,
+  "session_complete_under_three_pass_rule": false
+}

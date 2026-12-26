@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-20",
+  "session": "R05",
+  "stage": "prelookup_attempt",
+  "context_assisted": true,
+  "source_exposed_in_prior_conversation": true,
+  "independent_score": null,
+  "bit_order": "bottom to top",
+  "patterns": {
+    "Qian": "111",
+    "Zhen": "100",
+    "Kan": "010",
+    "Gen": "001",
+    "Kun": "000",
+    "Xun": "011",
+    "Li": "101",
+    "Dui": "110"
+  },
+  "position_order": [
+    "top",
+    "upper_right",
+    "right",
+    "lower_right",
+    "bottom",
+    "lower_left",
+    "left",
+    "upper_left"
+  ],
+  "prenatal": [
+    "Qian",
+    "Xun",
+    "Kan",
+    "Gen",
+    "Kun",
+    "Zhen",
+    "Li",
+    "Dui"
+  ],
+  "postnatal": [
+    "Li",
+    "Kun",
+    "Dui",
+    "Qian",
+    "Kan",
+    "Gen",
+    "Zhen",
+    "Xun"
+  ],
+  "square_attempt": {
+    "prenatal": [
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        8,
+        6,
+        4
+      ],
+      [
+        3,
+        10,
+        5
+      ]
+    ],
+    "postnatal": [
+      [
+        4,
+        9,
+        2
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        8,
+        1,
+        6
+      ]
+    ]
+  },
+  "scope": "page coordinates only; prenatal above and postnatal below altar in author's description; no geographic conversion or physical enactment",
+  "transfer_prediction": "each of the eight named trigrams moves to a different page location except possibly one; check actual permutation rather than assume",
+  "full_passes_completed": 0,
+  "session_complete_under_three_pass_rule": false
+}
