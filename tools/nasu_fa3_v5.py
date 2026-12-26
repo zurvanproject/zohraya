@@ -151,19 +151,23 @@ def collect(response, progress, activity=lambda: None):
             return dict(chunk, message={"role": "assistant", "content": answer})
 
 
-def request(body):
+def request(body, *, deadline=None):
     """Linux foreground CLI. Bound first content, inactivity and overall duration."""
     raw = json.dumps(body, ensure_ascii=False).encode()
-    client = http.client.HTTPConnection("127.0.0.1", 11434, timeout=FIRST)
     start = time.monotonic()
-    stage = "FIRST_TIMEOUT"
+    budget = TOTAL if deadline is None else min(TOTAL, deadline - start)
+    if budget <= 0:
+        raise Failure("TOTAL_TIMEOUT")
+    first_limit = min(FIRST, budget)
+    client = http.client.HTTPConnection("127.0.0.1", 11434, timeout=first_limit)
+    stage = "FIRST_TIMEOUT" if budget > FIRST else "TOTAL_TIMEOUT"
 
     def expire(*unused):
         raise Failure(stage)
 
     def activity():
         nonlocal stage
-        remaining = TOTAL - (time.monotonic() - start)
+        remaining = budget - (time.monotonic() - start)
         if remaining <= 0:
             raise Failure("TOTAL_TIMEOUT")
         stage = "IDLE_TIMEOUT" if remaining > IDLE else "TOTAL_TIMEOUT"
@@ -175,7 +179,7 @@ def request(body):
     if signal.getitimer(signal.ITIMER_REAL) != (0.0, 0.0):
         raise Failure("TIMER_BUSY")
     previous = signal.signal(signal.SIGALRM, expire)
-    signal.setitimer(signal.ITIMER_REAL, FIRST)
+    signal.setitimer(signal.ITIMER_REAL, first_limit)
     try:
         client.request("POST", "/api/chat", raw, {"Content-Type": "application/json"})
         with client.getresponse() as response:
@@ -236,6 +240,32 @@ class Console:
             self.question = q if q and not q.startswith("/") else None
             return q
 
+    def checked_reply(self, body, direct):
+        """One short repair for a rejected self-description, never for a timeout."""
+        deadline = time.monotonic() + TOTAL
+        for attempt in range(2):
+            result = request(body, deadline=deadline)
+            answer = result["message"]["content"]
+            if direct and re.search(r"\bدرس\s*(?:شماره\s*)?\d+", normalize(answer)):
+                error = "UNREQUESTED_LESSON"
+            elif (not re.search(r"تکرار|دوباره بگو|نقل قول", self.question or "")
+                  and duplicate(answer, self.recent)):
+                error = "REPEATED_REPLY"
+            else:
+                return result
+            # Keep tests honest and never silently drop evidence on grounded turns.
+            if attempt or self.test or self.retry or not direct or deadline - time.monotonic() < 15:
+                raise Failure(error)
+            instruction = ("\nپاسخ قبلی رد شد. از اول، در دو جملهٔ تازه و بدون ارجاع به درس، "
+                           "مستقیم به سؤال آخر پاسخ بده. برای توصیف خودت از یک موقعیت خاص کمک بگیر.")
+            system, question = body["messages"]
+            if len(system["content"]) + len(question["content"]) + len(instruction) > 7200:
+                raise Failure(error)
+            body = dict(body, messages=[dict(system, content=system["content"] + instruction), question],
+                        options=dict(body["options"], num_predict=112))
+            status(f"[V5.1 REPAIR] {error} | یک تلاش کوتاه برای پاسخ تازه")
+            deadline = min(deadline, time.monotonic() + 60)
+
     def bind(self, original):
         def ask(route, obj):
             if route != "chat":
@@ -245,12 +275,8 @@ class Console:
                 mode = "RETRY" if self.retry else "DIRECT" if direct else "V4-CONTEXT"
                 status(f"[V5.1 {mode}] در انتظار مدل محلی…")
                 body = payload(obj, self.owner, self.retry, self.last, direct)
-                result = request(body)
+                result = self.checked_reply(body, direct)
                 answer = result["message"]["content"]
-                if direct and re.search(r"\bدرس\s*(?:شماره\s*)?\d+", normalize(answer)):
-                    raise Failure("UNREQUESTED_LESSON")
-                if not re.search(r"تکرار|دوباره بگو|نقل قول", self.question or "") and duplicate(answer, self.recent):
-                    raise Failure("REPEATED_REPLY")
                 if self.test:
                     markers = (("روباه",), ("زوروان", "یگانگی"), ("دسترسی", "خاطرات", "حافظه"))
                     hits = [w in normalize(answer) for w in markers[self.test - 1]]
