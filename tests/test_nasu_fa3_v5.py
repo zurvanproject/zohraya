@@ -118,6 +118,44 @@ class Bridge(unittest.TestCase):
         chat, bodies, _ = self.run_console(['سلام','/clear','/retry'], [v.Failure('INCOMPLETE')])
         self.assertEqual((len(bodies),chat),(1,[]))
 
+    def test_self_description_recovers_without_replaying_bad_answer(self):
+        question = 'خودت رو معرفی کن'
+        bad = 'درس ۶۰ پاسخ نامربوط'
+        good = 'من ناسو هستم.'
+        chat, bodies, log = self.run_console([question, '/self'],
+            [dict(message=dict(content=x)) for x in (bad, good)])
+        self.assertIn('completed=1',log)
+        self.assertIn('REPAIR',log)
+        self.assertEqual(len(bodies),2)
+        self.assertEqual(len(chat),2)
+        self.assertEqual(chat[-1]['content'],good)
+        self.assertNotIn(bad,str(bodies)+log+str(chat))
+        self.assertEqual(bodies[1]['messages'][-1]['content'],question)
+        self.assertLess(bodies[1]['options']['num_predict'],bodies[0]['options']['num_predict'])
+
+    def test_one_repair_only(self):
+        bad = dict(message=dict(content='درس شماره ۶۰'))
+        chat, bodies, log = self.run_console(['تو کی هستی؟'],[bad,bad])
+        self.assertEqual((len(bodies),chat),(2,[]))
+        self.assertEqual(log.count('[V5.1 REPAIR]'),1)
+
+    def test_duplicate_self_reply_repaired(self):
+        reply = 'یک معرفی تکراری بلند برای بررسی اینکه پاسخ تکراری وارد تاریخچه نشود.'
+        good = 'توتم من روباه آبی است.'
+        chat, bodies, log = self.run_console(['خودت را معرفی کن','توتمت چیست؟'],
+            [dict(message=dict(content=x)) for x in (reply,reply,good)])
+        self.assertEqual(len(bodies),3)
+        self.assertIn('REPEATED_REPLY',log)
+        self.assertEqual(chat[-1]['content'],good)
+
+    def test_no_retry_after_transport_failure_or_deadline(self):
+        chat, bodies, log = self.run_console(['تو کی هستی؟'],[v.Failure('FIRST_TIMEOUT')])
+        self.assertEqual((len(bodies),chat),(1,[]))
+        with patch.object(http.client,'HTTPConnection') as conn:
+            with self.assertRaisesRegex(v.Failure,'TOTAL_TIMEOUT'):
+                v.request({},deadline=time.monotonic()-1)
+            conn.assert_not_called()
+
     def test_stop_group_on_failure(self):
         chat, bodies, _ = self.run_console(['/test'], [v.Failure('FIRST_TIMEOUT')])
         self.assertEqual((len(bodies),chat),(1,[]))
