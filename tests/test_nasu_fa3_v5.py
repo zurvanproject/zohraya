@@ -65,14 +65,43 @@ class Bridge(unittest.TestCase):
         for i,b in enumerate(bodies):
             self.assertTrue(b['stream'])
             self.assertFalse(b['think'])
-            self.assertEqual(len(b['messages']),2+2*i)
+            self.assertEqual(len(b['messages']),2)
+            self.assertNotIn('private-fixture',str(b))
             p=b['messages'][0]['content']
             for word in ('ناسورایا','روباه آبی','یگانگی','زوروان','ChatGPT','کاربر'):
                 self.assertIn(word,p)
             self.assertIn('پاسخ پیشین کامل رسید' if i else 'هنوز پاسخی', p)
-            u=json.loads(b['messages'][-1]['content'])
-            self.assertEqual(u['question'],v.QUESTIONS[i])
-            self.assertEqual(u['notes'],['private-fixture'])
+            self.assertEqual(b['messages'][-1]['content'],v.QUESTIONS[i])
+
+    def test_normal_lookup_retains_context(self):
+        result = v.collect(io.BytesIO(b''.join(GOOD)), lambda: None)
+        _, bodies, log = self.run_console(['سلام ناسو','خودت درس ۶۰ را طبق کتاب شرح بده'],[result]*2)
+        self.assertIn('[V5.1 DIRECT]',log)
+        self.assertIn('[V5.1 V4-CONTEXT]',log)
+        self.assertEqual(len(bodies[1]['messages']),4)
+        self.assertEqual(json.loads(bodies[1]['messages'][-1]['content'])['notes'],['private-fixture'])
+
+    def test_lesson_leak_aborts_test_and_rejects_answer(self):
+        for marker in ('درس 60','**درس ۶۰**','درس شماره ۶۰'):
+            chat, bodies, log = self.run_console(['/test'],[dict(message=dict(content=marker))])
+            self.assertEqual((chat,len(bodies)),([],1))
+            self.assertIn('UNREQUESTED_LESSON',log)
+
+    def test_reworded_repeat_does_not_enter_history(self):
+        reply = 'این یک متن آزمایشی بلند و بی ارتباط با پرسش بعدی است که با اندکی تغییر برمی گردد.'
+        chat, bodies, log = self.run_console(['/test'],[dict(message=dict(content=x)) for x in
+                                  (reply,'پاسخ من **'+reply+'**')])
+        self.assertEqual((len(chat),len(bodies)),(2,2))
+        self.assertIn('REPEATED_REPLY',log)
+
+    def test_retry_after_repeated_response(self):
+        old = 'مثال یک پاسخ طولانی ' * 6
+        chat, bodies, log = self.run_console(['شروع','ادامه','/retry'],[dict(message=dict(content=x))
+                                               for x in (old,old,'این پاسخ تازه است.')])
+        self.assertEqual(len(bodies),3)
+        self.assertIn('REPEATED_REPLY',log)
+        self.assertEqual(chat[-1]['content'],'این پاسخ تازه است.')
+        self.assertEqual(bodies[-1]['messages'][-1]['content'],'ادامه')
 
     def test_retry_explicit_only(self):
         result = v.collect(io.BytesIO(b''.join(GOOD)), lambda: None)

@@ -2,6 +2,7 @@
 """Session-only adapter for the local V4 console. Run as the console user."""
 import argparse
 import ast
+from difflib import SequenceMatcher
 import http.client
 import json
 import os
@@ -53,7 +54,33 @@ def compact(row):
     return row
 
 
-def payload(obj, owner, retry=None, previous="NOT_MEASURED"):
+def normalize(s):
+    s = s.translate(str.maketrans("يك۰۱۲۳۴۵۶۷۸۹", "یک0123456789"))
+    return " ".join(re.findall(r"\w+", s.casefold()))
+
+
+def independent(q):
+    """Keep normal retrieval for source requests and memory-dependent turns."""
+    if not q:
+        return False
+    clean = normalize(q)
+    if re.search(r"کتاب|درس|فصل|اصول|منبع|خاطره|خاطرات|یادداشت|یادت|قبلی|گفتم|ذخیره", clean):
+        return False
+    return bool(re.search(r"خودت|کی هستی|کیستی|اسم تو|اسمت|توتمت|معرفی کن|هویت تو|هویتت", clean)
+                or clean in ("سلام", "سلام ناسو", "حالت چطوره"))
+
+
+def duplicate(text, past):
+    # Compare bounded prefixes because V4 stores truncated assistant turns.
+    a = normalize(text)[:550]
+    for previous in past:
+        b = normalize(previous)[:550]
+        if min(len(a), len(b)) >= 55 and SequenceMatcher(None, a, b, autojunk=False).ratio() >= .80:
+            return True
+    return False
+
+
+def payload(obj, owner, retry=None, previous="NOT_MEASURED", direct=None):
     rows = obj.get("messages")
     if (not isinstance(rows, list) or not rows or rows[-1].get("role") != "user"
             or not isinstance(obj.get("model"), str)):
@@ -67,6 +94,9 @@ def payload(obj, owner, retry=None, previous="NOT_MEASURED"):
         # Explicit /retry only. Never split the user's question or a JSON document.
         history, current = [], {"role": "user", "content": retry}
         profile += "\nزمینهٔ کتاب و یادداشت‌ها در این تلاش حذف شده. حداکثر دو جمله بنویس."
+    elif direct:
+        history, current = [], {"role": "user", "content": direct}
+        profile += "\nبرای این پیام کتاب و تاریخچه ارسال نشده. از نقل قول و شمارهٔ درس پرهیز کن."
     else:
         current = compact(rows[-1])
         profile += "\nفقط از زمینهٔ همین درخواست و تاریخچهٔ ارسالی استفاده کن."
@@ -176,10 +206,12 @@ class Console:
         self.last = "NOT_MEASURED"
         self.passed = 0
         self.queue = []
+        self.test = None
+        self.recent = []
 
     def prompt(self, label=""):
         while True:
-            q = self.queue.pop(0) if self.queue else self.read(label).strip()
+            q = self.queue.pop(0) if self.queue else self.read("[V5.1] " + label).strip()
             if q == "/test":
                 self.queue = ["/test1", "/test2", "/test3"]
                 continue
@@ -193,9 +225,13 @@ class Console:
                     continue
                 self.question = self.retry = self.pending
                 return self.question
+            self.test = None
+            if q == "/clear":
+                self.recent.clear()
             if q in ("/test1", "/test2", "/test3"):
-                q = QUESTIONS[int(q[-1]) - 1]
-                print(q)
+                self.test = int(q[-1])
+                q = QUESTIONS[self.test - 1]
+                print(f"[V5.1 {self.test}/3] {q}")
             self.retry = self.pending = None
             self.question = q if q and not q.startswith("/") else None
             return q
@@ -205,15 +241,29 @@ class Console:
             if route != "chat":
                 return original(route, obj)
             try:
-                status("در انتظار مدل محلی…" if not self.retry else "تلاش کوتاه بدون کتاب و تاریخچه…")
-                result = request(payload(obj, self.owner, self.retry, self.last))
+                direct = self.question if self.test or independent(self.question) else None
+                mode = "RETRY" if self.retry else "DIRECT" if direct else "V4-CONTEXT"
+                status(f"[V5.1 {mode}] در انتظار مدل محلی…")
+                body = payload(obj, self.owner, self.retry, self.last, direct)
+                result = request(body)
+                answer = result["message"]["content"]
+                if direct and re.search(r"\bدرس\s*(?:شماره\s*)?\d+", normalize(answer)):
+                    raise Failure("UNREQUESTED_LESSON")
+                if not re.search(r"تکرار|دوباره بگو|نقل قول", self.question or "") and duplicate(answer, self.recent):
+                    raise Failure("REPEATED_REPLY")
+                if self.test:
+                    markers = (("روباه",), ("زوروان", "یگانگی"), ("دسترسی", "خاطرات", "حافظه"))
+                    hits = [w in normalize(answer) for w in markers[self.test - 1]]
+                    if not (any(hits) if self.test == 3 else all(hits)):
+                        status(f"[V5.1 {self.test}/3] پاسخ نیاز به بررسی موضوعی دارد.")
+                self.recent = (self.recent + [answer[:700]])[-2:]
             except Failure as err:
                 self.queue.clear()
                 self.pending = self.question
                 self.last = str(err)
-                status(f"V5 {err} | پاسخ کامل دریافت نشد." +
+                status(f"V5.1 {err} | پاسخ پذیرفته نشد." +
                        (" برای تلاش کوتاه /retry را بزن." if self.pending else ""))
-                raise RuntimeError(f"V5 {err}") from None
+                raise RuntimeError(f"V5.1 {err}") from None
             self.last, self.pending = "COMPLETE", None
             self.passed += 1
             return result
@@ -240,6 +290,7 @@ def prepare(source, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--test", action="store_true")
     parser.add_argument("--owner", default="همراهت")
     args = parser.parse_args()
     if not re.fullmatch(r"[آ-یa-zA-Z ]{1,32}", args.owner):
@@ -249,13 +300,15 @@ def main():
     try:
         code = prepare(V4.read_text(encoding="utf-8"), V4)
     except (OSError, SyntaxError, UnicodeError, Failure):
-        sys.exit("V5: UNSUPPORTED_V4 or unreadable file. Original untouched.")
+        sys.exit("V5.1: UNSUPPORTED_V4 or unreadable file. Original untouched.")
     if args.check:
-        print("V5: V4 layout OK (static check only)")
+        print("V5.1: V4 layout OK (static check only)")
         return
     session = Console(args.owner)
+    if args.test:
+        session.queue = ["/test"]
     print("من ناسو هستم. توی تداش می‌گن وقتی همه به یک درِ بسته خیره می‌شن، روباه آبی دنبال ردپا می‌گرده. از کجا شروع کنیم؟")
-    print("V5 active over V4 | /self /retry /test")
+    print("V5.1 active over V4 | /self /retry /test")
     sys.argv = [str(V4)]
     scope = dict(__name__="__main__", __file__=str(V4), input=session.prompt,
                  _fa5_bind=session.bind)
