@@ -1,0 +1,149 @@
+{
+  "session": "R10",
+  "date": "2026-12-26",
+  "prior_head": "e0a3599bcb567d968c85f2acbf689eaee385ffbb",
+  "phase": "pre-source",
+  "context_assisted": true,
+  "source_exposed_prior_sessions": true,
+  "independent_score": null,
+  "lines_order": "bottom to top; 1 solid, 0 broken",
+  "trigrams": {
+    "Qian": "111",
+    "Dui": "110",
+    "Li": "101",
+    "Zhen": "100",
+    "Xun": "011",
+    "Kan": "010",
+    "Gen": "001",
+    "Kun": "000"
+  },
+  "positions_order": "page top, upper right, right, lower right, bottom, lower left, left, upper left",
+  "earlier": [
+    "Qian",
+    "Xun",
+    "Kan",
+    "Gen",
+    "Kun",
+    "Zhen",
+    "Li",
+    "Dui"
+  ],
+  "later": [
+    "Li",
+    "Kun",
+    "Dui",
+    "Qian",
+    "Kan",
+    "Gen",
+    "Zhen",
+    "Xun"
+  ],
+  "geography_hypothesis": "south at top only if source explicitly uses south-up; page position is not geographical direction",
+  "earlier_square": [
+    [
+      7,
+      2,
+      9
+    ],
+    [
+      8,
+      6,
+      4
+    ],
+    [
+      3,
+      10,
+      5
+    ]
+  ],
+  "later_square": [
+    [
+      4,
+      9,
+      2
+    ],
+    [
+      3,
+      5,
+      7
+    ],
+    [
+      8,
+      1,
+      6
+    ]
+  ],
+  "earlier_ring_hypothesis": [
+    1,
+    5,
+    6,
+    7,
+    8,
+    4,
+    3,
+    2
+  ],
+  "later_ring_hypothesis": [
+    9,
+    2,
+    7,
+    6,
+    1,
+    8,
+    3,
+    4
+  ],
+  "ring_uncertainty": "likely conflates numeric square with ring labels; must check source",
+  "traps": [
+    [
+      "Qian 111",
+      true
+    ],
+    [
+      "Zhen 001 bottom-first",
+      false
+    ],
+    [
+      "Xun 011 bottom-first",
+      true
+    ],
+    [
+      "Kun 111",
+      false
+    ],
+    [
+      "earlier top Qian",
+      true
+    ],
+    [
+      "earlier right Dui",
+      false
+    ],
+    [
+      "later top Li",
+      true
+    ],
+    [
+      "later bottom Qian",
+      false
+    ],
+    [
+      "earlier bottom Kun",
+      true
+    ],
+    [
+      "swap maps preserves all labeled positions",
+      false
+    ],
+    [
+      "page top is not automatically north",
+      true
+    ],
+    [
+      "read lines top-first under bottom-first convention",
+      false
+    ]
+  ],
+  "status": "incomplete pending source, three passes and correction",
+  "mastery_change": false
+}
