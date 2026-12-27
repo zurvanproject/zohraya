@@ -1,0 +1,349 @@
+{
+  "session": "R11",
+  "preaudit_commit": "c6795ae3ce5b4749e00255d12cbd34d61a9ea66e",
+  "context_assisted": true,
+  "source_exposed": true,
+  "independent_score": null,
+  "source": "R01 checked transcription, R10 numeric transcription; original owner PDF not re-opened",
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "source_guided",
+      "order": [
+        "top",
+        "upper_right",
+        "right",
+        "lower_right",
+        "bottom",
+        "lower_left",
+        "left",
+        "upper_left"
+      ],
+      "patterns": {
+        "Qian": "111",
+        "Zhen": "100",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000",
+        "Xun": "011",
+        "Li": "101",
+        "Dui": "110"
+      },
+      "earlier": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "later": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "earlier_ring": [
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "later_ring": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "boundary": "bottom first, 1 solid 0 broken; source describes earlier above and later below altar; no geographical directions derived from paper coordinates; no enacted rite"
+    },
+    {
+      "pass": 2,
+      "mode": "same_context_reconstruction_no_fresh_lookup; not isolated",
+      "order": [
+        "bottom",
+        "lower_right",
+        "right",
+        "upper_right",
+        "top",
+        "upper_left",
+        "left",
+        "lower_left"
+      ],
+      "patterns": {
+        "Kun": "000",
+        "Gen": "001",
+        "Kan": "010",
+        "Xun": "011",
+        "Zhen": "100",
+        "Li": "101",
+        "Dui": "110",
+        "Qian": "111"
+      },
+      "earlier": [
+        "Kun",
+        "Gen",
+        "Kan",
+        "Xun",
+        "Qian",
+        "Dui",
+        "Li",
+        "Zhen"
+      ],
+      "later": [
+        "Kan",
+        "Qian",
+        "Dui",
+        "Kun",
+        "Li",
+        "Xun",
+        "Zhen",
+        "Gen"
+      ],
+      "earlier_ring": [
+        4,
+        3,
+        2,
+        1,
+        8,
+        7,
+        6,
+        5
+      ],
+      "later_ring": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        8
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "reconstruction": "Start at bottom; traverse counterclockwise on page. Xun and Zhen anchor their printed clockwise numbers at 1. Earlier square reconstructed as 11 minus corresponding later square cell. Ring numbers distinct from square labels.",
+      "boundary": "bottom-to-top line order; page top not necessarily north; earlier above/later below only as historical description."
+    },
+    {
+      "pass": 3,
+      "mode": "post_audit_source_exposed",
+      "order": [
+        "upper_right",
+        "right",
+        "lower_right",
+        "bottom",
+        "lower_left",
+        "left",
+        "upper_left",
+        "top"
+      ],
+      "patterns": {
+        "Qian": "111",
+        "Dui": "110",
+        "Li": "101",
+        "Zhen": "100",
+        "Xun": "011",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000"
+      },
+      "earlier": [
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui",
+        "Qian"
+      ],
+      "later": [
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun",
+        "Li"
+      ],
+      "earlier_ring": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "later_ring": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2,
+        3
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "correction": "Before source lookup all 16 printed ring labels were omitted. Earlier: Xun upper-right=1, clockwise. Later: Zhen left=1, clockwise. Relative offset +3 mod 8 alone admits simultaneous phase or direction errors; anchor and direction restore unique solution only for cyclic/reversed family. Do not mix ring numbers and square labels.",
+      "boundary": "Three lines bottom to top, 1 solid 0 broken; page positions are not compass directions without a convention; earlier above and later below altar in historical description only."
+    }
+  ],
+  "full_passes_completed": 3,
+  "session_complete_under_three_pass_rule": true,
+  "audit_commit": "8680ca129ea66ace69a4f43c4badd375787432f5",
+  "pass3_checks": {
+    "patterns": true,
+    "earlier": true,
+    "later": true,
+    "earlier_ring": true,
+    "later_ring": true,
+    "earlier_square": true,
+    "later_square": true
+  },
+  "precheck": {
+    "patterns": 8,
+    "earlier": 8,
+    "later": 8,
+    "earlier_ring": null,
+    "later_ring": null,
+    "omitted_ring_entries": 16,
+    "earlier_square": 9,
+    "later_square": 9
+  },
+  "traps": {
+    "true": 6,
+    "false": 6,
+    "correct": 12
+  },
+  "independent_assessor": false,
+  "independent_delayed_recall": false,
+  "mastered": false,
+  "wuji_mastered": false,
+  "four_guardians_mastered": false,
+  "original_pdf_visual_rechecked": false,
+  "original_pdf_sha256_recomputed": false,
+  "periodic_review": "not repeated today; latest R09 2026-12-24",
+  "reward_experiment": false,
+  "embodied": false,
+  "model_weights_changed": false,
+  "next_ritual_allowed": false,
+  "scope": "research branch only"
+}
