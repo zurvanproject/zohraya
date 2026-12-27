@@ -1,0 +1,674 @@
+{
+  "session": "R11",
+  "preaudit_commit": "c6795ae3ce5b4749e00255d12cbd34d61a9ea66e",
+  "passes12_commit": "4a75cb68e3e1bb80519fb1632d8204918f257473",
+  "source": "R01 source transcription and R10 numeric transcription; JS exact comparison equivalent to core checks of ritual_bagua_check.py, not a run of original Python CLI",
+  "precheck": {
+    "patterns": 8,
+    "earlier": 8,
+    "later": 8,
+    "earlier_ring": null,
+    "later_ring": null,
+    "omitted_ring_entries": 16,
+    "earlier_square": 9,
+    "later_square": 9
+  },
+  "checks": [
+    {
+      "patterns": 8,
+      "earlier": 8,
+      "later": 8,
+      "earlier_ring": 8,
+      "later_ring": 8,
+      "earlier_square": 9,
+      "later_square": 9
+    },
+    {
+      "patterns": 8,
+      "earlier": 8,
+      "later": 8,
+      "earlier_ring": 8,
+      "later_ring": 8,
+      "earlier_square": 9,
+      "later_square": 9
+    }
+  ],
+  "traps": [
+    {
+      "claim": "Qian 111",
+      "answer": true,
+      "key": true,
+      "reason": "three solid lines",
+      "match": true
+    },
+    {
+      "claim": "Kun 111",
+      "answer": false,
+      "key": false,
+      "reason": "Kun 000",
+      "match": true
+    },
+    {
+      "claim": "Zhen 100 bottom-first",
+      "answer": true,
+      "key": true,
+      "reason": "bottom solid only",
+      "match": true
+    },
+    {
+      "claim": "Gen 100 bottom-first",
+      "answer": false,
+      "key": false,
+      "reason": "Gen 001",
+      "match": true
+    },
+    {
+      "claim": "Earlier top Qian",
+      "answer": true,
+      "key": true,
+      "reason": "Fig 1.231",
+      "match": true
+    },
+    {
+      "claim": "Later top Qian",
+      "answer": false,
+      "key": false,
+      "reason": "Fig 1.232 Li",
+      "match": true
+    },
+    {
+      "claim": "Later top Li",
+      "answer": true,
+      "key": true,
+      "reason": "Fig 1.232",
+      "match": true
+    },
+    {
+      "claim": "Earlier top Li",
+      "answer": false,
+      "key": false,
+      "reason": "Fig 1.231 Qian",
+      "match": true
+    },
+    {
+      "claim": "Earlier right Kan",
+      "answer": true,
+      "key": true,
+      "reason": "Fig 1.231 right Kan",
+      "match": true
+    },
+    {
+      "claim": "Later right Kan",
+      "answer": false,
+      "key": false,
+      "reason": "Fig 1.232 right Dui",
+      "match": true
+    },
+    {
+      "claim": "Page top alone does not establish geographical north",
+      "answer": true,
+      "key": true,
+      "reason": "page coordinates lack an inherent compass convention",
+      "match": true
+    },
+    {
+      "claim": "Every reversal of a trigram's line order changes its code",
+      "answer": false,
+      "key": false,
+      "reason": "palindromes such as 111 and 010 are unchanged",
+      "match": true
+    }
+  ],
+  "trap_balance": {
+    "true": 6,
+    "false": 6,
+    "correct": 12
+  },
+  "controls": {
+    "swapped_maps_rejected": true,
+    "reversed_line_codes_rejected": true,
+    "correct_controls_accepted": true
+  },
+  "phase_experiment": {
+    "definition": "fixed correct symbol layout; each ring independently takes any cyclic origin and either direction. Same-page relative phase later-earlier=3 modulo 8; test whether this plus orientation and one absolute anchor is sufficient in this restricted family.",
+    "pairs": 256,
+    "relative_phase_survivors": 16,
+    "relative_phase_and_clockwise_survivors": 8,
+    "relative_phase_clockwise_and_early_Xun_anchor_survivors": 1,
+    "exact_pair_survivors": 1,
+    "survivors": [
+      {
+        "a": {
+          "direction": 1,
+          "origin": 0,
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "b": {
+          "direction": 1,
+          "origin": 5,
+          "values": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3
+          ]
+        },
+        "cw": true,
+        "an": false,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": 1,
+          "origin": 1,
+          "values": [
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "b": {
+          "direction": 1,
+          "origin": 6,
+          "values": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2
+          ]
+        },
+        "cw": true,
+        "an": true,
+        "exact": true
+      },
+      {
+        "a": {
+          "direction": 1,
+          "origin": 2,
+          "values": [
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "b": {
+          "direction": 1,
+          "origin": 7,
+          "values": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1
+          ]
+        },
+        "cw": true,
+        "an": false,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": 1,
+          "origin": 3,
+          "values": [
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "b": {
+          "direction": 1,
+          "origin": 0,
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "cw": true,
+        "an": false,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": 1,
+          "origin": 4,
+          "values": [
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "b": {
+          "direction": 1,
+          "origin": 1,
+          "values": [
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "cw": true,
+        "an": false,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": 1,
+          "origin": 5,
+          "values": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3
+          ]
+        },
+        "b": {
+          "direction": 1,
+          "origin": 2,
+          "values": [
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "cw": true,
+        "an": false,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": 1,
+          "origin": 6,
+          "values": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2
+          ]
+        },
+        "b": {
+          "direction": 1,
+          "origin": 3,
+          "values": [
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "cw": true,
+        "an": false,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": 1,
+          "origin": 7,
+          "values": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1
+          ]
+        },
+        "b": {
+          "direction": 1,
+          "origin": 4,
+          "values": [
+            5,
+            6,
+            7,
+            8,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "cw": true,
+        "an": false,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": -1,
+          "origin": 0,
+          "values": [
+            1,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        "b": {
+          "direction": -1,
+          "origin": 3,
+          "values": [
+            4,
+            3,
+            2,
+            1,
+            8,
+            7,
+            6,
+            5
+          ]
+        },
+        "cw": false,
+        "an": false,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": -1,
+          "origin": 1,
+          "values": [
+            2,
+            1,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3
+          ]
+        },
+        "b": {
+          "direction": -1,
+          "origin": 4,
+          "values": [
+            5,
+            4,
+            3,
+            2,
+            1,
+            8,
+            7,
+            6
+          ]
+        },
+        "cw": false,
+        "an": true,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": -1,
+          "origin": 2,
+          "values": [
+            3,
+            2,
+            1,
+            8,
+            7,
+            6,
+            5,
+            4
+          ]
+        },
+        "b": {
+          "direction": -1,
+          "origin": 5,
+          "values": [
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            8,
+            7
+          ]
+        },
+        "cw": false,
+        "an": false,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": -1,
+          "origin": 3,
+          "values": [
+            4,
+            3,
+            2,
+            1,
+            8,
+            7,
+            6,
+            5
+          ]
+        },
+        "b": {
+          "direction": -1,
+          "origin": 6,
+          "values": [
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            8
+          ]
+        },
+        "cw": false,
+        "an": false,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": -1,
+          "origin": 4,
+          "values": [
+            5,
+            4,
+            3,
+            2,
+            1,
+            8,
+            7,
+            6
+          ]
+        },
+        "b": {
+          "direction": -1,
+          "origin": 7,
+          "values": [
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        "cw": false,
+        "an": false,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": -1,
+          "origin": 5,
+          "values": [
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            8,
+            7
+          ]
+        },
+        "b": {
+          "direction": -1,
+          "origin": 0,
+          "values": [
+            1,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        "cw": false,
+        "an": false,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": -1,
+          "origin": 6,
+          "values": [
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            8
+          ]
+        },
+        "b": {
+          "direction": -1,
+          "origin": 1,
+          "values": [
+            2,
+            1,
+            8,
+            7,
+            6,
+            5,
+            4,
+            3
+          ]
+        },
+        "cw": false,
+        "an": false,
+        "exact": false
+      },
+      {
+        "a": {
+          "direction": -1,
+          "origin": 7,
+          "values": [
+            8,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        "b": {
+          "direction": -1,
+          "origin": 2,
+          "values": [
+            3,
+            2,
+            1,
+            8,
+            7,
+            6,
+            5,
+            4
+          ]
+        },
+        "cw": false,
+        "an": false,
+        "exact": false
+      }
+    ],
+    "scope": "Not arbitrary permutations, not source authenticity, not memory training."
+  },
+  "independent_score": null,
+  "original_pdf_visual_rechecked": false,
+  "mastered": false
+}
