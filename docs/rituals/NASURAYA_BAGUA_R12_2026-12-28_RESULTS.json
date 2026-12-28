@@ -1,0 +1,420 @@
+{
+  "schema": "bagua-r12-results-v1",
+  "date": "2026-12-28",
+  "session": "R12",
+  "preaudit_commit": "a9a245e6ae1a84b408ff5fd3fa2ea7fa66d9470c",
+  "passes12_commit": "1b70442239f991eaa7514a05d216f5667c1bba41",
+  "audit_commit": "5706419d258e69245d6460cf404ec6a0ca883988",
+  "source": "R01 verified transcription and R11 raw numeric transcription",
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "source_guided_R01_R11",
+      "order": [
+        "top",
+        "upper_right",
+        "right",
+        "lower_right",
+        "bottom",
+        "lower_left",
+        "left",
+        "upper_left"
+      ],
+      "patterns": {
+        "Qian": "111",
+        "Zhen": "100",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000",
+        "Xun": "011",
+        "Li": "101",
+        "Dui": "110"
+      },
+      "earlier": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "later": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "earlier_ring": [
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "later_ring": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "boundary": "Bottom to top; 1 solid yang, 0 broken yin. Page coordinates are not compass directions. Historical description: earlier above altar, later below; textual only."
+    },
+    {
+      "pass": 2,
+      "mode": "context_assisted_reconstruction_no_fresh_lookup",
+      "order": [
+        "left",
+        "upper_left",
+        "top",
+        "upper_right",
+        "right",
+        "lower_right",
+        "bottom",
+        "lower_left"
+      ],
+      "patterns": {
+        "Li": "101",
+        "Dui": "110",
+        "Qian": "111",
+        "Xun": "011",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000",
+        "Zhen": "100"
+      },
+      "earlier": [
+        "Li",
+        "Dui",
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen"
+      ],
+      "later": [
+        "Zhen",
+        "Xun",
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen"
+      ],
+      "earlier_ring": [
+        6,
+        7,
+        8,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "later_ring": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "boundary": "Read bits bottom to top; 1 solid and 0 broken. Printed indices: earlier Xun=1, later Zhen=1, both clockwise; positions are on page only. Earlier above/later below in Johnson's account; no enacted rite."
+    },
+    {
+      "pass": 3,
+      "mode": "post_feedback_source_exposed",
+      "order": [
+        "upper_right",
+        "right",
+        "lower_right",
+        "bottom",
+        "lower_left",
+        "left",
+        "upper_left",
+        "top"
+      ],
+      "patterns": {
+        "Qian": "111",
+        "Dui": "110",
+        "Li": "101",
+        "Zhen": "100",
+        "Xun": "011",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000"
+      },
+      "earlier": [
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui",
+        "Qian"
+      ],
+      "later": [
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun",
+        "Li"
+      ],
+      "earlier_ring": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "later_ring": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2,
+        3
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "correction": "Earlier #1 Xun upper right; later #1 Zhen left. Both clockwise. Keep ring indices separate from square labels. All unique numeric labels plus fixed #1 and any six correctly checked directed adjacent edges uniquely constrain labels, not the symbol positions.",
+      "boundary": "Bottom to top: 1 solid yang, 0 broken yin. Page positions do not establish geography. Earlier above altar/later below only as historical source description."
+    }
+  ],
+  "pass3_checks": {
+    "patterns": true,
+    "earlier": true,
+    "later": true,
+    "earlier_ring": true,
+    "later_ring": true,
+    "earlier_square": true,
+    "later_square": true
+  },
+  "precheck": {
+    "patterns": 8,
+    "earlier": 8,
+    "later": 8,
+    "earlier_ring": null,
+    "later_ring": null,
+    "omitted_ring_entries": 16,
+    "earlier_square": 9,
+    "later_square": 9,
+    "geography": "unverified hypothesis, not scored"
+  },
+  "traps": {
+    "correct": 12,
+    "true": 6,
+    "false": 6,
+    "independent": false
+  },
+  "periodic_review": {
+    "source": "R09 raw summary and R06 project summary; not original source",
+    "context_assisted": true,
+    "independent_score": null,
+    "mastery_credit": false,
+    "wuji": [
+      [
+        "1 Wuji five region passes",
+        "2 Extended Fan Palm five directions",
+        "3 Sword Fingers twice-height roots imagery in five directions",
+        "4 Open/Bellows palms golden light imagery",
+        "5 outward palms",
+        "6 inward palms six directions",
+        "7 Mighty Light",
+        "8 ring finger released Celestial Fire",
+        "9 middle released Extended Fan Palm",
+        "10 transition to Three Invocations"
+      ],
+      [
+        "1 Wuji front/back/head-arms/trunk/legs",
+        "2 fan palms five directions",
+        "3 sword fingers five directions twice-height roots",
+        "4 open and bellows palms",
+        "5 palms out",
+        "6 palms in six directions",
+        "7 Mighty Light",
+        "8 Gate ring finger release",
+        "9 Shine middle finger release",
+        "10 threshold of Three Invocations"
+      ],
+      [
+        "1 Wuji five regional passes",
+        "2 Extended Fan Palm five directions",
+        "3 Sword Fingers twice-height roots imagery five directions",
+        "4 Open/Bellows palms golden light",
+        "5 palms outward",
+        "6 palms inward six directions",
+        "7 Mighty Light",
+        "8 ring finger release Celestial Fire",
+        "9 middle finger release Extended Fan Palm",
+        "10 transition rather than closure"
+      ]
+    ],
+    "four_guardians": [
+      [
+        "East green dragon Qing Lin/Mengzhang",
+        "South red bird Chi Lin/Lingguang",
+        "West white tiger Bai Lin/Jianbing",
+        "North black turtle/snake Hei Lin/Zhiming",
+        "Center return, not fifth guardian, respectful request"
+      ],
+      [
+        "East Qing Lin Mengzhang green dragon",
+        "South Chi Lin Lingguang red bird",
+        "West Bai Lin Jianbing white tiger",
+        "North Hei Lin Zhiming black turtle/snake",
+        "Center return not command"
+      ],
+      [
+        "East green dragon Qing Lin/Mengzhang",
+        "South red bird Chi Lin/Lingguang",
+        "West white tiger Bai Lin/Jianbing",
+        "North black turtle/snake Hei Lin/Zhiming",
+        "Center return not fifth guardian; request not command"
+      ]
+    ]
+  },
+  "full_passes_completed": 3,
+  "session_complete_under_three_pass_rule": true,
+  "context_assisted": true,
+  "source_exposed": true,
+  "independent_score": null,
+  "independent_delayed_recall": false,
+  "independent_assessor": false,
+  "mastered": false,
+  "wuji_mastered": false,
+  "four_guardians_mastered": false,
+  "original_pdf_visual_rechecked": false,
+  "original_pdf_sha256_recomputed": false,
+  "reward_experiment": false,
+  "embodied": false,
+  "model_weights_changed": false,
+  "next_ritual_allowed": false,
+  "scope": "research branch only; no merge/deploy or infrastructure actions",
+  "checker": "JavaScript exact comparison; Python checker read but not executed"
+}
