@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-28",
+  "session": "R12",
+  "phase": "pre_source_candidate",
+  "context_assisted": true,
+  "source_exposed": true,
+  "exposure_note": "Prior conversation summaries and prior session source exposure; no fresh source/key read in this run before this commit. Not independent.",
+  "independent_score": null,
+  "lines_order": "bottom_to_top; 1=yang 0=yin",
+  "trigrams": {
+    "Qian": "111",
+    "Dui": "110",
+    "Li": "101",
+    "Zhen": "100",
+    "Xun": "011",
+    "Kan": "010",
+    "Gen": "001",
+    "Kun": "000"
+  },
+  "page_order": [
+    "top",
+    "upper_right",
+    "right",
+    "lower_right",
+    "bottom",
+    "lower_left",
+    "left",
+    "upper_left"
+  ],
+  "earlier": [
+    "Qian",
+    "Xun",
+    "Kan",
+    "Gen",
+    "Kun",
+    "Zhen",
+    "Li",
+    "Dui"
+  ],
+  "later": [
+    "Li",
+    "Kun",
+    "Dui",
+    "Qian",
+    "Kan",
+    "Gen",
+    "Zhen",
+    "Xun"
+  ],
+  "geography_hypothesis": [
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE",
+    "E",
+    "SE"
+  ],
+  "earlier_square": [
+    [
+      7,
+      2,
+      9
+    ],
+    [
+      8,
+      6,
+      4
+    ],
+    [
+      3,
+      10,
+      5
+    ]
+  ],
+  "later_square": [
+    [
+      4,
+      9,
+      2
+    ],
+    [
+      3,
+      5,
+      7
+    ],
+    [
+      8,
+      1,
+      6
+    ]
+  ],
+  "earlier_ring": null,
+  "later_ring": null,
+  "ring_note": "Uncertain absolute anchor; previous summary suggests offset 3 mod 8 but does not establish numbering convention. No guessing.",
+  "mastery_claim": false
+}
