@@ -1,0 +1,2830 @@
+{
+  "schema": "bagua-r12-audit-v1",
+  "date": "2026-12-28",
+  "precheck": {
+    "patterns": 8,
+    "earlier": 8,
+    "later": 8,
+    "earlier_ring": null,
+    "later_ring": null,
+    "omitted_ring_entries": 16,
+    "earlier_square": 9,
+    "later_square": 9,
+    "geography": "unverified hypothesis, not scored"
+  },
+  "checks": [
+    {
+      "patterns": true,
+      "earlier": true,
+      "later": true,
+      "earlier_ring": true,
+      "later_ring": true,
+      "earlier_square": true,
+      "later_square": true
+    },
+    {
+      "patterns": true,
+      "earlier": true,
+      "later": true,
+      "earlier_ring": true,
+      "later_ring": true,
+      "earlier_square": true,
+      "later_square": true
+    }
+  ],
+  "traps": [
+    {
+      "id": 1,
+      "claim": "Zhen=100 when reading bottom first",
+      "answer": true,
+      "key": true,
+      "reason": "R01 bottom-to-top pattern",
+      "correct": true
+    },
+    {
+      "id": 2,
+      "claim": "Xun=110 when reading bottom first",
+      "answer": false,
+      "key": false,
+      "reason": "Xun=011",
+      "correct": true
+    },
+    {
+      "id": 3,
+      "claim": "Earlier right is Kan",
+      "answer": true,
+      "key": true,
+      "reason": "Fig 1.231 transcription",
+      "correct": true
+    },
+    {
+      "id": 4,
+      "claim": "Later upper right is Xun",
+      "answer": false,
+      "key": false,
+      "reason": "Later upper right Kun",
+      "correct": true
+    },
+    {
+      "id": 5,
+      "claim": "Earlier printed #1 is Xun",
+      "answer": true,
+      "key": true,
+      "reason": "R11 raw",
+      "correct": true
+    },
+    {
+      "id": 6,
+      "claim": "Later printed #1 is Qian",
+      "answer": false,
+      "key": false,
+      "reason": "Later #1 Zhen",
+      "correct": true
+    },
+    {
+      "id": 7,
+      "claim": "Kun has printed ring number 4 in both",
+      "answer": true,
+      "key": true,
+      "reason": "R11 raw",
+      "correct": true
+    },
+    {
+      "id": 8,
+      "claim": "Both printed ring numbers equal their corresponding square center",
+      "answer": false,
+      "key": false,
+      "reason": "Different label systems",
+      "correct": true
+    },
+    {
+      "id": 9,
+      "claim": "Earlier plus later corresponding square labels = 11",
+      "answer": true,
+      "key": true,
+      "reason": "R11 numeric transcription",
+      "correct": true
+    },
+    {
+      "id": 10,
+      "claim": "Both layouts can be exchanged without changing the source",
+      "answer": false,
+      "key": false,
+      "reason": "Different positional arrays",
+      "correct": true
+    },
+    {
+      "id": 11,
+      "claim": "Johnson's account distinguishes earlier above and later below altar",
+      "answer": true,
+      "key": true,
+      "reason": "R01 source transcription narrative",
+      "correct": true
+    },
+    {
+      "id": 12,
+      "claim": "Top on page alone proves geographic north",
+      "answer": false,
+      "key": false,
+      "reason": "R01 explicitly separates page and compass",
+      "correct": true
+    }
+  ],
+  "negative": {
+    "swapped_maps_rejected": true,
+    "reversed_bits_rejected": true
+  },
+  "experiment": {
+    "description": "Exhaustive all 8! distinct ring labels, correct #1 anchor, all 256 subsets of clockwise adjacency constraints; count surviving permutations by checked edge mask. Only numeric label permutation domain; not map or source validation.",
+    "permutations_per_ring": 40320,
+    "rows": [
+      {
+        "ring": "earlier",
+        "anchor_position": "upper_right",
+        "rows": [
+          {
+            "mask": 0,
+            "checked_edges": 0,
+            "survivors": 5040
+          },
+          {
+            "mask": 1,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 2,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 3,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 4,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 5,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 6,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 7,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 8,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 9,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 10,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 11,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 12,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 13,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 14,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 15,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 16,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 17,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 18,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 19,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 20,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 21,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 22,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 23,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 24,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 25,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 26,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 27,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 28,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 29,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 30,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 31,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 32,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 33,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 34,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 35,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 36,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 37,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 38,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 39,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 40,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 41,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 42,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 43,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 44,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 45,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 46,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 47,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 48,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 49,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 50,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 51,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 52,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 53,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 54,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 55,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 56,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 57,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 58,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 59,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 60,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 61,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 62,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 63,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 64,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 65,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 66,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 67,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 68,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 69,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 70,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 71,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 72,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 73,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 74,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 75,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 76,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 77,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 78,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 79,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 80,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 81,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 82,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 83,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 84,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 85,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 86,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 87,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 88,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 89,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 90,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 91,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 92,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 93,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 94,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 95,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 96,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 97,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 98,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 99,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 100,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 101,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 102,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 103,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 104,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 105,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 106,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 107,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 108,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 109,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 110,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 111,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 112,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 113,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 114,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 115,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 116,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 117,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 118,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 119,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 120,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 121,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 122,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 123,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 124,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 125,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 126,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 127,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 128,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 129,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 130,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 131,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 132,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 133,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 134,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 135,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 136,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 137,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 138,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 139,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 140,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 141,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 142,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 143,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 144,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 145,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 146,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 147,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 148,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 149,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 150,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 151,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 152,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 153,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 154,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 155,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 156,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 157,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 158,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 159,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 160,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 161,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 162,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 163,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 164,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 165,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 166,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 167,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 168,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 169,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 170,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 171,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 172,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 173,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 174,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 175,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 176,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 177,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 178,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 179,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 180,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 181,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 182,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 183,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 184,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 185,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 186,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 187,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 188,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 189,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 190,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 191,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 192,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 193,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 194,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 195,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 196,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 197,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 198,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 199,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 200,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 201,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 202,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 203,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 204,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 205,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 206,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 207,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 208,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 209,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 210,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 211,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 212,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 213,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 214,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 215,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 216,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 217,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 218,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 219,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 220,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 221,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 222,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 223,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 224,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 225,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 226,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 227,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 228,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 229,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 230,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 231,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 232,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 233,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 234,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 235,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 236,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 237,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 238,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 239,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 240,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 241,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 242,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 243,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 244,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 245,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 246,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 247,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 248,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 249,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 250,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 251,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 252,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 253,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 254,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 255,
+            "checked_edges": 8,
+            "survivors": 1
+          }
+        ],
+        "summary": [
+          {
+            "edges": 0,
+            "subsets": 1,
+            "min": 5040,
+            "max": 5040
+          },
+          {
+            "edges": 1,
+            "subsets": 8,
+            "min": 720,
+            "max": 720
+          },
+          {
+            "edges": 2,
+            "subsets": 28,
+            "min": 120,
+            "max": 120
+          },
+          {
+            "edges": 3,
+            "subsets": 56,
+            "min": 24,
+            "max": 24
+          },
+          {
+            "edges": 4,
+            "subsets": 70,
+            "min": 6,
+            "max": 6
+          },
+          {
+            "edges": 5,
+            "subsets": 56,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "edges": 6,
+            "subsets": 28,
+            "min": 1,
+            "max": 1
+          },
+          {
+            "edges": 7,
+            "subsets": 8,
+            "min": 1,
+            "max": 1
+          },
+          {
+            "edges": 8,
+            "subsets": 1,
+            "min": 1,
+            "max": 1
+          }
+        ]
+      },
+      {
+        "ring": "later",
+        "anchor_position": "left",
+        "rows": [
+          {
+            "mask": 0,
+            "checked_edges": 0,
+            "survivors": 5040
+          },
+          {
+            "mask": 1,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 2,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 3,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 4,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 5,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 6,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 7,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 8,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 9,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 10,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 11,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 12,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 13,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 14,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 15,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 16,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 17,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 18,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 19,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 20,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 21,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 22,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 23,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 24,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 25,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 26,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 27,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 28,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 29,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 30,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 31,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 32,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 33,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 34,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 35,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 36,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 37,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 38,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 39,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 40,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 41,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 42,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 43,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 44,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 45,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 46,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 47,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 48,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 49,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 50,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 51,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 52,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 53,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 54,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 55,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 56,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 57,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 58,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 59,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 60,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 61,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 62,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 63,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 64,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 65,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 66,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 67,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 68,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 69,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 70,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 71,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 72,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 73,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 74,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 75,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 76,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 77,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 78,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 79,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 80,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 81,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 82,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 83,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 84,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 85,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 86,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 87,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 88,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 89,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 90,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 91,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 92,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 93,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 94,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 95,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 96,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 97,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 98,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 99,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 100,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 101,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 102,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 103,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 104,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 105,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 106,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 107,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 108,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 109,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 110,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 111,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 112,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 113,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 114,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 115,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 116,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 117,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 118,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 119,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 120,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 121,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 122,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 123,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 124,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 125,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 126,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 127,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 128,
+            "checked_edges": 1,
+            "survivors": 720
+          },
+          {
+            "mask": 129,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 130,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 131,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 132,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 133,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 134,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 135,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 136,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 137,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 138,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 139,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 140,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 141,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 142,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 143,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 144,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 145,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 146,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 147,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 148,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 149,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 150,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 151,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 152,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 153,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 154,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 155,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 156,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 157,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 158,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 159,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 160,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 161,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 162,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 163,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 164,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 165,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 166,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 167,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 168,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 169,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 170,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 171,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 172,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 173,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 174,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 175,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 176,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 177,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 178,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 179,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 180,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 181,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 182,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 183,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 184,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 185,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 186,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 187,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 188,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 189,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 190,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 191,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 192,
+            "checked_edges": 2,
+            "survivors": 120
+          },
+          {
+            "mask": 193,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 194,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 195,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 196,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 197,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 198,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 199,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 200,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 201,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 202,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 203,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 204,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 205,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 206,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 207,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 208,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 209,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 210,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 211,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 212,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 213,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 214,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 215,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 216,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 217,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 218,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 219,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 220,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 221,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 222,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 223,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 224,
+            "checked_edges": 3,
+            "survivors": 24
+          },
+          {
+            "mask": 225,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 226,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 227,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 228,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 229,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 230,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 231,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 232,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 233,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 234,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 235,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 236,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 237,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 238,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 239,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 240,
+            "checked_edges": 4,
+            "survivors": 6
+          },
+          {
+            "mask": 241,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 242,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 243,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 244,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 245,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 246,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 247,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 248,
+            "checked_edges": 5,
+            "survivors": 2
+          },
+          {
+            "mask": 249,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 250,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 251,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 252,
+            "checked_edges": 6,
+            "survivors": 1
+          },
+          {
+            "mask": 253,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 254,
+            "checked_edges": 7,
+            "survivors": 1
+          },
+          {
+            "mask": 255,
+            "checked_edges": 8,
+            "survivors": 1
+          }
+        ],
+        "summary": [
+          {
+            "edges": 0,
+            "subsets": 1,
+            "min": 5040,
+            "max": 5040
+          },
+          {
+            "edges": 1,
+            "subsets": 8,
+            "min": 720,
+            "max": 720
+          },
+          {
+            "edges": 2,
+            "subsets": 28,
+            "min": 120,
+            "max": 120
+          },
+          {
+            "edges": 3,
+            "subsets": 56,
+            "min": 24,
+            "max": 24
+          },
+          {
+            "edges": 4,
+            "subsets": 70,
+            "min": 6,
+            "max": 6
+          },
+          {
+            "edges": 5,
+            "subsets": 56,
+            "min": 2,
+            "max": 2
+          },
+          {
+            "edges": 6,
+            "subsets": 28,
+            "min": 1,
+            "max": 1
+          },
+          {
+            "edges": 7,
+            "subsets": 8,
+            "min": 1,
+            "max": 1
+          },
+          {
+            "edges": 8,
+            "subsets": 1,
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
+    ]
+  },
+  "independent_score": null,
+  "source_exposed": true,
+  "context_assisted": true
+}
