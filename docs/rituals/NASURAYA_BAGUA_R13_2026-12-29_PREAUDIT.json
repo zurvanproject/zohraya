@@ -1,0 +1,122 @@
+{
+  "session": "R13",
+  "date": "2026-12-29",
+  "stage": "pre_source_baseline",
+  "context_assisted": true,
+  "source_exposed": true,
+  "exposure_note": "Previous reports in conversation; no fresh reading of R01 or checker in this run before this commit. Standard trigram conventions may differ from book.",
+  "independent_score": null,
+  "delayed_recall": null,
+  "independent_judge": null,
+  "lines_order": "bottom_to_top",
+  "trigrams": {
+    "Qian": "111",
+    "Dui": "110",
+    "Li": "101",
+    "Zhen": "100",
+    "Xun": "011",
+    "Kan": "010",
+    "Gen": "001",
+    "Kun": "000"
+  },
+  "page_order": [
+    "top",
+    "top_right",
+    "right",
+    "bottom_right",
+    "bottom",
+    "bottom_left",
+    "left",
+    "top_left"
+  ],
+  "geographic_assumption": [
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE",
+    "E",
+    "SE"
+  ],
+  "earlier": {
+    "trigrams": [
+      "Qian",
+      "Xun",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Zhen",
+      "Li",
+      "Dui"
+    ],
+    "ring_numbers": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "square": [
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        8,
+        6,
+        4
+      ],
+      [
+        3,
+        10,
+        5
+      ]
+    ]
+  },
+  "later": {
+    "trigrams": [
+      "Li",
+      "Kun",
+      "Dui",
+      "Qian",
+      "Kan",
+      "Gen",
+      "Zhen",
+      "Xun"
+    ],
+    "ring_numbers": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "square": [
+      [
+        4,
+        9,
+        2
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        8,
+        1,
+        6
+      ]
+    ]
+  },
+  "note": "Ring anchors not recalled; null rather than inventing. Page compass assumption pending source. Preflight baseline does not count as one of three required passes.",
+  "scope": "PR191 research branch only; no merge/deploy or operational changes."
+}
