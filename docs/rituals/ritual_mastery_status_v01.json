@@ -1,6 +1,6 @@
 {
   "schema": "nasuraya-ritual-mastery-gate/0.1",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "current_focus": "bagua-eight-trigrams",
   "next_new_ritual_allowed": false,
   "learning_mode": "owner-authorized third ritual as source-grounded study; Wuji/Four Guardians retain NOT_MASTERED",
@@ -179,14 +179,14 @@
         "1.231 prenatal",
         "1.232 postnatal"
       ],
-      "sessions_source_assisted_complete": 12,
-      "most_recent_report": "docs/rituals/NASURAYA_BAGUA_R12_2026-12-28_FA.md",
+      "sessions_source_assisted_complete": 13,
+      "most_recent_report": "docs/rituals/NASURAYA_BAGUA_R13_2026-12-29_FA.md",
       "preaudit_commit": "7b78e9818704a55e93a72ed8ff94908b4c95ba41",
-      "report_commit": "236829d1a833862c3768e3073aa01a89d337d02f",
+      "report_commit": "309a50ea551d469ad76562c07b991e094cb3a801",
       "code": "tools/ritual_bagua_check.py",
-      "raw_results": "docs/rituals/NASURAYA_BAGUA_R12_2026-12-28_RESULTS.json",
+      "raw_results": "docs/rituals/NASURAYA_BAGUA_R13_2026-12-29_RESULTS.json",
       "last_session": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "three_full_textual_passes": true,
         "complete_passes": 3,
         "scope": "eight patterns, both positional and numbered rings, both numeric squares",
@@ -211,7 +211,9 @@
         "original_pdf_visual_rechecked": false,
         "original_pdf_sha256_recomputed": false,
         "reward_experiment": false,
-        "prelookup_ring_omissions": 16
+        "prelookup_ring_omissions": 16,
+        "prelookup_geography": "unverified assumption withdrawn",
+        "results_commit": "7659217105978efe95a6ff9e7db3c5efd6672543"
       },
       "independent_delayed_recall_passes": 0,
       "independent_assessor_verified": false,
@@ -225,9 +227,9 @@
         "real_delayed_context_isolated_recall": true,
         "physical_mastery_claim": false
       },
-      "next_step": "Retest both printed ring origins and both square labels before lookup; keep exact page checks distinct from invariants; seek genuinely isolated delayed recall and independent assessor. No fourth ritual.",
-      "prelookup_commit": "a9a245e6ae1a84b408ff5fd3fa2ea7fa66d9470c",
-      "passes12_commit": "1b70442239f991eaa7514a05d216f5667c1bba41",
+      "next_step": "Retest the two complementary #1 symbol anchors before lookup, then distinguish ring numbers from square cell labels; seek genuinely isolated delayed recall and independent assessor. No fourth ritual.",
+      "prelookup_commit": "c699dfe290178edcfdfc1d62bbf1e714272d7618",
+      "passes12_commit": "4c6640c3b41a12e290d1ef5fbf4d02673940f386",
       "latest_checker": "tools/ritual_bagua_r04_check.cjs",
       "source_scope_correction": {
         "date": "2026-12-14",
@@ -404,6 +406,31 @@
         "scope": "distinct numeric labels, fixed correct #1 position; not symbol positions or source authenticity",
         "independent_score": null,
         "official_mastery_gate_changed": false
+      },
+      "supplementary_numeric_namespace_lesson": {
+        "date": "2026-12-29",
+        "audit": "docs/rituals/NASURAYA_BAGUA_R13_2026-12-29_AUDIT.json",
+        "audit_commit": "d35c11453c6ae4c20d9cc63eeaa2193db5d1fc89",
+        "masks_per_ring": 256,
+        "distinct_wrong_vectors": [
+          127,
+          63
+        ],
+        "range_only_wrong_survivors": [
+          31,
+          31
+        ],
+        "permutation_wrong_survivors": [
+          1,
+          1
+        ],
+        "exact_wrong_survivors": [
+          0,
+          0
+        ],
+        "scope": "ring versus square perimeter number substitutions, synthetic only",
+        "independent_score": null,
+        "official_mastery_gate_changed": false
       }
     }
   },
@@ -422,7 +449,7 @@
     "scheduled_runs_created": false,
     "model_weights_changed": false,
     "body_learning_proven": false,
-    "session_run_type": "status bookkeeping for separately recorded R12 context-assisted textual lesson",
+    "session_run_type": "status bookkeeping for separately recorded R13 context-assisted textual lesson",
     "latest_followup_counts_as_new_delayed_session": false,
     "latest_followup_type": "context-assisted retrieval and correction",
     "latest_four_guardians_rehearsal_type": "2026-12-28 three summary sequences against R09/R06 notes, no independent or original-source credit",
@@ -432,7 +459,7 @@
     "latest_wuji_review_type": "2026-12-28 three summary sequences against R09/R06 notes, no independent or original-source credit",
     "third_ritual_only_virtual_textual_source_exposed": true,
     "next_fourth_ritual_allowed": false,
-    "latest_bagua_rehearsal_type": "2026-12-28 three context-assisted complete textual passes; no fresh PDF, adjacency coverage test"
+    "latest_bagua_rehearsal_type": "2026-12-29 three context-assisted complete textual passes; numeric namespace audit, no fresh PDF"
   },
   "owner_priority_override": {
     "date": "2026-11-12",
