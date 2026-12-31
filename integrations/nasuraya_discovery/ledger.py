@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+import sys
 
 DOI = re.compile(r'10\.\d{4,9}/[-a-z0-9._;()/:]{1,160}', re.ASCII)
 
@@ -42,9 +43,9 @@ def ingest(database, report):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("database", type=Path)
-    parser.add_argument("input", type=Path, help="JSON item or one-item n8n output array")
+    parser.add_argument("input", type=Path, help="JSON item, one-item n8n array, or - for stdin")
     args = parser.parse_args()
-    obj = json.loads(args.input.read_text(encoding="utf-8"))
+    obj = json.load(sys.stdin) if str(args.input) == "-" else json.loads(args.input.read_text(encoding="utf-8"))
     if isinstance(obj, list):
         obj, = obj
     print(json.dumps(ingest(args.database, obj), indent=2))

@@ -1,0 +1,447 @@
+{
+  "name": "Nasuraya | حافظهٔ پژوهش و اتصال مستقیم گیت‌هاب",
+  "nodes": [
+    {
+      "id": "ca6edbf1-1184-401b-89a6-42cdd009b200",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ca6edbf1-1184-401b-89a6-42cdd009b201",
+      "name": "GitHub main",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        230,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.github.com/repos/zurvanproject/zohraya/git/ref/heads/main",
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "ca6edbf1-1184-401b-89a6-42cdd009b202",
+      "name": "GitHub branch",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.github.com/repos/zurvanproject/zohraya/branches/main",
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "ca6edbf1-1184-401b-89a6-42cdd009b203",
+      "name": "Crossref",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        690,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.crossref.org/works?query.title=memory%20LLM%20agents&rows=10&select=DOI,title",
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "ca6edbf1-1184-401b-89a6-42cdd009b204",
+      "name": "OpenAlex",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.openalex.org/works?filter=title.search:agent%20memory&per_page=10&select=doi,title",
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Public report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "function collect(get) {\n  function read(name) {\n    const x = get(name);\n    let value = x.body ?? x.data;\n    const http = Number(x.statusCode) || 0;\n    if (typeof value === 'string') {\n      try { value = JSON.parse(value); } catch { value = null; }\n    }\n    return {http, value:http === 200 ? value : null};\n  }\n  const ref = read('GitHub main'), branch = read('GitHub branch');\n  const valid = s => typeof s === 'string' && /^[a-f0-9]{40}$/.test(s);\n  const a = ref.value?.object, b = branch.value;\n  const main = ref.value?.ref === 'refs/heads/main' && a?.type === 'commit' && valid(a.sha)\n    ? a.sha : null;\n  const tip = b?.name === 'main' && valid(b.commit?.sha) ? b.commit.sha : null;\n  const check = !main || !tip ? 'incomplete' : (main === tip ? 'agree' : 'different');\n  const sources = {}, found = new Map();\n  for (const name of ['Crossref','OpenAlex']) {\n    const {value,http} = read(name);\n    const rows = name === 'Crossref' ? value?.message?.items : value?.results;\n    sources[name] = {http, rows:Array.isArray(rows) ? rows.length : null};\n    if (!Array.isArray(rows)) continue;\n    for (const item of rows.slice(0,10)) {\n      const doi = String(item?.DOI ?? item?.doi ?? '').trim().toLowerCase()\n        .replace(/^https?:\\/\\/doi\\.org\\//, '');\n      const raw = Array.isArray(item?.title) ? item.title[0] : item?.title;\n      if (typeof raw !== 'string' || !/^10\\.\\d{4,9}\\/[-a-z0-9._;()/:]{1,160}$/.test(doi)) continue;\n      const title = raw.replace(/<[^>]*>/g, ' ').replace(/[\\x00-\\x1f\\u202a-\\u202e\\u2066-\\u2069]/g, ' ')\n        .replace(/\\s+/g,' ').trim().slice(0,220);\n      if (/^[=+@-]/.test(title) || !/\\bmemor(y|ies)\\b/i.test(title) ||\n          !/\\b(agent(s|ic)?|llms?|language models?)\\b/i.test(title)) continue;\n      if (!found.has(doi)) found.set(doi,{doi,title,via:[]});\n      const paper = found.get(doi);\n      if (!paper.via.includes(name)) paper.via.push(name);\n    }\n  }\n  const reading_list = [...found.values()].sort((a,b)=>a.doi.localeCompare(b.doi));\n  const ok = Object.values(sources).filter(s=>s.rows !== null).length;\n  return {route:'github_direct', check, main, branch:tip, http:[ref.http,branch.http],\n    coverage:['unavailable','partial','both'][ok],sources,\n    schema:'zohraya.discovery.v1', unique_dois:reading_list.length, reading_list};\n}\n\nreturn [{json:collect(name=>$(name).first().json)}];"
+      },
+      "id": "ca6edbf1-1184-401b-89a6-42cdd009b205",
+      "position": [
+        1150,
+        0
+      ]
+    },
+    {
+      "name": "Previous records",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Nasuraya_DOI_Memory"
+        },
+        "returnAll": false,
+        "limit": 2001
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "ca6edbf1-1184-401b-89a6-42cdd009b206",
+      "position": [
+        1380,
+        0
+      ]
+    },
+    {
+      "name": "Plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "function indexRows(rows) {\n  const prior = new Map();\n  for (const row of rows) {\n    if (!Object.keys(row).length) continue; // n8n alwaysOutputData, empty table\n    if (!row.doi || prior.has(row.doi)) throw Error('Invalid or duplicate DOI in memory');\n    prior.set(row.doi,row);\n  }\n  if (prior.size > 2000) throw Error('Table limit exceeded. Archive or paginate before continuing.');\n  return prior;\n}\n\nfunction compare(report, previous) {\n  const fresh = [], writes = [];\n  for (const paper of report.reading_list) {\n    const old = previous.get(paper.doi);\n    if (!old) fresh.push(paper.doi);\n    const prior = old?.via?.split('|') || [];\n    const via = [...new Set([...prior,...paper.via])].sort().join('|');\n    // Keep an existing title stable. When the same DOI appears elsewhere,\n    // the provider set may grow but it never loses a provider on an outage.\n    const row = {doi:paper.doi,title:old?.title || paper.title,via};\n    if (!old || old.via !== via || old.title !== row.title) writes.push(row);\n  }\n  return {report, before:previous.size, fresh, writes};\n}\n\nreturn [{json:compare($('Public report').first().json,indexRows($input.all().map(x=>x.json)))}];"
+      },
+      "id": "ca6edbf1-1184-401b-89a6-42cdd009b207",
+      "position": [
+        1610,
+        0
+      ]
+    },
+    {
+      "name": "Has changes",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4df82176-9874-482a-849f-df0352891294",
+              "leftValue": "={{ $json.writes.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ca6edbf1-1184-401b-89a6-42cdd009b208",
+      "position": [
+        1840,
+        0
+      ]
+    },
+    {
+      "name": "Changed records",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return $input.first().json.writes.map(json=>({json}));"
+      },
+      "id": "ca6edbf1-1184-401b-89a6-42cdd009b209",
+      "position": [
+        2070,
+        -170
+      ]
+    },
+    {
+      "name": "Save by DOI",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Nasuraya_DOI_Memory"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "doi",
+              "condition": "eq",
+              "keyValue": "={{ $json.doi }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "ca6edbf1-1184-401b-89a6-42cdd009b210",
+      "position": [
+        2300,
+        -170
+      ]
+    },
+    {
+      "name": "Check memory",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Nasuraya_DOI_Memory"
+        },
+        "returnAll": false,
+        "limit": 2001
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "id": "ca6edbf1-1184-401b-89a6-42cdd009b211",
+      "position": [
+        2530,
+        0
+      ]
+    },
+    {
+      "name": "Persian receipt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "function indexRows(rows) {\n  const prior = new Map();\n  for (const row of rows) {\n    if (!Object.keys(row).length) continue; // n8n alwaysOutputData, empty table\n    if (!row.doi || prior.has(row.doi)) throw Error('Invalid or duplicate DOI in memory');\n    prior.set(row.doi,row);\n  }\n  if (prior.size > 2000) throw Error('Table limit exceeded. Archive or paginate before continuing.');\n  return prior;\n}\n\nfunction receipt(plan, after) {\n  const {before, fresh, writes, report} = plan;\n  if (after.size !== before + fresh.length || writes.some(row =>\n      after.get(row.doi)?.via !== row.via || after.get(row.doi)?.title !== row.title)) {\n    throw Error('Read-back failed. Inspect table before rerunning.');\n  }\n  const state = {agree:'همسان',different:'متفاوت',incomplete:'نامشخص'}[report.check];\n  const coverage = {unavailable:'پاسخی نرسید',partial:'فقط یک منبع',both:'هر دو منبع'}[report.coverage];\n  return {report_fa:'گیت‌هاب مستقیم — '+state+' | منابع — '+coverage+' | تازه در این جدول — '+\n      fresh.length+' | کل جدول — '+after.size,\n    route:report.route, check:report.check, main:report.main, branch:report.branch, http:report.http,\n    coverage:report.coverage, sources:report.sources, found:report.unique_dois, before,\n    new_count:fresh.length, written:writes.length, stored:after.size,\n    new_links:fresh.map(doi=>'https://doi.org/'+doi)};\n}\n\nreturn [{json:receipt($('Plan').first().json,indexRows($input.all().map(x=>x.json)))}];"
+      },
+      "id": "ca6edbf1-1184-401b-89a6-42cdd009b212",
+      "position": [
+        2760,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "GitHub main",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub main": {
+      "main": [
+        [
+          {
+            "node": "GitHub branch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub branch": {
+      "main": [
+        [
+          {
+            "node": "Crossref",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crossref": {
+      "main": [
+        [
+          {
+            "node": "OpenAlex",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAlex": {
+      "main": [
+        [
+          {
+            "node": "Public report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Public report": {
+      "main": [
+        [
+          {
+            "node": "Previous records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Previous records": {
+      "main": [
+        [
+          {
+            "node": "Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan": {
+      "main": [
+        [
+          {
+            "node": "Has changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has changes": {
+      "main": [
+        [
+          {
+            "node": "Changed records",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check memory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Changed records": {
+      "main": [
+        [
+          {
+            "node": "Save by DOI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save by DOI": {
+      "main": [
+        [
+          {
+            "node": "Check memory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check memory": {
+      "main": [
+        [
+          {
+            "node": "Persian receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

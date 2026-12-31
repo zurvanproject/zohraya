@@ -1,0 +1,17 @@
+{
+  "date_tehran": "2027-01-01",
+  "type": "manual_n8n_cloud_direct",
+  "transport": "github_direct",
+  "cloudflare_called": false,
+  "schedule": null,
+  "both_github_responses_in_each_run": "79bdc83cc9552b9814908a460d7e676380d25908",
+  "http_per_run": {"ref":200,"branch":200,"Crossref":200,"OpenAlex":200},
+  "source_rows_per_run": {"Crossref":10,"OpenAlex":10},
+  "runs": [
+    {"trial":1,"duration_ms":6085,"check":"agree","found":19,"before":0,"new_count":19,"written":19,"stored":19},
+    {"trial":2,"duration_ms":3588,"check":"agree","found":19,"before":19,"new_count":0,"written":0,"stored":19},
+    {"trial":3,"duration_ms":4289,"check":"agree","found":19,"before":19,"new_count":0,"written":0,"stored":19,"editor_reloaded":true}
+  ],
+  "separate_table_view": {"total":19,"example_doi":"10.52202/085713-0593","example_via":"Crossref|OpenAlex"},
+  "limits": "Transcribed aggregates, no private workspace identifiers. The two endpoints belong to the same provider. Tests were sequential."
+}
