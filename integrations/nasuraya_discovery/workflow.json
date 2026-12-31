@@ -1,0 +1,207 @@
+{
+  "name": "Nasuraya | پل زهرایا و پژوهش حافظهٔ عامل‌ها",
+  "nodes": [
+    {
+      "id": "c71f5208-c948-4887-b48e-56c9945578d0",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "c71f5208-c948-4887-b48e-56c9945578d1",
+      "name": "GitHub main",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.github.com/repos/zurvanproject/zohraya/git/ref/heads/main",
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c71f5208-c948-4887-b48e-56c9945578d2",
+      "name": "Cloudflare Worker",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "url": "https://your-worker.example.invalid/",
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c71f5208-c948-4887-b48e-56c9945578d3",
+      "name": "Crossref",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.crossref.org/works?query.title=memory%20LLM%20agents&rows=10&select=DOI,title",
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c71f5208-c948-4887-b48e-56c9945578d4",
+      "name": "OpenAlex",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.openalex.org/works?filter=title.search:agent%20memory&per_page=10&select=doi,title",
+        "options": {
+          "timeout": 12000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c71f5208-c948-4887-b48e-56c9945578d5",
+      "name": "Persian report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// n8n Code node, one item per run. Use only named HTTP responses.\nfunction read(name) {\n  const x = $(name).first().json;\n  const code = Number(x.statusCode) || 0;\n  let value = x.body ?? x.data;\n  if (typeof value === 'string') {\n    try { value = JSON.parse(value); } catch { /* e.g. the starter Worker */ }\n  }\n  return {code, value: code === 200 ? value : null};\n}\nconst repo = 'zurvanproject/zohraya';\nconst gh = read('GitHub main'), cf = read('Cloudflare Worker');\nconst cr = read('Crossref'), oa = read('OpenAlex');\nconst valid = s => typeof s === 'string' && /^[a-f0-9]{40}$/.test(s);\nconst head = gh.value?.ref === 'refs/heads/main' && gh.value?.object?.type === 'commit'\n  && valid(gh.value.object.sha) ? gh.value.object.sha : null;\nconst w = cf.value;\nlet bridge = 'unavailable';\nif (typeof w === 'string' && w.trim() === 'Hello World!') bridge = 'starter';\nelse if (cf.code === 200) {\n  if (w?.schema !== 'zohraya.ref.v1' || w.repo !== repo || w.ref !== 'refs/heads/main' ||\n      !valid(w.sha)) bridge = 'invalid';\n  else if (!head) bridge = 'unverified';\n  else bridge = w.sha === head ? 'matched' : 'mismatch';\n}\n\nconst seen = new Map(), sources = {};\nfunction add(source, data) {\n  sources[source] = {http: data.code, rows: null, relevant: 0};\n  const items = source === 'Crossref' ? data.value?.message?.items : data.value?.results;\n  if (!Array.isArray(items)) return;\n  sources[source].rows = items.length;\n  for (const paper of items.slice(0, 12)) {\n    const raw = Array.isArray(paper?.title) ? paper.title[0] : paper?.title;\n    if (typeof raw !== 'string') continue;\n    const title = raw.replace(/<[^>]*>/g, ' ').replace(/[\\x00-\\x1f\\u202a-\\u202e\\u2066-\\u2069]/g, ' ')\n      .replace(/\\s+/g,' ').trim().slice(0,220);\n    const doi = String(paper?.DOI ?? paper?.doi ?? '').trim().toLowerCase().replace(/^https?:\\/\\/doi\\.org\\//, '');\n    if (!/^10\\.\\d{4,9}\\/[-a-z0-9._;()/:]{1,160}$/.test(doi) ||\n        !/\\bmemor(y|ies)\\b/i.test(title) ||\n        !/\\b(agent(s|ic)?|llms?|language models?)\\b/i.test(title)) continue;\n    sources[source].relevant++;\n    if (!seen.has(doi)) seen.set(doi,{title, doi, url: 'https://doi.org/'+doi, via:[]});\n    const item = seen.get(doi);\n    if (!item.via.includes(source)) item.via.push(source);\n  }\n}\nadd('Crossref', cr);\nadd('OpenAlex', oa);\nconst papers = [...seen.values()].sort((a,b) => b.via.length-a.via.length || a.doi.localeCompare(b.doi));\nconst summary = {\n  starter:'هنوز پاسخ اولیهٔ کلادفلر است', matched:'شناسهٔ شاخه با گیت‌هاب یکسان است',\n  mismatch:'دو شناسه متفاوت‌اند. بعد از انقضای کش دوباره بررسی شود',\n  invalid:'قالب پاسخ معتبر نیست', unverified:'مقایسه بدون پاسخ معتبر گیت‌هاب ممکن نیست',\n  unavailable:'پاسخ موفقی از پل نرسید'\n};\nreturn [{json:{\n  report_fa: 'وضعیت پل — '+summary[bridge]+' | تعداد نامزدهای مطالعه با شناسهٔ یکتا — '+papers.length,\n  bridge, main:head, worker_http:cf.code, github_http:gh.code, sources, unique_dois:papers.length,\n  reading_list:papers, schema:'zohraya.discovery.v1'\n}}];\n"
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "GitHub main",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GitHub main": {
+      "main": [
+        [
+          {
+            "node": "Cloudflare Worker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cloudflare Worker": {
+      "main": [
+        [
+          {
+            "node": "Crossref",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crossref": {
+      "main": [
+        [
+          {
+            "node": "OpenAlex",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAlex": {
+      "main": [
+        [
+          {
+            "node": "Persian report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}
