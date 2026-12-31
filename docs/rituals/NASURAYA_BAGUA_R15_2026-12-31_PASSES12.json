@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-31",
+  "preaudit_commit": "e34ec8b5d57458c921d935b7428c376e26a67dce",
+  "context_assisted": true,
+  "source_exposed": true,
+  "independent_score": null,
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "source_guided_R01_R13",
+      "order": [
+        "T",
+        "TR",
+        "R",
+        "BR",
+        "B",
+        "BL",
+        "L",
+        "TL"
+      ],
+      "patterns": {
+        "Qian": "111",
+        "Zhen": "100",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000",
+        "Xun": "011",
+        "Li": "101",
+        "Dui": "110"
+      },
+      "earlier": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "later": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "earlier_ring": [
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "later_ring": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "boundary": "Bottom to top: solid 1, broken 0. Positions on the page, not geographic directions. Historical account: earlier above altar, later below altar; no enactment."
+    },
+    {
+      "pass": 2,
+      "mode": "same_context_reconstruction_no_fresh_lookup",
+      "order": [
+        "L",
+        "TL",
+        "T",
+        "TR",
+        "R",
+        "BR",
+        "B",
+        "BL"
+      ],
+      "patterns": {
+        "Kun": "000",
+        "Gen": "001",
+        "Kan": "010",
+        "Xun": "011",
+        "Zhen": "100",
+        "Li": "101",
+        "Dui": "110",
+        "Qian": "111"
+      },
+      "earlier": [
+        "Li",
+        "Dui",
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen"
+      ],
+      "later": [
+        "Zhen",
+        "Xun",
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen"
+      ],
+      "earlier_ring": [
+        6,
+        7,
+        8,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "later_ring": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "boundary": "Read lines bottom first. Xun 011 at earlier #1/TR, Zhen 100 at later #1/L; clockwise page order. Earlier above altar, later below in Johnson's account only. No geographic inference."
+    }
+  ],
+  "complete_passes": 2,
+  "session_complete": false
+}
