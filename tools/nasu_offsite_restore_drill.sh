@@ -17,6 +17,7 @@ trap 'rm -rf -- "$TMP"' EXIT
 STAGE="$TMP/snapshot"
 mkdir -m 0700 "$STAGE"
 export STAGE
+export NASU_DRILL_TOOLS="$(cd "$(dirname "$0")" && pwd -P)"
 python3 - <<'PY'
 import datetime, hashlib, json, os, shutil, sqlite3, subprocess, sys, tarfile
 from pathlib import Path
@@ -47,6 +48,18 @@ if research.is_file() or research.is_symlink():
 cognitive=base/'cognitive-growth'/'cycles.sqlite3'
 if cognitive.exists() or cognitive.is_symlink():
     sources['cognitive-growth.sqlite3']=cognitive
+extra = {
+    "frontier.sqlite3": "frontier-lab/frontier.sqlite3",
+    "zurvan-lab.sqlite3": "zurvan-world-lab/lab.sqlite3",
+    "feedback.sqlite3": "learning-lab/feedback.sqlite3",
+    "zurvan-perspective.sqlite3": "zurvan-perspective/ledger.sqlite3",
+}
+for name,rel in extra.items():
+    path=base/rel
+    if path.parent.is_symlink() or path.is_symlink():
+        raise SystemExit("Linked database path: "+name)
+    if path.exists():
+        sources[name]=path
 for name,source in sources.items():
     if not source.is_file() or source.is_symlink():
         raise SystemExit('Missing or symlinked source: '+name)
@@ -100,7 +113,7 @@ if opt_in not in ('0','1'):
     raise SystemExit('NASU_BUNDLE_OLLAMA_QWEN3_4B must be 0 or 1')
 ollama_archived=(opt_in=='1')
 if ollama_archived:
-    tool=source_repo/'tools'/'nasu_ollama_4b_recovery.py'
+    tool=Path(os.environ['NASU_DRILL_TOOLS'])/'nasu_ollama_4b_recovery.py'
     cmd=[sys.executable,str(tool),'stage',str(stage),
          '--models-dir',os.environ.get('NASU_OLLAMA_MODELS_DIR','/usr/share/ollama/.ollama/models'),
          '--ollama-bin',os.environ.get('NASU_OLLAMA_BIN',shutil.which('ollama') or '/usr/bin/ollama'),
@@ -119,6 +132,7 @@ manifest={
   'cognitive_journal_present':cognitive.exists(),
   'ollama_qwen3_4b_recoverable':ollama_archived,  # assets only; not a smoke PASS
   'ollama_qwen3_4b_independent_smoke_pass':False,
+  'optional_sqlite_absent':sorted(set(extra)-set(sources)),
   'credentials_included':False,
   'warning':'Restored snapshots must not overwrite running production databases'
 }
@@ -194,7 +208,7 @@ if archived:
     for filename in ('ollama-qwen3-4b-models.tar.gz','ollama-qwen3-4b-runtime.tar.gz',
                      'ollama-qwen3-4b-info.json'):
         assert filename in files, 'Ollama recovery asset not listed'
-    subprocess.run(['python3','/opt/zohraya/tools/nasu_ollama_4b_recovery.py',
+    subprocess.run(['python3',str(Path(os.environ['NASU_DRILL_TOOLS'])/'nasu_ollama_4b_recovery.py'),
                     'verify',str(p)],check=True,stdout=subprocess.DEVNULL,timeout=3600)
 subprocess.run(['git','bundle','list-heads',str(p/'zohraya.bundle')],
                check=True,capture_output=True)
@@ -206,3 +220,4 @@ print('REMOTE_ENCRYPTED_RESTORE=PASS;SHA256=ok;SQLITE_INTEGRITY=ok;FILE_COUNT='+
       ';INDEPENDENT_OFFLINE_SMOKE=NOT_TESTED')
 PY
 printf 'RESTIC_SNAPSHOT_ID=%s\n' "$SNAP_ID"
+
