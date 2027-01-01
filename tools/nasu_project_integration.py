@@ -31,7 +31,7 @@ FRESH_SECONDS = {"github": 86400, "server": 7200, "profile": 86400,
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
-REQUEST = re.compile(r"nasu-linux: (agent-status|agent-probe|repo|research-status)\Z")
+REQUEST = re.compile(r"nasu-linux: (agent-status|agent-probe|repo|research-status|awake-status|v2-inventory)\Z")
 RESULT_ID = re.compile(r"\Anasu-linux-result request_id=([1-9][0-9]*)\n")
 RESULT = re.compile(
     r"\Anasu-linux-result request_id=([1-9][0-9]*)\n"
@@ -40,9 +40,17 @@ RESULT = re.compile(
 )
 AUX_RESULT = re.compile(
     r"\Anasu-linux-result request_id=([1-9][0-9]*)\n"
-    r"action=(repo|research-status); utc=([^\n]+)\n"
+    r"action=(repo|research-status|awake-status|v2-inventory); utc=([^\n]+)\n"
     r"host=ubuntu-iran; result:\n```text\n([^`]+)\n```\s*\Z"
 )
+# Content observed from two fixed git revisions. Never infer service activation.
+COGNITION_SOURCES = (
+    ("fba617f45e22304350d789b4a9c4def56e4fa07dc33d8dc4dc1b005130950f1c",
+     "d890d9d707256d3d24400408f51a949eeede75cb"),
+    ("011d2b485958e16e34acd1c8c8744dc42adf92a9ef21f8a9d570e3b6cef15742",
+     "6fb0b3459737ef7aa9d11c5d8f502f757e73e40e"),
+)
+
 # This pair is established by the pinned targeted updater, not by caller text.
 KNOWN_INSTALLED = "797669845a680dfc408482c16513e254267323597fff49e3af458e315eee4fe5"
 KNOWN_RELEASE = "011d2b485958e16e34acd1c8c8744dc42adf92a9ef21f8a9d570e3b6cef15742"
@@ -185,6 +193,16 @@ def _github(data, now):
             "all_required_checks_verified": False}, findings
 
 
+def _request(body):
+    """Allow a blank-line-separated owner note. Never copy or run that note."""
+    if not isinstance(body, str) or len(body) > 20000:
+        return None
+    line, _, note = body.strip().replace("\r\n", "\n").partition("\n\n")
+    if "nasu-linux:" in note or "nasu-linux-result" in note:
+        return None
+    return REQUEST.fullmatch(line)
+
+
 def _comment(row, now, *, issue_url=ISSUE):
     _require(isinstance(row, dict) and type(row.get("id")) is int and row["id"] > 0, "invalid_comment")
     _require(row.get("html_url") == issue_url + "#issuecomment-" + str(row["id"]), "wrong_comment_source")
@@ -286,6 +304,13 @@ def _deployment(executable, declarations):
         result["relationship"] = "same_reported_bytes"
     elif executable["match"] is False:
         result["relationship"] = "different_versions_unexplained"
+        if (executable["installed"], executable["release"]) == tuple(h for h, _ in COGNITION_SOURCES):
+            installed, release = [BASE + "/blob/" + rev + "/tools/nasu_autonomous_cognition.py"
+                                  for _, rev in COGNITION_SOURCES]
+            result.update(relationship="reported_hashes_match_two_pinned_sources",
+                          recognition_source_url=installed, release_source_url=release,
+                          recognition_scope="known_content_only_not_runtime_or_rollout_attestation")
+            return result
         if isinstance(declarations, list) and len(declarations) <= 20:
             for record in declarations:
                 if (isinstance(record, dict) and record.get("installed_sha256") == KNOWN_INSTALLED == executable["installed"] and
@@ -298,10 +323,50 @@ def _deployment(executable, declarations):
     return result
 
 
+DEVICE_ACTIONS = ("awake-status", "v2-inventory")
+AWAKE_CURRENT = re.compile(
+    r"AWAKE_CURRENT=PAUSED:([01]);EV=([0-9]{1,19});Q=([0-9]{1,19});T=([0-9]{1,19});L=([0-9]{1,19})"
+)
+AWAKE_HEALTH = re.compile(
+    r"AWAKE_HEALTH=(OK|WARN|ERROR);STATE=(VERSIONED|MISSING|INVALID);INTEGRITY=(ok|failed|unknown);"
+    r"GATE=(ENABLED|DISABLED);TIMER=(active|inactive|failed);BOOT=(enabled|disabled);LAST=(success|failed|unknown)"
+)
+
+
+def _unique_object(pairs):
+    result = dict(pairs)
+    _require(len(result) == len(pairs), "duplicate_json_field")
+    return result
+
+
+def _device_payload(action, lines):
+    """Only the fixed status formats are data. Never relay arbitrary fields."""
+    _require(lines and lines[0] == "exit=0", "device_command_failed")
+    if action == "awake-status":
+        _require(len(lines) == 3, "invalid_awake_receipt")
+        current, health = AWAKE_CURRENT.fullmatch(lines[1]), AWAKE_HEALTH.fullmatch(lines[2])
+        _require(current and health, "invalid_awake_fields")
+        counters = dict(zip(("EV", "Q", "T", "L"), (_integer(int(x)) for x in current.groups()[1:])))
+        flags = dict(zip(("health", "state", "integrity", "gate", "timer", "boot", "last"), health.groups()))
+        return {"paused": current[1] == "1", "counters": counters, "flags": flags}
+    _require(action == "v2-inventory" and len(lines) == 2 and len(lines[1]) <= 768, "invalid_inventory_receipt")
+    value = json.loads(lines[1], object_pairs_hook=_unique_object)
+    flags = {"body_modified", "memory_modified", "body_validated"}
+    _require(isinstance(value, dict) and set(value) == flags | {"state", "counts", "unverified_requirements"}
+             and value["state"] == "PINNED_INVENTORY_OK" and all(value[k] is False for k in flags),
+             "unknown_inventory_scope")
+    counts = value["counts"]
+    _require(isinstance(counts, dict) and set(counts) == {"nodes", "routes", "systems"}, "invalid_inventory_counts")
+    for number in counts.values():
+        _integer(number)
+    _integer(value["unverified_requirements"])
+    return value
+
+
 def _auxiliary_receipts(requests, receipts, duplicate_ids, now):
-    """Project two fixed read-only replies without interpreting commands."""
+    """Project fixed read-only replies without interpreting commands."""
     out = {}
-    for action in ("repo", "research-status"):
+    for action in ("repo", "research-status", *DEVICE_ACTIONS):
         candidates = [r for r in requests.values() if r["action"] == action]
         if not candidates:
             out[action] = {"state": "not_provided"}
@@ -329,7 +394,9 @@ def _auxiliary_receipts(requests, receipts, duplicate_ids, now):
                      "invalid_auxiliary_time")
             lines = match[4].splitlines()
             _require(lines and lines[0] == "exit=0", "auxiliary_command_failed")
-            if action == "repo":
+            if action in DEVICE_ACTIONS:
+                result.update(state="observed", observation=_device_payload(action, lines))
+            elif action == "repo":
                 _require(len(lines) >= 4 and re.fullmatch(r"## main\.\.\.origin/main(?: \[(?:ahead|behind) [1-9][0-9]*(?:, (?:ahead|behind) [1-9][0-9]*)?\])?", lines[1]) and
                          lines[-2] == "exit=0" and re.fullmatch(r"[0-9a-f]{7,40}", lines[-1]), "invalid_repo_receipt")
                 _require(all(re.fullmatch(r"[ MADRCU?!]{2} .{1,500}", line) for line in lines[2:-2]), "unknown_worktree_status")
@@ -371,7 +438,7 @@ def _server(data, now):
                 continue
             seen.add(row["id"])
             body = row["body"]
-            match = REQUEST.fullmatch(body.splitlines()[0]) if body.splitlines() else None
+            match = _request(body)
             if match:
                 requests[row["id"]] = {"id": row["id"], "action": match.group(1), "created": created}
             result = RESULT_ID.match(body)
@@ -451,6 +518,8 @@ def _server(data, now):
         findings.append(_finding(1, "refresh_server_observation", receipt_url))
     if out["deployment"]["relationship"] in {"unverified", "different_versions_unexplained"}:
         findings.append(_finding(2, "review_executable_version_provenance", receipt_url))
+    if out["deployment"]["relationship"] == "reported_hashes_match_two_pinned_sources":
+        findings.append(_finding(2, "verify_active_process_version", receipt_url))
     out["health"] = "attention_required" if findings else "observed_checks_passed"
     return out, findings
 
@@ -563,12 +632,15 @@ def _legacy(data, now):
             "validates_current_ubuntu_or_moltbook": False}, []
 
 
-def assemble(bundle, *, now=None):
+def assemble(bundle, *, now=None, github_only=False):
     """Pure projection: return sanitized observations and unexecuted next steps."""
     now = _now(now)
     _require(isinstance(bundle, dict) and bundle.get("schema") == INPUT_SCHEMA, "unknown_evidence_bundle")
     output, findings = {}, []
     for name, reader in (("github", _github), ("server", _server), ("moltbook", _moltbook), ("legacy", _legacy)):
+        if github_only and name == "moltbook":
+            output[name] = {"state": "out_of_scope"}
+            continue
         try:
             component, actions = reader(bundle.get(name), now)
         except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
