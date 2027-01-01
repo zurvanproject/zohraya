@@ -99,7 +99,14 @@ elif op == 'verify':
         valid = [i for i in receipts if '\naction=repo;' in i['body']
                  and re.search(r'\nexit=0\n[0-9a-f]{40}\nmain=True clean=True\n',i['body'])]
         out.append([len(receipts), len(valid), str(rid) in seen])
-    print(json.dumps(out))
+    state = b.state_load()
+    if state['pending'] is not None:
+        raise ValueError()
+    target = None
+    if len(receipts) == 1:
+        target = (b.timestamp(receipts[0]['created_at']) -
+                  datetime.timedelta(minutes=2)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    print(json.dumps([out, state['since'], target]))
 else:
     raise ValueError()
 """
@@ -200,14 +207,28 @@ def counts(events, n):
     return bool(re.fullmatch(r"(?:SRGCGCGCSSS?){" + str(n) + "}", events))
 
 
-def verify(identity, watch, requests, first, began):
+def check_events(events, n, cursor, target, previous=None):
+    if previous is None:
+        require(counts(events, n), "ambiguous execution count or unrelated Git activity")
+    else:
+        # The next poll sees our own last receipt for the first time. It can
+        # move the cursor once, but cannot reserve or run another command.
+        prior_events, prior_cursor = previous
+        require(counts(prior_events, n), "missing initial execution evidence")
+        require(cursor == target and prior_cursor <= cursor, "receipt cursor not confirmed")
+        expected = prior_events + ("S" if prior_cursor < cursor else "")
+        require(events == expected, "extra events in observation window")
+    return events, cursor
+
+
+def verify(identity, watch, requests, first, began, previous=None):
     check_service(identity)
-    metrics = client("verify", json.dumps([requests, first]))
+    metrics, cursor, target = client("verify", json.dumps([requests, first]))
     require(metrics == [[1, 1, True]] * len(requests), "receipt or local state mismatch")
     acknowledgements = [s for s in logs(identity, began) if s.startswith("Receipt confirmed ")]
     require(acknowledgements == [f"Receipt confirmed {i} repo" for i in requests],
             "missing, duplicate or concurrent command")
-    require(counts(watch.read(), len(requests)), "ambiguous execution count or unrelated Git activity")
+    return check_events(watch.read(), len(requests), cursor, target, previous)
 
 
 def exercise():
@@ -230,10 +251,10 @@ def exercise():
 
         wait_until(recovered, restored + 130, "no fresh successful poll and matching ACK")
         elapsed = CLOCK() - restored
-        verify(identity, watch, requests, first, began)
+        snapshot = verify(identity, watch, requests, first, began)
         print(f"{n} RECOVERED within={elapsed:.1f}s id={req} git_calls=3 receipt=1 same_process=yes", flush=True)
     time.sleep(55)
-    verify(identity, watch, requests, first, began)
+    verify(identity, watch, requests, first, began, snapshot)
     print("PASS 3/3 | same process | 3 repo requests | 9 git calls | 3 receipts | IP restored", flush=True)
 
 
