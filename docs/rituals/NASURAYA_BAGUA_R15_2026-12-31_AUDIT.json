@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-31",
+  "preaudit_commit": "e34ec8b5d57458c921d935b7428c376e26a67dce",
+  "passes12_commit": "74a952bbafa981d3937a44f89b1453ad925b004a",
+  "precheck": {
+    "patterns": 8,
+    "earlier": 8,
+    "later": 8,
+    "earlier_ring": 8,
+    "later_ring": 8,
+    "earlier_square": 9,
+    "later_square": 9
+  },
+  "pass12_checks": [
+    {
+      "patterns": 8,
+      "earlier": 8,
+      "later": 8,
+      "earlier_ring": 8,
+      "later_ring": 8,
+      "earlier_square": 9,
+      "later_square": 9
+    },
+    {
+      "patterns": 8,
+      "earlier": 8,
+      "later": 8,
+      "earlier_ring": 8,
+      "later_ring": 8,
+      "earlier_square": 9,
+      "later_square": 9
+    }
+  ],
+  "traps": [
+    {
+      "claim": "Qian 111",
+      "answer": true,
+      "key": true,
+      "reason": "three solid lines",
+      "correct": true
+    },
+    {
+      "claim": "Zhen 001",
+      "answer": false,
+      "key": false,
+      "reason": "Zhen=100",
+      "correct": true
+    },
+    {
+      "claim": "Gen 001 bottom-first",
+      "answer": true,
+      "key": true,
+      "reason": "Gen=001",
+      "correct": true
+    },
+    {
+      "claim": "Xun 110 bottom-first",
+      "answer": false,
+      "key": false,
+      "reason": "Xun=011",
+      "correct": true
+    },
+    {
+      "claim": "Prenatal top Qian",
+      "answer": true,
+      "key": true,
+      "reason": "Fig 1.231",
+      "correct": true
+    },
+    {
+      "claim": "Prenatal top Li",
+      "answer": false,
+      "key": false,
+      "reason": "Fig 1.231 top Qian",
+      "correct": true
+    },
+    {
+      "claim": "Postnatal bottom Kan",
+      "answer": true,
+      "key": true,
+      "reason": "Fig 1.232",
+      "correct": true
+    },
+    {
+      "claim": "Postnatal bottom Kun",
+      "answer": false,
+      "key": false,
+      "reason": "Fig 1.232 bottom Kan",
+      "correct": true
+    },
+    {
+      "claim": "Prenatal TR ring 1",
+      "answer": true,
+      "key": true,
+      "reason": "R13 ring transcription",
+      "correct": true
+    },
+    {
+      "claim": "Postnatal TR ring 1",
+      "answer": false,
+      "key": false,
+      "reason": "R13 later TR=4",
+      "correct": true
+    },
+    {
+      "claim": "Page top alone does not establish geographic north",
+      "answer": true,
+      "key": true,
+      "reason": "R01 explicitly separates page and geography",
+      "correct": true
+    },
+    {
+      "claim": "Swapping map labels preserves exact map identity",
+      "answer": false,
+      "key": false,
+      "reason": "maps differ at all eight positions",
+      "correct": true
+    }
+  ],
+  "balanced": true,
+  "controls": {
+    "swapped_maps_rejected": true,
+    "reverse_all_nonpalindromic_detected": 4,
+    "geographic_inference_without_contract_rejected": true
+  },
+  "supplemental": {
+    "scope": "simultaneous relabeling of both maps by permutations of four complementary symbol pairs and binary swaps within pairs; source transcription only",
+    "counts": {
+      "cases": 384,
+      "wrong": 383,
+      "opposition_wrong_accepted": 383,
+      "all_pairwise_hamming_wrong_accepted": 47,
+      "opposition_plus_Qian_Xun_anchors_wrong_accepted": 7,
+      "exact_wrong_accepted": 0
+    },
+    "examples": [
+      {
+        "Qian": "Qian",
+        "Kun": "Kun",
+        "Xun": "Xun",
+        "Zhen": "Zhen",
+        "Kan": "Li",
+        "Li": "Kan",
+        "Gen": "Gen",
+        "Dui": "Dui"
+      },
+      {
+        "Qian": "Qian",
+        "Kun": "Kun",
+        "Xun": "Xun",
+        "Zhen": "Zhen",
+        "Kan": "Kan",
+        "Li": "Li",
+        "Gen": "Dui",
+        "Dui": "Gen"
+      },
+      {
+        "Qian": "Qian",
+        "Kun": "Kun",
+        "Xun": "Xun",
+        "Zhen": "Zhen",
+        "Kan": "Li",
+        "Li": "Kan",
+        "Gen": "Dui",
+        "Dui": "Gen"
+      }
+    ]
+  },
+  "independent_score": null,
+  "original_pdf_reopened": false,
+  "checker": "JavaScript comparison and exhaustive enumeration executed; Python checker inspected, not run."
+}

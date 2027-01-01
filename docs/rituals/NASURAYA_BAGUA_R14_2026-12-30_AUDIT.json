@@ -1,0 +1,59 @@
+{
+  "schema": "nasuraya-bagua-r14-audit/v1",
+  "date": "2026-12-30",
+  "source_transcription": "docs/rituals/NASURAYA_BAGUA_R01_2026-12-13_FA.md",
+  "source_pdf_reopened": false,
+  "source_hash_recomputed": false,
+  "preanswer": "docs/rituals/NASURAYA_BAGUA_R14_2026-12-30_PREANSWER.md",
+  "preanswer_commit": "5479ea01f0f794f7ded7d213826cfc22b6ad9ded",
+  "preanswer_context_assisted": true,
+  "source_exposed": true,
+  "corrected_error": "Do not infer cardinal geography from top/left/right/bottom page positions.",
+  "expected": {
+    "patterns_bottom_to_top": {
+      "Qian": "111",
+      "Zhen": "100",
+      "Kan": "010",
+      "Gen": "001",
+      "Kun": "000",
+      "Xun": "011",
+      "Li": "101",
+      "Dui": "110"
+    },
+    "prenatal": {
+      "top": "Qian",
+      "bottom": "Kun",
+      "left": "Li",
+      "right": "Kan",
+      "upper_left": "Dui",
+      "upper_right": "Xun",
+      "lower_left": "Zhen",
+      "lower_right": "Gen"
+    },
+    "postnatal": {
+      "top": "Li",
+      "bottom": "Kan",
+      "left": "Zhen",
+      "right": "Dui",
+      "upper_left": "Xun",
+      "upper_right": "Kun",
+      "lower_left": "Gen",
+      "lower_right": "Qian"
+    }
+  },
+  "negative_controls": {
+    "swap_prenatal_postnatal": true,
+    "reverse_line_reading_checked": true,
+    "screen_position_not_geography": true
+  },
+  "traps_balanced": {
+    "true": 6,
+    "false": 6
+  },
+  "passes_completed": 3,
+  "independent_score": null,
+  "independent_assessor": false,
+  "delayed_recall": false,
+  "mastery_credit": false,
+  "result_file": "docs/rituals/NASURAYA_BAGUA_R14_2026-12-30_RESULTS.json"
+}

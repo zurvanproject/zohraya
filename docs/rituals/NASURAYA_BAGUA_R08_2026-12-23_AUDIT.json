@@ -1,0 +1,812 @@
+{
+  "date": "2026-12-23",
+  "session": "R08",
+  "prelookup_commit": "a34346600335c6d03b4430bafe4d539cf7b85d68",
+  "passes12_commit": "399e062ec956f1e98ddf456440c1194ab6d10323",
+  "reference": "R07 passes[0], R04 printed label transcription, R01 boundary",
+  "preCheck": {
+    "patterns": 8,
+    "positions": {
+      "prenatal": 8,
+      "postnatal": 8
+    },
+    "squares": {
+      "prenatal": 9,
+      "postnatal": 9
+    },
+    "numbers": {
+      "prenatal": 8,
+      "postnatal": 0
+    },
+    "number_offsets": {
+      "prenatal": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "postnatal": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    }
+  },
+  "pageLabels": {
+    "prenatal": [
+      8,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "postnatal": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      1,
+      2
+    ]
+  },
+  "passChecks": [
+    {
+      "patterns": true,
+      "prenatal": true,
+      "postnatal": true,
+      "ring_number_order": true,
+      "squares": true
+    },
+    {
+      "patterns": true,
+      "prenatal": true,
+      "postnatal": true,
+      "ring_number_order": true,
+      "squares": true
+    }
+  ],
+  "trapChecks": [
+    {
+      "id": 1,
+      "claim": "Prenatal top is numbered 8",
+      "answer": true,
+      "key": true,
+      "match": true,
+      "reason": "Qian is the eighth symbol in its numbered order.",
+      "provenance": "computed from R07 transcription"
+    },
+    {
+      "id": 2,
+      "claim": "Postnatal top is numbered 2",
+      "answer": false,
+      "key": false,
+      "match": true,
+      "reason": "Li is third, not second.",
+      "provenance": "computed from R07 transcription"
+    },
+    {
+      "id": 3,
+      "claim": "Postnatal number 1 is at page left",
+      "answer": true,
+      "key": true,
+      "match": true,
+      "reason": "Zhen is left and first.",
+      "provenance": "computed from R07 transcription"
+    },
+    {
+      "id": 4,
+      "claim": "Prenatal number 1 is at page top",
+      "answer": false,
+      "key": false,
+      "match": true,
+      "reason": "Xun is upper right; Qian is top.",
+      "provenance": "computed from R07 transcription"
+    },
+    {
+      "id": 5,
+      "claim": "Both numbered rings advance clockwise on the printed page",
+      "answer": true,
+      "key": true,
+      "match": true,
+      "reason": "Each successive index follows the next clockwise position, wrapping 8 to 1.",
+      "provenance": "computed from R07 transcription"
+    },
+    {
+      "id": 6,
+      "claim": "Both rings share number 4 at page bottom",
+      "answer": false,
+      "key": false,
+      "match": true,
+      "reason": "Kun is bottom early but upper right late.",
+      "provenance": "computed from R07 transcription"
+    },
+    {
+      "id": 7,
+      "claim": "Kun is number 4 in both rings",
+      "answer": true,
+      "key": true,
+      "match": true,
+      "reason": "It occupies index 4 in both transcribed lists.",
+      "provenance": "computed from R07 transcription"
+    },
+    {
+      "id": 8,
+      "claim": "The two numbered symbol orders are identical",
+      "answer": false,
+      "key": false,
+      "match": true,
+      "reason": "Their first symbols are Xun and Zhen respectively.",
+      "provenance": "computed from R07 transcription"
+    },
+    {
+      "id": 9,
+      "claim": "Ring indices and magic square labels are separate systems",
+      "answer": true,
+      "key": true,
+      "match": true,
+      "reason": "Ring labels 1–8 differ from the 3x3 cell labels.",
+      "provenance": "R04 source-transcription boundary"
+    },
+    {
+      "id": 10,
+      "claim": "Page top necessarily denotes geographical north",
+      "answer": false,
+      "key": false,
+      "match": true,
+      "reason": "No verified compass mapping is implied by page positions.",
+      "provenance": "R04 source-transcription boundary"
+    },
+    {
+      "id": 11,
+      "claim": "Reversing Xun's bottom-up bit sequence gives Dui's code",
+      "answer": true,
+      "key": true,
+      "match": true,
+      "reason": "011 reversed is 110.",
+      "provenance": "computed from R07 transcription"
+    },
+    {
+      "id": 12,
+      "claim": "Reversing the bit convention has no effect on any trigram",
+      "answer": false,
+      "key": false,
+      "match": true,
+      "reason": "Xun/Dui and Zhen/Gen exchange codes.",
+      "provenance": "computed from R07 transcription"
+    }
+  ],
+  "balanced": true,
+  "trap_score": 12,
+  "controls": [
+    {
+      "map": "prenatal",
+      "direction": 1,
+      "offset": 0,
+      "candidate": [
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "valid": true,
+      "orientationOnly": true,
+      "orientationAndStart": true,
+      "exact": true
+    },
+    {
+      "map": "prenatal",
+      "direction": 1,
+      "offset": 1,
+      "candidate": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": 1,
+      "offset": 2,
+      "candidate": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": 1,
+      "offset": 3,
+      "candidate": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": 1,
+      "offset": 4,
+      "candidate": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2,
+        3
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": 1,
+      "offset": 5,
+      "candidate": [
+        5,
+        6,
+        7,
+        8,
+        1,
+        2,
+        3,
+        4
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": 1,
+      "offset": 6,
+      "candidate": [
+        6,
+        7,
+        8,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": 1,
+      "offset": 7,
+      "candidate": [
+        7,
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": -1,
+      "offset": 0,
+      "candidate": [
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": -1,
+      "offset": 1,
+      "candidate": [
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": -1,
+      "offset": 2,
+      "candidate": [
+        2,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": -1,
+      "offset": 3,
+      "candidate": [
+        3,
+        2,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": -1,
+      "offset": 4,
+      "candidate": [
+        4,
+        3,
+        2,
+        1,
+        8,
+        7,
+        6,
+        5
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": -1,
+      "offset": 5,
+      "candidate": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        8,
+        7,
+        6
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": -1,
+      "offset": 6,
+      "candidate": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        8,
+        7
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "prenatal",
+      "direction": -1,
+      "offset": 7,
+      "candidate": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        8
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": 1,
+      "offset": 0,
+      "candidate": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "valid": true,
+      "orientationOnly": true,
+      "orientationAndStart": true,
+      "exact": true
+    },
+    {
+      "map": "postnatal",
+      "direction": 1,
+      "offset": 1,
+      "candidate": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2,
+        3
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": 1,
+      "offset": 2,
+      "candidate": [
+        5,
+        6,
+        7,
+        8,
+        1,
+        2,
+        3,
+        4
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": 1,
+      "offset": 3,
+      "candidate": [
+        6,
+        7,
+        8,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": 1,
+      "offset": 4,
+      "candidate": [
+        7,
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": 1,
+      "offset": 5,
+      "candidate": [
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": 1,
+      "offset": 6,
+      "candidate": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": 1,
+      "offset": 7,
+      "candidate": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1
+      ],
+      "valid": false,
+      "orientationOnly": true,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": -1,
+      "offset": 0,
+      "candidate": [
+        3,
+        2,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": -1,
+      "offset": 1,
+      "candidate": [
+        4,
+        3,
+        2,
+        1,
+        8,
+        7,
+        6,
+        5
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": -1,
+      "offset": 2,
+      "candidate": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        8,
+        7,
+        6
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": -1,
+      "offset": 3,
+      "candidate": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        8,
+        7
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": -1,
+      "offset": 4,
+      "candidate": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        8
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": -1,
+      "offset": 5,
+      "candidate": [
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": -1,
+      "offset": 6,
+      "candidate": [
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    },
+    {
+      "map": "postnatal",
+      "direction": -1,
+      "offset": 7,
+      "candidate": [
+        2,
+        1,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "valid": false,
+      "orientationOnly": false,
+      "orientationAndStart": false,
+      "exact": false
+    }
+  ],
+  "summary": {
+    "incorrect_cases": 30,
+    "clockwise_only_rejected": 16,
+    "clockwise_and_start_rejected": 30,
+    "correct_accepted": 2
+  },
+  "limitations": "Only cyclic and reversed cyclic numbering of the fixed correct page-position symbol maps. Not a substitute for exact check, not historical movement order, not independent recall. No new PDF inspection.",
+  "independent_score": null
+}

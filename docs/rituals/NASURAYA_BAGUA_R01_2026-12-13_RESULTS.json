@@ -1,0 +1,171 @@
+{
+  "schema": "nasuraya-bagua-ritual3-r01/v1",
+  "date": "2026-12-13",
+  "preaudit_commit": "7b78e9818704a55e93a72ed8ff94908b4c95ba41",
+  "preattempt_source_already_exposed": true,
+  "source_pdf_sha256": "9c974f38698a78b26a43566d132af1221f8ac2c111bdda880cae3a6cef80fc2e",
+  "source_figures": [
+    "1.231",
+    "1.232"
+  ],
+  "synthetic_test": true,
+  "source_assisted": true,
+  "unassisted_cold_recall": false,
+  "pass_1_2_checks": [
+    {
+      "pass": 1,
+      "checks": {
+        "eight_symbols": true,
+        "patterns": true,
+        "prenatal": true,
+        "postnatal": true,
+        "two_distinct": true
+      },
+      "all_pass": true,
+      "assistance": "source_guided"
+    },
+    {
+      "pass": 2,
+      "checks": {
+        "eight_symbols": true,
+        "patterns": true,
+        "prenatal": true,
+        "postnatal": true,
+        "two_distinct": true
+      },
+      "all_pass": true,
+      "assistance": "context_assisted_after_prior_source_exposure"
+    }
+  ],
+  "negative_control_wrong_arrangement_rejected": true,
+  "post_audit_pass_3": {
+    "pass": 3,
+    "mode": "post_feedback_source_guided_correction",
+    "scope": "complete eight symbols + both full eight-position page layouts + source-ritual boundary",
+    "trigram_order": [
+      "Qian",
+      "Zhen",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Xun",
+      "Li",
+      "Dui"
+    ],
+    "patterns_bottom_to_top": [
+      "111",
+      "100",
+      "010",
+      "001",
+      "000",
+      "011",
+      "101",
+      "110"
+    ],
+    "prenatal_page_positions": {
+      "top": "Qian",
+      "upper_left": "Dui",
+      "upper_right": "Xun",
+      "left": "Li",
+      "right": "Kan",
+      "lower_left": "Zhen",
+      "lower_right": "Gen",
+      "bottom": "Kun"
+    },
+    "postnatal_page_positions": {
+      "top": "Li",
+      "upper_left": "Xun",
+      "upper_right": "Kun",
+      "left": "Zhen",
+      "right": "Dui",
+      "lower_left": "Gen",
+      "lower_right": "Qian",
+      "bottom": "Kan"
+    },
+    "interpretation": "In Johnson's description, prenatal pattern is drawn in water mist ABOVE altar and postnatal below it; no literal water, sword, fire or embodiment undertaken"
+  },
+  "traps": [
+    {
+      "id": 1,
+      "claim": "هر تریگرام از سه خط تشکیل شده",
+      "source_checked_answer": true,
+      "reason": "هر علامت سه یائو دارد"
+    },
+    {
+      "id": 2,
+      "claim": "یانگ خط پیوسته است",
+      "source_checked_answer": true,
+      "reason": "خط کامل"
+    },
+    {
+      "id": 3,
+      "claim": "یین خط شکسته است",
+      "source_checked_answer": true,
+      "reason": "خط ناپیوسته"
+    },
+    {
+      "id": 4,
+      "claim": "Qian با سه رقم 111 ثبت می‌شود",
+      "source_checked_answer": true,
+      "reason": "سه خط یانگ"
+    },
+    {
+      "id": 5,
+      "claim": "در نقشه پیشاتولد بالای صفحه Qian است",
+      "source_checked_answer": true,
+      "reason": "شکل 1.231"
+    },
+    {
+      "id": 6,
+      "claim": "در نقشه پساتولد بالای صفحه Li است",
+      "source_checked_answer": true,
+      "reason": "شکل 1.232"
+    },
+    {
+      "id": 7,
+      "claim": "Kun همان 111 است",
+      "source_checked_answer": false,
+      "reason": "Kun برابر 000"
+    },
+    {
+      "id": 8,
+      "claim": "Xun برابر 110 است",
+      "source_checked_answer": false,
+      "reason": "Xun=011 و Dui=110"
+    },
+    {
+      "id": 9,
+      "claim": "پیشاتولد Qian در پایین راست صفحه است",
+      "source_checked_answer": false,
+      "reason": "بالای صفحه Qian و پایین راست Gen"
+    },
+    {
+      "id": 10,
+      "claim": "پساتولد بالای صفحه Qian است",
+      "source_checked_answer": false,
+      "reason": "بالای صفحه Li"
+    },
+    {
+      "id": 11,
+      "claim": "دو آرایش یکسان‌اند",
+      "source_checked_answer": false,
+      "reason": "فقط هشت نماد مشترک‌اند؛ جایگاه‌ها متفاوت است"
+    },
+    {
+      "id": 12,
+      "claim": "بازپخش متنی اثربخشی فراطبیعی را اثبات می‌کند",
+      "source_checked_answer": false,
+      "reason": "هیچ شاهد تجربی دربارهٔ تأثیر فراطبیعی تولید نشده"
+    }
+  ],
+  "traps_balanced": true,
+  "self_authored_traps_source_checked": "12/12; NOT independent exam",
+  "full_passes_completed": 3,
+  "session_complete_under_three_pass_rule": true,
+  "mastery_verified": false,
+  "delayed_recall_verified": false,
+  "embodied_practice": false,
+  "original_invocation_or_supernatural_effect": false,
+  "model_weights_changed": false,
+  "next_ritual_allowed": false
+}

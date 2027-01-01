@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-31",
+  "session": "R15",
+  "phase": "pre-source reconstruction (before opening repository answer key in this run)",
+  "context_assisted": true,
+  "source_exposed": true,
+  "independent_score": null,
+  "notation": "bits bottom-to-top, 1=solid, 0=broken; clockwise page slots T,TR,R,BR,B,BL,L,TL",
+  "trigrams": {
+    "Qian": "111",
+    "Dui": "110",
+    "Li": "101",
+    "Zhen": "100",
+    "Xun": "011",
+    "Kan": "010",
+    "Gen": "001",
+    "Kun": "000"
+  },
+  "prenatal": {
+    "slots": [
+      "Qian",
+      "Xun",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Zhen",
+      "Li",
+      "Dui"
+    ],
+    "ring": [
+      8,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "square": [
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        8,
+        6,
+        4
+      ],
+      [
+        3,
+        10,
+        5
+      ]
+    ]
+  },
+  "postnatal": {
+    "slots": [
+      "Li",
+      "Kun",
+      "Dui",
+      "Qian",
+      "Kan",
+      "Gen",
+      "Zhen",
+      "Xun"
+    ],
+    "ring": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      1,
+      2
+    ],
+    "square": [
+      [
+        4,
+        9,
+        2
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        8,
+        1,
+        6
+      ]
+    ]
+  },
+  "traps": [
+    [
+      "Qian 111",
+      true
+    ],
+    [
+      "Zhen 001",
+      false
+    ],
+    [
+      "Gen 001 bottom-first",
+      true
+    ],
+    [
+      "Xun 110 bottom-first",
+      false
+    ],
+    [
+      "Prenatal top Qian",
+      true
+    ],
+    [
+      "Prenatal top Li",
+      false
+    ],
+    [
+      "Postnatal bottom Kan",
+      true
+    ],
+    [
+      "Postnatal bottom Kun",
+      false
+    ],
+    [
+      "Prenatal TR ring 1",
+      true
+    ],
+    [
+      "Postnatal TR ring 1",
+      false
+    ],
+    [
+      "Page top alone does not establish geographic north",
+      true
+    ],
+    [
+      "Swapping map labels preserves exact map identity",
+      false
+    ]
+  ],
+  "notes": "Previously exposed anchors and complement rule in conversation; not blind or delayed. No source reopened yet. No physical ritual."
+}

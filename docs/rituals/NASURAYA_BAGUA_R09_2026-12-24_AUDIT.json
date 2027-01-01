@@ -1,0 +1,353 @@
+{
+  "date": "2026-12-24",
+  "reference": "R08 raw transcription and R01 patterns/page map",
+  "preCheck": {
+    "patterns": 8,
+    "positions": {
+      "prenatal": 8,
+      "postnatal": 8
+    },
+    "numbers": {
+      "prenatal": 0,
+      "postnatal": 8
+    },
+    "squares": {
+      "prenatal": 0,
+      "postnatal": 9
+    },
+    "position_caveat": "Conditional conversion using the preanswer's south-top/east-left assumption; no geography validated by source."
+  },
+  "checks": [
+    {
+      "pass": 1,
+      "fields": {
+        "patterns": true,
+        "prenatal": true,
+        "postnatal": true,
+        "ring_number_order": true,
+        "squares": true
+      }
+    },
+    {
+      "pass": 2,
+      "fields": {
+        "patterns": true,
+        "prenatal": true,
+        "postnatal": true,
+        "ring_number_order": true,
+        "squares": true
+      }
+    }
+  ],
+  "trapResults": [
+    {
+      "id": 1,
+      "key": true,
+      "answer": true,
+      "match": true
+    },
+    {
+      "id": 2,
+      "key": false,
+      "answer": false,
+      "match": true
+    },
+    {
+      "id": 3,
+      "key": true,
+      "answer": true,
+      "match": true
+    },
+    {
+      "id": 4,
+      "key": false,
+      "answer": false,
+      "match": true
+    },
+    {
+      "id": 5,
+      "key": true,
+      "answer": true,
+      "match": true
+    },
+    {
+      "id": 6,
+      "key": false,
+      "answer": false,
+      "match": true
+    },
+    {
+      "id": 7,
+      "key": true,
+      "answer": true,
+      "match": true
+    },
+    {
+      "id": 8,
+      "key": false,
+      "answer": false,
+      "match": true
+    },
+    {
+      "id": 9,
+      "key": true,
+      "answer": true,
+      "match": true
+    },
+    {
+      "id": 10,
+      "key": false,
+      "answer": false,
+      "match": true
+    },
+    {
+      "id": 11,
+      "key": true,
+      "answer": true,
+      "match": true
+    },
+    {
+      "id": 12,
+      "key": false,
+      "answer": false,
+      "match": true
+    }
+  ],
+  "trapScore": 12,
+  "balanced": true,
+  "controls": [
+    {
+      "name": "swapped_maps",
+      "rejected": true
+    },
+    {
+      "name": "reversed_all_bits",
+      "rejected": true
+    },
+    {
+      "name": "swapped_number_sequences",
+      "rejected": true
+    },
+    {
+      "name": "swapped_squares",
+      "rejected": true
+    }
+  ],
+  "square_audit": {
+    "total_candidate_pairs": 362880,
+    "construction": "all 9! permutations of later square labels, earlier cell = 11-later cell; paired errors only",
+    "magicLater": 8,
+    "bothMagic": 8,
+    "exact": 1,
+    "wrong_pairs_passing_both_magic_and_complement": 7,
+    "surviving": [
+      {
+        "later": [
+          2,
+          7,
+          6,
+          9,
+          5,
+          1,
+          4,
+          3,
+          8
+        ],
+        "earlier": [
+          9,
+          4,
+          5,
+          2,
+          6,
+          10,
+          7,
+          8,
+          3
+        ],
+        "exact": false
+      },
+      {
+        "later": [
+          2,
+          9,
+          4,
+          7,
+          5,
+          3,
+          6,
+          1,
+          8
+        ],
+        "earlier": [
+          9,
+          2,
+          7,
+          4,
+          6,
+          8,
+          5,
+          10,
+          3
+        ],
+        "exact": false
+      },
+      {
+        "later": [
+          4,
+          3,
+          8,
+          9,
+          5,
+          1,
+          2,
+          7,
+          6
+        ],
+        "earlier": [
+          7,
+          8,
+          3,
+          2,
+          6,
+          10,
+          9,
+          4,
+          5
+        ],
+        "exact": false
+      },
+      {
+        "later": [
+          4,
+          9,
+          2,
+          3,
+          5,
+          7,
+          8,
+          1,
+          6
+        ],
+        "earlier": [
+          7,
+          2,
+          9,
+          8,
+          6,
+          4,
+          3,
+          10,
+          5
+        ],
+        "exact": true
+      },
+      {
+        "later": [
+          6,
+          1,
+          8,
+          7,
+          5,
+          3,
+          2,
+          9,
+          4
+        ],
+        "earlier": [
+          5,
+          10,
+          3,
+          4,
+          6,
+          8,
+          9,
+          2,
+          7
+        ],
+        "exact": false
+      },
+      {
+        "later": [
+          6,
+          7,
+          2,
+          1,
+          5,
+          9,
+          8,
+          3,
+          4
+        ],
+        "earlier": [
+          5,
+          4,
+          9,
+          10,
+          6,
+          2,
+          3,
+          8,
+          7
+        ],
+        "exact": false
+      },
+      {
+        "later": [
+          8,
+          3,
+          4,
+          1,
+          5,
+          9,
+          6,
+          7,
+          2
+        ],
+        "earlier": [
+          3,
+          8,
+          7,
+          10,
+          6,
+          2,
+          5,
+          4,
+          9
+        ],
+        "exact": false
+      },
+      {
+        "later": [
+          8,
+          1,
+          6,
+          3,
+          5,
+          7,
+          4,
+          9,
+          2
+        ],
+        "earlier": [
+          3,
+          10,
+          5,
+          8,
+          6,
+          4,
+          7,
+          2,
+          9
+        ],
+        "exact": false
+      }
+    ],
+    "limitations": "tests numeric cells only, not connectors, historical stroke order, source authenticity or mastery"
+  },
+  "feedback": [
+    "Use page positions directly, not inferred geographical directions.",
+    "Earlier printed ring numbering starts Xun upper right and proceeds clockwise; top Qian=8, not 1.",
+    "Earlier square is cellwise 11 minus later square; center 6, row sums 18 versus 15. Exact placement is still necessary."
+  ],
+  "independent_score": null
+}

@@ -1,0 +1,828 @@
+{
+  "schema": "nasuraya-bagua-r06-orientation-audit/v1",
+  "date": "2026-12-21",
+  "execution": "JavaScript executed in this session; no separate assessor or CLI",
+  "key_basis": "R05 visually verified transcription and R01 prose, not newly rendered PDF",
+  "precheck": {
+    "patterns": true,
+    "prenatal": 8,
+    "postnatal": 8,
+    "original_ring_numbers": "omitted",
+    "original_squares": "omitted",
+    "supplemental_ring_numbers": {
+      "prenatal": 8,
+      "postnatal": 8
+    },
+    "supplemental_squares": {
+      "prenatal": 9,
+      "postnatal": 9
+    }
+  },
+  "passes": [
+    {
+      "patterns": true,
+      "prenatal": true,
+      "postnatal": true,
+      "ring_numbers": true,
+      "squares": true
+    },
+    {
+      "patterns": true,
+      "prenatal": true,
+      "postnatal": true,
+      "ring_numbers": true,
+      "squares": true
+    }
+  ],
+  "traps": [
+    {
+      "claim": "Qian 111",
+      "answer": true,
+      "expected": true,
+      "correct": true,
+      "reason": "Qian all solid"
+    },
+    {
+      "claim": "Zhen 100 bottom to top",
+      "answer": true,
+      "expected": true,
+      "correct": true,
+      "reason": "Zhen solid at bottom"
+    },
+    {
+      "claim": "Xun 110 bottom to top",
+      "answer": false,
+      "expected": false,
+      "correct": true,
+      "reason": "Xun is 011, not 110"
+    },
+    {
+      "claim": "Gen 001 bottom to top",
+      "answer": true,
+      "expected": true,
+      "correct": true,
+      "reason": "Gen solid at top"
+    },
+    {
+      "claim": "Kun 111",
+      "answer": false,
+      "expected": false,
+      "correct": true,
+      "reason": "Kun is 000"
+    },
+    {
+      "claim": "Prenatal top Qian",
+      "answer": true,
+      "expected": true,
+      "correct": true,
+      "reason": "Fig 1.231 top Qian"
+    },
+    {
+      "claim": "Postnatal top Qian",
+      "answer": false,
+      "expected": false,
+      "correct": true,
+      "reason": "Fig 1.232 top Li"
+    },
+    {
+      "claim": "Prenatal right Kan",
+      "answer": true,
+      "expected": true,
+      "correct": true,
+      "reason": "Fig 1.231 right Kan"
+    },
+    {
+      "claim": "Postnatal right Kan",
+      "answer": false,
+      "expected": false,
+      "correct": true,
+      "reason": "Fig 1.232 right Dui"
+    },
+    {
+      "claim": "Both layouts interchangeable",
+      "answer": false,
+      "expected": false,
+      "correct": true,
+      "reason": "same set, distinct map"
+    },
+    {
+      "claim": "Page top alone proves geographic north",
+      "answer": false,
+      "expected": false,
+      "correct": true,
+      "reason": "page frame not a compass proof; manual scope review"
+    },
+    {
+      "claim": "Source places prenatal above and postnatal below altar",
+      "answer": true,
+      "expected": true,
+      "correct": true,
+      "reason": "R01 text description above then below; manual source review"
+    }
+  ],
+  "trap_score": 12,
+  "balanced": true,
+  "dihedral_controls": {
+    "prenatal": {
+      "base": {
+        "adjacent_histogram": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "opposite_complements": 4
+      },
+      "wrong_count": 15,
+      "wrong_invariants_pass": 15,
+      "wrong_top_only_rejected": 14,
+      "wrong_two_anchors_rejected": 15,
+      "wrong_full_rejected": 15,
+      "valid_accepted": 1,
+      "rows": [
+        {
+          "shift": 0,
+          "reflect": false,
+          "arr": [
+            "Qian",
+            "Xun",
+            "Kan",
+            "Gen",
+            "Kun",
+            "Zhen",
+            "Li",
+            "Dui"
+          ],
+          "identity": true,
+          "invariants_match": true,
+          "top_matches": true,
+          "top_right_match": true,
+          "full_match": true
+        },
+        {
+          "shift": 1,
+          "reflect": false,
+          "arr": [
+            "Xun",
+            "Kan",
+            "Gen",
+            "Kun",
+            "Zhen",
+            "Li",
+            "Dui",
+            "Qian"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 2,
+          "reflect": false,
+          "arr": [
+            "Kan",
+            "Gen",
+            "Kun",
+            "Zhen",
+            "Li",
+            "Dui",
+            "Qian",
+            "Xun"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 3,
+          "reflect": false,
+          "arr": [
+            "Gen",
+            "Kun",
+            "Zhen",
+            "Li",
+            "Dui",
+            "Qian",
+            "Xun",
+            "Kan"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 4,
+          "reflect": false,
+          "arr": [
+            "Kun",
+            "Zhen",
+            "Li",
+            "Dui",
+            "Qian",
+            "Xun",
+            "Kan",
+            "Gen"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 5,
+          "reflect": false,
+          "arr": [
+            "Zhen",
+            "Li",
+            "Dui",
+            "Qian",
+            "Xun",
+            "Kan",
+            "Gen",
+            "Kun"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 6,
+          "reflect": false,
+          "arr": [
+            "Li",
+            "Dui",
+            "Qian",
+            "Xun",
+            "Kan",
+            "Gen",
+            "Kun",
+            "Zhen"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 7,
+          "reflect": false,
+          "arr": [
+            "Dui",
+            "Qian",
+            "Xun",
+            "Kan",
+            "Gen",
+            "Kun",
+            "Zhen",
+            "Li"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 0,
+          "reflect": true,
+          "arr": [
+            "Qian",
+            "Dui",
+            "Li",
+            "Zhen",
+            "Kun",
+            "Gen",
+            "Kan",
+            "Xun"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": true,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 1,
+          "reflect": true,
+          "arr": [
+            "Xun",
+            "Qian",
+            "Dui",
+            "Li",
+            "Zhen",
+            "Kun",
+            "Gen",
+            "Kan"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 2,
+          "reflect": true,
+          "arr": [
+            "Kan",
+            "Xun",
+            "Qian",
+            "Dui",
+            "Li",
+            "Zhen",
+            "Kun",
+            "Gen"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 3,
+          "reflect": true,
+          "arr": [
+            "Gen",
+            "Kan",
+            "Xun",
+            "Qian",
+            "Dui",
+            "Li",
+            "Zhen",
+            "Kun"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 4,
+          "reflect": true,
+          "arr": [
+            "Kun",
+            "Gen",
+            "Kan",
+            "Xun",
+            "Qian",
+            "Dui",
+            "Li",
+            "Zhen"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 5,
+          "reflect": true,
+          "arr": [
+            "Zhen",
+            "Kun",
+            "Gen",
+            "Kan",
+            "Xun",
+            "Qian",
+            "Dui",
+            "Li"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 6,
+          "reflect": true,
+          "arr": [
+            "Li",
+            "Zhen",
+            "Kun",
+            "Gen",
+            "Kan",
+            "Xun",
+            "Qian",
+            "Dui"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 7,
+          "reflect": true,
+          "arr": [
+            "Dui",
+            "Li",
+            "Zhen",
+            "Kun",
+            "Gen",
+            "Kan",
+            "Xun",
+            "Qian"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        }
+      ]
+    },
+    "postnatal": {
+      "base": {
+        "adjacent_histogram": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3
+        ],
+        "opposite_complements": 1
+      },
+      "wrong_count": 15,
+      "wrong_invariants_pass": 15,
+      "wrong_top_only_rejected": 14,
+      "wrong_two_anchors_rejected": 15,
+      "wrong_full_rejected": 15,
+      "valid_accepted": 1,
+      "rows": [
+        {
+          "shift": 0,
+          "reflect": false,
+          "arr": [
+            "Li",
+            "Kun",
+            "Dui",
+            "Qian",
+            "Kan",
+            "Gen",
+            "Zhen",
+            "Xun"
+          ],
+          "identity": true,
+          "invariants_match": true,
+          "top_matches": true,
+          "top_right_match": true,
+          "full_match": true
+        },
+        {
+          "shift": 1,
+          "reflect": false,
+          "arr": [
+            "Kun",
+            "Dui",
+            "Qian",
+            "Kan",
+            "Gen",
+            "Zhen",
+            "Xun",
+            "Li"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 2,
+          "reflect": false,
+          "arr": [
+            "Dui",
+            "Qian",
+            "Kan",
+            "Gen",
+            "Zhen",
+            "Xun",
+            "Li",
+            "Kun"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 3,
+          "reflect": false,
+          "arr": [
+            "Qian",
+            "Kan",
+            "Gen",
+            "Zhen",
+            "Xun",
+            "Li",
+            "Kun",
+            "Dui"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 4,
+          "reflect": false,
+          "arr": [
+            "Kan",
+            "Gen",
+            "Zhen",
+            "Xun",
+            "Li",
+            "Kun",
+            "Dui",
+            "Qian"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 5,
+          "reflect": false,
+          "arr": [
+            "Gen",
+            "Zhen",
+            "Xun",
+            "Li",
+            "Kun",
+            "Dui",
+            "Qian",
+            "Kan"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 6,
+          "reflect": false,
+          "arr": [
+            "Zhen",
+            "Xun",
+            "Li",
+            "Kun",
+            "Dui",
+            "Qian",
+            "Kan",
+            "Gen"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 7,
+          "reflect": false,
+          "arr": [
+            "Xun",
+            "Li",
+            "Kun",
+            "Dui",
+            "Qian",
+            "Kan",
+            "Gen",
+            "Zhen"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 0,
+          "reflect": true,
+          "arr": [
+            "Li",
+            "Xun",
+            "Zhen",
+            "Gen",
+            "Kan",
+            "Qian",
+            "Dui",
+            "Kun"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": true,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 1,
+          "reflect": true,
+          "arr": [
+            "Kun",
+            "Li",
+            "Xun",
+            "Zhen",
+            "Gen",
+            "Kan",
+            "Qian",
+            "Dui"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 2,
+          "reflect": true,
+          "arr": [
+            "Dui",
+            "Kun",
+            "Li",
+            "Xun",
+            "Zhen",
+            "Gen",
+            "Kan",
+            "Qian"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 3,
+          "reflect": true,
+          "arr": [
+            "Qian",
+            "Dui",
+            "Kun",
+            "Li",
+            "Xun",
+            "Zhen",
+            "Gen",
+            "Kan"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 4,
+          "reflect": true,
+          "arr": [
+            "Kan",
+            "Qian",
+            "Dui",
+            "Kun",
+            "Li",
+            "Xun",
+            "Zhen",
+            "Gen"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 5,
+          "reflect": true,
+          "arr": [
+            "Gen",
+            "Kan",
+            "Qian",
+            "Dui",
+            "Kun",
+            "Li",
+            "Xun",
+            "Zhen"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 6,
+          "reflect": true,
+          "arr": [
+            "Zhen",
+            "Gen",
+            "Kan",
+            "Qian",
+            "Dui",
+            "Kun",
+            "Li",
+            "Xun"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        },
+        {
+          "shift": 7,
+          "reflect": true,
+          "arr": [
+            "Xun",
+            "Zhen",
+            "Gen",
+            "Kan",
+            "Qian",
+            "Dui",
+            "Kun",
+            "Li"
+          ],
+          "identity": false,
+          "invariants_match": true,
+          "top_matches": false,
+          "top_right_match": false,
+          "full_match": false
+        }
+      ]
+    }
+  },
+  "reverse_bits": [
+    {
+      "name": "Qian",
+      "reversed_bits": "111",
+      "maps_to": "Qian"
+    },
+    {
+      "name": "Zhen",
+      "reversed_bits": "001",
+      "maps_to": "Gen"
+    },
+    {
+      "name": "Kan",
+      "reversed_bits": "010",
+      "maps_to": "Kan"
+    },
+    {
+      "name": "Gen",
+      "reversed_bits": "100",
+      "maps_to": "Zhen"
+    },
+    {
+      "name": "Kun",
+      "reversed_bits": "000",
+      "maps_to": "Kun"
+    },
+    {
+      "name": "Xun",
+      "reversed_bits": "110",
+      "maps_to": "Dui"
+    },
+    {
+      "name": "Li",
+      "reversed_bits": "101",
+      "maps_to": "Li"
+    },
+    {
+      "name": "Dui",
+      "reversed_bits": "011",
+      "maps_to": "Xun"
+    }
+  ],
+  "swapped_layouts_rejected": true,
+  "independent_score": null,
+  "full_passes_completed": 2,
+  "session_complete": false,
+  "limitations": "Two anchors certify orientation only under the constrained dihedral fault model, not arbitrary permutations; full 8-position checks still required. Mathematical properties, no historical or energetic inference."
+}

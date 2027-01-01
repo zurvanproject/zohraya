@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-20",
+  "execution": "JavaScript checks actually executed in connector tool; no isolated assessor",
+  "key_basis": "fresh visual inspection of PDF pages 234–235 and extracted prose; transcription manually supplied by same assistant",
+  "precheck": {
+    "patterns": 8,
+    "prenatal": 8,
+    "postnatal": 8,
+    "squares": true,
+    "ring_number_order": "omitted; not scored as recovered",
+    "prediction": "all eight move; maybe one fixed was uncertainty, now resolved"
+  },
+  "pass_checks": [
+    {
+      "patterns": true,
+      "bit_order": true,
+      "position_order": true,
+      "prenatal": true,
+      "postnatal": true,
+      "rings": true,
+      "squares": true
+    },
+    {
+      "patterns": true,
+      "bit_order": true,
+      "position_order": true,
+      "prenatal": true,
+      "postnatal": true,
+      "rings": true,
+      "squares": true
+    }
+  ],
+  "valid_control": true,
+  "invalid_controls": [
+    {
+      "name": "swap_maps",
+      "rejected": true,
+      "failed_checks": [
+        "prenatal",
+        "postnatal"
+      ]
+    },
+    {
+      "name": "reverse_bits",
+      "rejected": true,
+      "failed_checks": [
+        "patterns"
+      ]
+    },
+    {
+      "name": "rotate_prenatal",
+      "rejected": true,
+      "failed_checks": [
+        "prenatal"
+      ]
+    },
+    {
+      "name": "duplicate_trigram",
+      "rejected": true,
+      "failed_checks": [
+        "postnatal"
+      ]
+    },
+    {
+      "name": "swap_ring_indices",
+      "rejected": true,
+      "failed_checks": [
+        "rings"
+      ]
+    },
+    {
+      "name": "replace_square_center",
+      "rejected": true,
+      "failed_checks": [
+        "squares"
+      ]
+    },
+    {
+      "name": "wrong_bit_order",
+      "rejected": true,
+      "failed_checks": [
+        "bit_order"
+      ]
+    },
+    {
+      "name": "wrong_position_order",
+      "rejected": true,
+      "failed_checks": [
+        "position_order"
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": 1,
+      "expected": true,
+      "actual": true,
+      "correct": true,
+      "basis": "computed from transcription"
+    },
+    {
+      "id": 2,
+      "expected": false,
+      "actual": false,
+      "correct": true,
+      "basis": "computed from transcription"
+    },
+    {
+      "id": 3,
+      "expected": false,
+      "actual": false,
+      "correct": true,
+      "basis": "computed from transcription"
+    },
+    {
+      "id": 4,
+      "expected": true,
+      "actual": true,
+      "correct": true,
+      "basis": "computed from transcription"
+    },
+    {
+      "id": 5,
+      "expected": true,
+      "actual": true,
+      "correct": true,
+      "basis": "computed from transcription"
+    },
+    {
+      "id": 6,
+      "expected": false,
+      "actual": false,
+      "correct": true,
+      "basis": "computed from transcription"
+    },
+    {
+      "id": 7,
+      "expected": true,
+      "actual": true,
+      "correct": true,
+      "basis": "computed from transcription"
+    },
+    {
+      "id": 8,
+      "expected": false,
+      "actual": false,
+      "correct": true,
+      "basis": "manual source/scope review"
+    },
+    {
+      "id": 9,
+      "expected": false,
+      "actual": false,
+      "correct": true,
+      "basis": "manual source/scope review"
+    },
+    {
+      "id": 10,
+      "expected": true,
+      "actual": true,
+      "correct": true,
+      "basis": "manual source/scope review"
+    },
+    {
+      "id": 11,
+      "expected": true,
+      "actual": true,
+      "correct": true,
+      "basis": "computed from transcription"
+    },
+    {
+      "id": 12,
+      "expected": false,
+      "actual": false,
+      "correct": true,
+      "basis": "manual source/scope review"
+    }
+  ],
+  "trap_score": 12,
+  "balanced": true,
+  "transfer": {
+    "old_position_to_new_position_zero_based": [
+      3,
+      7,
+      4,
+      5,
+      1,
+      6,
+      0,
+      2
+    ],
+    "cycles_zero_based": [
+      [
+        0,
+        3,
+        5,
+        6
+      ],
+      [
+        1,
+        7,
+        2,
+        4
+      ]
+    ],
+    "cycles_page_labels": [
+      [
+        "top",
+        "lower_right",
+        "lower_left",
+        "left"
+      ],
+      [
+        "upper_right",
+        "upper_left",
+        "right",
+        "bottom"
+      ]
+    ],
+    "returnCounts": [
+      {
+        "applications": 1,
+        "fixed": 0
+      },
+      {
+        "applications": 2,
+        "fixed": 0
+      },
+      {
+        "applications": 3,
+        "fixed": 0
+      },
+      {
+        "applications": 4,
+        "fixed": 8
+      }
+    ],
+    "ring_index_fixed": [
+      "Kun"
+    ],
+    "page_position_fixed": []
+  },
+  "independent_score": null,
+  "full_passes_completed": 2,
+  "session_complete_under_three_pass_rule": false
+}

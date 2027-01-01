@@ -1,0 +1,4233 @@
+{
+  "schema": "bagua-r13-audit-v1",
+  "date": "2026-12-29",
+  "preaudit_commit": "c699dfe290178edcfdfc1d62bbf1e714272d7618",
+  "passes12_commit": "4c6640c3b41a12e290d1ef5fbf4d02673940f386",
+  "checker": "JavaScript executed in this session; Python R01 checker read, not executed",
+  "baseline": {
+    "patterns": 8,
+    "earlier": 8,
+    "later": 8,
+    "earlier_ring": 0,
+    "later_ring": 0,
+    "earlier_square": 9,
+    "later_square": 9,
+    "ring_omissions": 16,
+    "geographic_assumption": "unverified, withdrawn, not scored"
+  },
+  "passes12": [
+    {
+      "patterns": 8,
+      "earlier": 8,
+      "later": 8,
+      "earlier_ring": 8,
+      "later_ring": 8,
+      "earlier_square": 9,
+      "later_square": 9
+    },
+    {
+      "patterns": 8,
+      "earlier": 8,
+      "later": 8,
+      "earlier_ring": 8,
+      "later_ring": 8,
+      "earlier_square": 9,
+      "later_square": 9
+    }
+  ],
+  "source_match_R01_R12": {
+    "earlier": true,
+    "later": true
+  },
+  "traps": [
+    {
+      "id": 1,
+      "claim": "Earlier upper_right is Xun",
+      "answer": true,
+      "reason": "Earlier page anchor",
+      "key": true,
+      "correct": true
+    },
+    {
+      "id": 2,
+      "claim": "Later upper_right is Xun",
+      "answer": false,
+      "reason": "Later upper_right Kun",
+      "key": false,
+      "correct": true
+    },
+    {
+      "id": 3,
+      "claim": "Bottom-to-top Zhen is 100",
+      "answer": true,
+      "reason": "Yang only at bottom",
+      "key": true,
+      "correct": true
+    },
+    {
+      "id": 4,
+      "claim": "Bottom-to-top Gen is 100",
+      "answer": false,
+      "reason": "Gen 001",
+      "key": false,
+      "correct": true
+    },
+    {
+      "id": 5,
+      "claim": "Earlier ring index 1 is upper_right",
+      "answer": true,
+      "reason": "Xun anchor",
+      "key": true,
+      "correct": true
+    },
+    {
+      "id": 6,
+      "claim": "Later ring index 1 is upper_right",
+      "answer": false,
+      "reason": "Zhen left",
+      "key": false,
+      "correct": true
+    },
+    {
+      "id": 7,
+      "claim": "The two ring maps differ at every page position",
+      "answer": true,
+      "reason": "No shared same-position symbol",
+      "key": true,
+      "correct": true
+    },
+    {
+      "id": 8,
+      "claim": "The printed page top by itself proves geographic north",
+      "answer": false,
+      "reason": "Page not geography",
+      "key": false,
+      "correct": true
+    },
+    {
+      "id": 9,
+      "claim": "The two numeric squares sum cellwise to 11",
+      "answer": true,
+      "reason": "Corresponding labels complementary",
+      "key": true,
+      "correct": true
+    },
+    {
+      "id": 10,
+      "claim": "Later ring top label equals later square top-middle label",
+      "answer": false,
+      "reason": "3 vs 9",
+      "key": false,
+      "correct": true
+    },
+    {
+      "id": 11,
+      "claim": "Both ring number sequences increase clockwise with wrap",
+      "answer": true,
+      "reason": "Successor modulo 8",
+      "key": true,
+      "correct": true
+    },
+    {
+      "id": 12,
+      "claim": "Three same-context passes establish independent mastery",
+      "answer": false,
+      "reason": "No isolation, delayed recall or independent assessor",
+      "key": false,
+      "correct": true
+    }
+  ],
+  "trap_summary": {
+    "correct": 12,
+    "true": 6,
+    "false": 6,
+    "independent_score": null
+  },
+  "negative_controls": {
+    "swapped_earlier_rejected": true,
+    "swapped_later_rejected": true,
+    "reversed_Zhen_rejected": true,
+    "geography_inference_rejected": true
+  },
+  "supplement": {
+    "method": "For each ring replace any subset of its eight page-position numbers with the square-perimeter label at that position. Deduplicate identical outputs; evaluate exact vs range-only vs permutation. Synthetic fault model only.",
+    "earlier": {
+      "ring": [
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "square_perimeter": [
+        2,
+        9,
+        4,
+        5,
+        10,
+        3,
+        8,
+        7
+      ],
+      "masks": 256,
+      "distinct_vectors": 128,
+      "changed_vectors": 127,
+      "wrong_masks": 254,
+      "range_missed": 31,
+      "permutation_missed": 1,
+      "exact_missed": 0,
+      "wrong_permutation_survivors": [
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            5,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            40,
+            168
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": true,
+          "exact": false
+        }
+      ],
+      "records": [
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            0,
+            128
+          ],
+          "changed": false,
+          "range": true,
+          "permutation": true,
+          "exact": true
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            1,
+            129
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            2,
+            130
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            3,
+            131
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            4,
+            132
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            5,
+            133
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            6,
+            134
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            7,
+            135
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            5,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            8,
+            136
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            5,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            9,
+            137
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            5,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            10,
+            138
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            5,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            11,
+            139
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            5,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            12,
+            140
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            5,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            13,
+            141
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            5,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            14,
+            142
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            5,
+            4,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            15,
+            143
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            3,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            16,
+            144
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            3,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            17,
+            145
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            3,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            18,
+            146
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            3,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            19,
+            147
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            3,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            20,
+            148
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            3,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            21,
+            149
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            3,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            22,
+            150
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            3,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            23,
+            151
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            5,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            24,
+            152
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            5,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            25,
+            153
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            5,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            26,
+            154
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            5,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            27,
+            155
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            5,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            28,
+            156
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            5,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            29,
+            157
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            5,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            30,
+            158
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            5,
+            10,
+            5,
+            6,
+            7
+          ],
+          "masks": [
+            31,
+            159
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            3,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            32,
+            160
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            3,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            33,
+            161
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            3,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            34,
+            162
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            3,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            35,
+            163
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            3,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            36,
+            164
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            3,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            37,
+            165
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            3,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            38,
+            166
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            3,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            39,
+            167
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            5,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            40,
+            168
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": true,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            5,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            41,
+            169
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            5,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            42,
+            170
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            5,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            43,
+            171
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            5,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            44,
+            172
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            5,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            45,
+            173
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            5,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            46,
+            174
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            5,
+            4,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            47,
+            175
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            3,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            48,
+            176
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            3,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            49,
+            177
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            3,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            50,
+            178
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            3,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            51,
+            179
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            3,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            52,
+            180
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            3,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            53,
+            181
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            3,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            54,
+            182
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            3,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            55,
+            183
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            5,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            56,
+            184
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            5,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            57,
+            185
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            5,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            58,
+            186
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            5,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            59,
+            187
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            5,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            60,
+            188
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            5,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            61,
+            189
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            5,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            62,
+            190
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            5,
+            10,
+            3,
+            6,
+            7
+          ],
+          "masks": [
+            63,
+            191
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            3,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            64,
+            192
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            3,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            65,
+            193
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            3,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            66,
+            194
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            3,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            67,
+            195
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            3,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            68,
+            196
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            3,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            69,
+            197
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            3,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            70,
+            198
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            3,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            71,
+            199
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            5,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            72,
+            200
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            5,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            73,
+            201
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            5,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            74,
+            202
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            5,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            75,
+            203
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            5,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            76,
+            204
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            5,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            77,
+            205
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            5,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            78,
+            206
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            5,
+            4,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            79,
+            207
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            3,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            80,
+            208
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            3,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            81,
+            209
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            3,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            82,
+            210
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            3,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            83,
+            211
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            3,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            84,
+            212
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            3,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            85,
+            213
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            3,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            86,
+            214
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            3,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            87,
+            215
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            5,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            88,
+            216
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            5,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            89,
+            217
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            5,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            90,
+            218
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            5,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            91,
+            219
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            5,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            92,
+            220
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            5,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            93,
+            221
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            5,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            94,
+            222
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            5,
+            10,
+            5,
+            8,
+            7
+          ],
+          "masks": [
+            95,
+            223
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            3,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            96,
+            224
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            3,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            97,
+            225
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            3,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            98,
+            226
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            3,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            99,
+            227
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            3,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            100,
+            228
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            3,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            101,
+            229
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            3,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            102,
+            230
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            3,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            103,
+            231
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            5,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            104,
+            232
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            5,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            105,
+            233
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            5,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            106,
+            234
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            5,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            107,
+            235
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            5,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            108,
+            236
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            5,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            109,
+            237
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            5,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            110,
+            238
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            5,
+            4,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            111,
+            239
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            3,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            112,
+            240
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            3,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            113,
+            241
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            3,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            114,
+            242
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            3,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            115,
+            243
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            3,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            116,
+            244
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            3,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            117,
+            245
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            3,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            118,
+            246
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            3,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            119,
+            247
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            2,
+            5,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            120,
+            248
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            2,
+            5,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            121,
+            249
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            2,
+            5,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            122,
+            250
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            2,
+            5,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            123,
+            251
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            1,
+            4,
+            5,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            124,
+            252
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            1,
+            4,
+            5,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            125,
+            253
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            8,
+            9,
+            4,
+            5,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            126,
+            254
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            2,
+            9,
+            4,
+            5,
+            10,
+            3,
+            8,
+            7
+          ],
+          "masks": [
+            127,
+            255
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        }
+      ]
+    },
+    "later": {
+      "ring": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "square_perimeter": [
+        9,
+        2,
+        7,
+        6,
+        1,
+        8,
+        3,
+        4
+      ],
+      "masks": 256,
+      "distinct_vectors": 64,
+      "changed_vectors": 63,
+      "wrong_masks": 252,
+      "range_missed": 31,
+      "permutation_missed": 1,
+      "exact_missed": 0,
+      "wrong_permutation_survivors": [
+        {
+          "vector": [
+            3,
+            2,
+            5,
+            6,
+            7,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            130,
+            138,
+            162,
+            170
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": true,
+          "exact": false
+        }
+      ],
+      "records": [
+        {
+          "vector": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            0,
+            8,
+            32,
+            40
+          ],
+          "changed": false,
+          "range": true,
+          "permutation": true,
+          "exact": true
+        },
+        {
+          "vector": [
+            9,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            1,
+            9,
+            33,
+            41
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            2,
+            10,
+            34,
+            42
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            5,
+            6,
+            7,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            3,
+            11,
+            35,
+            43
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            7,
+            6,
+            7,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            4,
+            12,
+            36,
+            44
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            7,
+            6,
+            7,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            5,
+            13,
+            37,
+            45
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            7,
+            6,
+            7,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            6,
+            14,
+            38,
+            46
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            7,
+            6,
+            7,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            7,
+            15,
+            39,
+            47
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            5,
+            6,
+            1,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            16,
+            24,
+            48,
+            56
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            5,
+            6,
+            1,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            17,
+            25,
+            49,
+            57
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            5,
+            6,
+            1,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            18,
+            26,
+            50,
+            58
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            5,
+            6,
+            1,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            19,
+            27,
+            51,
+            59
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            7,
+            6,
+            1,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            20,
+            28,
+            52,
+            60
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            7,
+            6,
+            1,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            21,
+            29,
+            53,
+            61
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            7,
+            6,
+            1,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            22,
+            30,
+            54,
+            62
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            7,
+            6,
+            1,
+            8,
+            1,
+            2
+          ],
+          "masks": [
+            23,
+            31,
+            55,
+            63
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            64,
+            72,
+            96,
+            104
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            5,
+            6,
+            7,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            65,
+            73,
+            97,
+            105
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            5,
+            6,
+            7,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            66,
+            74,
+            98,
+            106
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            5,
+            6,
+            7,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            67,
+            75,
+            99,
+            107
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            7,
+            6,
+            7,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            68,
+            76,
+            100,
+            108
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            7,
+            6,
+            7,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            69,
+            77,
+            101,
+            109
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            7,
+            6,
+            7,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            70,
+            78,
+            102,
+            110
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            7,
+            6,
+            7,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            71,
+            79,
+            103,
+            111
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            5,
+            6,
+            1,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            80,
+            88,
+            112,
+            120
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            5,
+            6,
+            1,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            81,
+            89,
+            113,
+            121
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            5,
+            6,
+            1,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            82,
+            90,
+            114,
+            122
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            5,
+            6,
+            1,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            83,
+            91,
+            115,
+            123
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            7,
+            6,
+            1,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            84,
+            92,
+            116,
+            124
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            7,
+            6,
+            1,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            85,
+            93,
+            117,
+            125
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            7,
+            6,
+            1,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            86,
+            94,
+            118,
+            126
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            7,
+            6,
+            1,
+            8,
+            3,
+            2
+          ],
+          "masks": [
+            87,
+            95,
+            119,
+            127
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            128,
+            136,
+            160,
+            168
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            5,
+            6,
+            7,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            129,
+            137,
+            161,
+            169
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            5,
+            6,
+            7,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            130,
+            138,
+            162,
+            170
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": true,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            5,
+            6,
+            7,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            131,
+            139,
+            163,
+            171
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            7,
+            6,
+            7,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            132,
+            140,
+            164,
+            172
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            7,
+            6,
+            7,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            133,
+            141,
+            165,
+            173
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            7,
+            6,
+            7,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            134,
+            142,
+            166,
+            174
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            7,
+            6,
+            7,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            135,
+            143,
+            167,
+            175
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            5,
+            6,
+            1,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            144,
+            152,
+            176,
+            184
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            5,
+            6,
+            1,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            145,
+            153,
+            177,
+            185
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            5,
+            6,
+            1,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            146,
+            154,
+            178,
+            186
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            5,
+            6,
+            1,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            147,
+            155,
+            179,
+            187
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            7,
+            6,
+            1,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            148,
+            156,
+            180,
+            188
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            7,
+            6,
+            1,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            149,
+            157,
+            181,
+            189
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            7,
+            6,
+            1,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            150,
+            158,
+            182,
+            190
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            7,
+            6,
+            1,
+            8,
+            1,
+            4
+          ],
+          "masks": [
+            151,
+            159,
+            183,
+            191
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            192,
+            200,
+            224,
+            232
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            5,
+            6,
+            7,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            193,
+            201,
+            225,
+            233
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            5,
+            6,
+            7,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            194,
+            202,
+            226,
+            234
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            5,
+            6,
+            7,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            195,
+            203,
+            227,
+            235
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            7,
+            6,
+            7,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            196,
+            204,
+            228,
+            236
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            7,
+            6,
+            7,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            197,
+            205,
+            229,
+            237
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            7,
+            6,
+            7,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            198,
+            206,
+            230,
+            238
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            7,
+            6,
+            7,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            199,
+            207,
+            231,
+            239
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            5,
+            6,
+            1,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            208,
+            216,
+            240,
+            248
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            5,
+            6,
+            1,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            209,
+            217,
+            241,
+            249
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            5,
+            6,
+            1,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            210,
+            218,
+            242,
+            250
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            5,
+            6,
+            1,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            211,
+            219,
+            243,
+            251
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            4,
+            7,
+            6,
+            1,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            212,
+            220,
+            244,
+            252
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            4,
+            7,
+            6,
+            1,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            213,
+            221,
+            245,
+            253
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            3,
+            2,
+            7,
+            6,
+            1,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            214,
+            222,
+            246,
+            254
+          ],
+          "changed": true,
+          "range": true,
+          "permutation": false,
+          "exact": false
+        },
+        {
+          "vector": [
+            9,
+            2,
+            7,
+            6,
+            1,
+            8,
+            3,
+            4
+          ],
+          "masks": [
+            215,
+            223,
+            247,
+            255
+          ],
+          "changed": true,
+          "range": false,
+          "permutation": false,
+          "exact": false
+        }
+      ]
+    }
+  },
+  "independent_score": null,
+  "mastery_credit": false
+}

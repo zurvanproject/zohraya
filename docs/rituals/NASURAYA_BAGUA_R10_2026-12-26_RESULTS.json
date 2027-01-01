@@ -1,0 +1,324 @@
+{
+  "session": "R10",
+  "preaudit_commit": "60e3c71a4235765997f2ddd543863baa5d3a2830",
+  "source": "R01 checked transcription and R09 numeric transcription",
+  "page_order": [
+    "top",
+    "upper_right",
+    "right",
+    "lower_right",
+    "bottom",
+    "lower_left",
+    "left",
+    "upper_left"
+  ],
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "guided_R01_R09",
+      "patterns": {
+        "Qian": "111",
+        "Zhen": "100",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000",
+        "Xun": "011",
+        "Li": "101",
+        "Dui": "110"
+      },
+      "earlier": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "later": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "earlier_ring": [
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "later_ring": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "boundary": "bottom to top; page positions are not compass bearings; historical above/below altar, no enacted rite"
+    },
+    {
+      "pass": 2,
+      "mode": "same_context_reconstruction_no_fresh_lookup",
+      "patterns": {
+        "Kun": "000",
+        "Gen": "001",
+        "Kan": "010",
+        "Xun": "011",
+        "Zhen": "100",
+        "Li": "101",
+        "Dui": "110",
+        "Qian": "111"
+      },
+      "earlier": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "later": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "earlier_ring": [
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "later_ring": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "boundary": "solid 1 broken 0 bottom-first; Xun at upper right and Zhen at left start the respective clockwise numbers; no geographic conversion; above/below altar only source description"
+    },
+    {
+      "pass": 3,
+      "mode": "post_feedback_source_exposed",
+      "patterns": {
+        "Qian": "111",
+        "Dui": "110",
+        "Li": "101",
+        "Zhen": "100",
+        "Xun": "011",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000"
+      },
+      "earlier": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "later": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "earlier_ring": [
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "later_ring": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "boundary": "Bottom to top. Reversing Zhen/Gen and Dui/Xun in pairs can hide errors from uniqueness-only tests. Earlier starts at upper-right Xun, later at left Zhen; both clockwise on page. Ring indices are not square labels. Page top is not compass north. Above/below altar is a source description only."
+    }
+  ],
+  "source_exposed": true,
+  "context_assisted": true,
+  "independent_score": null,
+  "full_passes_completed": 3,
+  "session_complete_under_three_pass_rule": true,
+  "audit_commit": "fd259c997ddda2407f32e0edbb5cc150c8031bf5",
+  "passes12_commit": "f685969cea5fab0ec0f18e1fc875708c8b02b56f",
+  "pass3_checks": {
+    "patterns": true,
+    "earlier": true,
+    "later": true,
+    "earlier_ring": true,
+    "later_ring": true,
+    "earlier_square": true,
+    "later_square": true
+  },
+  "precheck": {
+    "patterns": 8,
+    "earlier": 8,
+    "later": 8,
+    "earlier_ring": 0,
+    "later_ring": 2,
+    "earlier_square": 9,
+    "later_square": 9
+  },
+  "traps_correct": 12,
+  "traps_balanced": true,
+  "independent_assessor": false,
+  "independent_delayed_recall": false,
+  "mastered": false,
+  "wuji_mastered": false,
+  "four_guardians_mastered": false,
+  "original_pdf_visual_rechecked": false,
+  "original_pdf_sha256_recomputed": false,
+  "periodic_review": "not repeated today; last review R09 on Dec 24",
+  "reward_experiment": false,
+  "embodied": false,
+  "model_weights_changed": false,
+  "next_ritual_allowed": false,
+  "scope": "research branch only"
+}

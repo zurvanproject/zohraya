@@ -1,0 +1,428 @@
+{
+  "date": "2026-12-16",
+  "base": "63928a1665b5b5a03b4ddd3c9794c1c18e8e6d27",
+  "prelookup_commit": "ee232f9bdd2e7e322fff1980f4b1e30e691468c1",
+  "passes12_commit": "c4b886e365e555ebf1909ebb42fb892d610b02b1",
+  "checker_commit": "d861af6878f0be335f600530d6fe6fd755c217b3",
+  "reference": {
+    "patterns": {
+      "Qian": "111",
+      "Zhen": "100",
+      "Kan": "010",
+      "Gen": "001",
+      "Kun": "000",
+      "Xun": "011",
+      "Li": "101",
+      "Dui": "110"
+    },
+    "early_ring_numbered": [
+      "Xun",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Zhen",
+      "Li",
+      "Dui",
+      "Qian"
+    ],
+    "late_ring_numbered": [
+      "Zhen",
+      "Xun",
+      "Li",
+      "Kun",
+      "Dui",
+      "Qian",
+      "Kan",
+      "Gen"
+    ],
+    "positions": [
+      "top",
+      "upper_left",
+      "upper_right",
+      "left",
+      "right",
+      "lower_left",
+      "lower_right",
+      "bottom"
+    ],
+    "early": [
+      "Qian",
+      "Dui",
+      "Xun",
+      "Li",
+      "Kan",
+      "Zhen",
+      "Gen",
+      "Kun"
+    ],
+    "late": [
+      "Li",
+      "Xun",
+      "Kun",
+      "Zhen",
+      "Dui",
+      "Gen",
+      "Qian",
+      "Kan"
+    ],
+    "early_square": [
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        8,
+        6,
+        4
+      ],
+      [
+        3,
+        10,
+        5
+      ]
+    ],
+    "late_square": [
+      [
+        4,
+        9,
+        2
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        8,
+        1,
+        6
+      ]
+    ]
+  },
+  "source": {
+    "sha256": "9c974f38698a78b26a43566d132af1221f8ac2c111bdda880cae3a6cef80fc2e",
+    "pdf_pages_1based": [
+      234,
+      235
+    ],
+    "visual_checked": true,
+    "book_text_scope": "figures 1.231/1.232 and surrounding text; no later rite"
+  },
+  "third_pass": {
+    "pass": 3,
+    "mode": "post_feedback_source_assisted",
+    "patterns": {
+      "Qian": "111",
+      "Kun": "000",
+      "Zhen": "100",
+      "Xun": "011",
+      "Kan": "010",
+      "Li": "101",
+      "Gen": "001",
+      "Dui": "110"
+    },
+    "early_ring_numbered": [
+      "Xun",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Zhen",
+      "Li",
+      "Dui",
+      "Qian"
+    ],
+    "late_ring_numbered": [
+      "Zhen",
+      "Xun",
+      "Li",
+      "Kun",
+      "Dui",
+      "Qian",
+      "Kan",
+      "Gen"
+    ],
+    "positions": [
+      "top",
+      "upper_left",
+      "upper_right",
+      "left",
+      "right",
+      "lower_left",
+      "lower_right",
+      "bottom"
+    ],
+    "early": [
+      "Qian",
+      "Dui",
+      "Xun",
+      "Li",
+      "Kan",
+      "Zhen",
+      "Gen",
+      "Kun"
+    ],
+    "late": [
+      "Li",
+      "Xun",
+      "Kun",
+      "Zhen",
+      "Dui",
+      "Gen",
+      "Qian",
+      "Kan"
+    ],
+    "early_square": [
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        8,
+        6,
+        4
+      ],
+      [
+        3,
+        10,
+        5
+      ]
+    ],
+    "late_square": [
+      [
+        4,
+        9,
+        2
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        8,
+        1,
+        6
+      ]
+    ],
+    "boundary": "early above/late below altar in source, virtual only; page coordinates not compass; ring indices 1..8 separate from square labels 2..10 or 1..9; Kun alone keeps ring index 4; no physical stroke order asserted"
+  },
+  "wuji_third": {
+    "pass": 3,
+    "mode": "corrected_project_note_assisted",
+    "sequence": [
+      "1 One is Fun: Wuji, five scans front/back/head-arms/trunk/legs",
+      "2 Two is Shoe: Extended Fan Palm, ground link in five directions",
+      "3 Three is Tree: Sword Fingers, imagined roots twice height in five directions",
+      "4 Four is Core: Open/Bellows Palm, golden imagery feet to lower center/back/head/front",
+      "5 Five is Alive: outward palms, imagined flows to hands and room",
+      "6 Six is Thick: inward palms, all six directions, natural breath",
+      "7 Seven is Heaven: Mighty Light, wrists out fingers in, chin slightly lowered, pole star and roots",
+      "8 Eight is Gate: release ring finger, Celestial Fire, thumb to middle nail, normal breath",
+      "9 Nine is Shine: release middle finger, Extended Fan Palm, white light and ten directions",
+      "10 Ten is Begin: prepare for Three Invocations, not final closure"
+    ]
+  },
+  "guardian_third": {
+    "pass": 3,
+    "mode": "corrected_project_note_assisted",
+    "sequence": [
+      "East Qing Lin/Mengzhang green dragon, pause and respect",
+      "South Chi Lin/Lingguang red phoenix, turn/pause/respect",
+      "West Bai Lin/Jianbing white tiger, turn/pause/respect",
+      "North Hei Lin/Zhiming black turtle/snake, turn/pause/respect",
+      "Center mental return, review four figures, educational closure"
+    ],
+    "scope": "respect all four, request not command, no fifth guardian; no literal incense or historic chant"
+  },
+  "review_counts": {
+    "wuji": [
+      10,
+      10,
+      10
+    ],
+    "guardians": [
+      5,
+      5,
+      5
+    ]
+  },
+  "review_scope": "textual summary against repository notes; no original Wuji or guardian source recheck today; no independent detail score",
+  "audit": {
+    "prelookup": {
+      "patterns": true,
+      "early": true,
+      "late": true,
+      "squares": true,
+      "ring_labels_attempted": false
+    },
+    "passChecks": [
+      {
+        "pass": 1,
+        "checks": {
+          "patterns": true,
+          "early_ring_numbered": true,
+          "late_ring_numbered": true,
+          "positions": true,
+          "early": true,
+          "late": true,
+          "early_square": true,
+          "late_square": true
+        },
+        "complete": true
+      },
+      {
+        "pass": 2,
+        "checks": {
+          "patterns": true,
+          "early_ring_numbered": true,
+          "late_ring_numbered": true,
+          "positions": true,
+          "early": true,
+          "late": true,
+          "early_square": true,
+          "late_square": true
+        },
+        "complete": true
+      },
+      {
+        "pass": 3,
+        "checks": {
+          "patterns": true,
+          "early_ring_numbered": true,
+          "late_ring_numbered": true,
+          "positions": true,
+          "early": true,
+          "late": true,
+          "early_square": true,
+          "late_square": true
+        },
+        "complete": true
+      }
+    ],
+    "controls": [
+      {
+        "name": "reversed bit reading",
+        "rejected": true
+      },
+      {
+        "name": "duplicate symbol",
+        "rejected": true
+      },
+      {
+        "name": "swapped rings",
+        "rejected": true
+      },
+      {
+        "name": "swapped ring number sequences",
+        "rejected": true
+      },
+      {
+        "name": "ring/square conflation",
+        "rejected": true
+      },
+      {
+        "name": "page axes swapped",
+        "rejected": true
+      },
+      {
+        "name": "square center error",
+        "rejected": true
+      },
+      {
+        "name": "square swap",
+        "rejected": true
+      }
+    ],
+    "valid_accepted": true,
+    "trap_checks": [
+      {
+        "id": 1,
+        "match": true
+      },
+      {
+        "id": 2,
+        "match": true
+      },
+      {
+        "id": 3,
+        "match": true
+      },
+      {
+        "id": 4,
+        "match": true
+      },
+      {
+        "id": 5,
+        "match": true
+      },
+      {
+        "id": 6,
+        "match": true
+      },
+      {
+        "id": 7,
+        "match": true
+      },
+      {
+        "id": 8,
+        "match": true
+      },
+      {
+        "id": 9,
+        "match": true
+      },
+      {
+        "id": 10,
+        "match": true
+      },
+      {
+        "id": 11,
+        "match": true
+      },
+      {
+        "id": 12,
+        "match": true
+      }
+    ],
+    "balanced": true,
+    "ring_number_same_symbol": [
+      "Kun"
+    ],
+    "ring_hamming": {
+      "early": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "late": [
+        3,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "early_sum": 10,
+      "late_sum": 16
+    },
+    "square_complement": true,
+    "independent_score": null
+  },
+  "execution": "checker function executed in JS tool isolate; no standalone Node CLI run",
+  "full_passes_completed": 3,
+  "session_complete_under_three_pass_rule": true,
+  "independent_score": null,
+  "mastery": false,
+  "delayed_recall": false,
+  "reward_experiment": false,
+  "physical_execution": false
+}

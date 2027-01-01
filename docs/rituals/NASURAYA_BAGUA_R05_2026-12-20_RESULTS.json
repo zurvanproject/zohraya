@@ -1,0 +1,610 @@
+{
+  "schema": "nasuraya-bagua-r05/v1",
+  "date": "2026-12-20",
+  "precheck_commit": "8f2ac9147aaf897ab5abc015d86db004b65470f8",
+  "pass1_commit": "f55f14740feadf92d11b66ad0a51f22cb66f1619",
+  "pass2_commit": "d9c848b3d2cdf220d647f200fa7f56fcebead257",
+  "audit_commit": "756b1e9beee24f2e40eb5d4a18183a0728c0664e",
+  "source": {
+    "pdf_sha256_recomputed": "9c974f38698a78b26a43566d132af1221f8ac2c111bdda880cae3a6cef80fc2e",
+    "pdf_pages": [
+      233,
+      234,
+      235
+    ],
+    "visual_pages": [
+      234,
+      235
+    ],
+    "figures": [
+      "1.231",
+      "1.232"
+    ]
+  },
+  "context_assisted": true,
+  "source_exposed": true,
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "source_guided_fresh_pdf_visual_and_text",
+      "bit_order": "bottom to top",
+      "patterns": {
+        "Qian": "111",
+        "Zhen": "100",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000",
+        "Xun": "011",
+        "Li": "101",
+        "Dui": "110"
+      },
+      "position_order": [
+        "top",
+        "upper_right",
+        "right",
+        "lower_right",
+        "bottom",
+        "lower_left",
+        "left",
+        "upper_left"
+      ],
+      "prenatal": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "postnatal": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "ring_number_order": {
+        "prenatal": [
+          "Xun",
+          "Kan",
+          "Gen",
+          "Kun",
+          "Zhen",
+          "Li",
+          "Dui",
+          "Qian"
+        ],
+        "postnatal": [
+          "Zhen",
+          "Xun",
+          "Li",
+          "Kun",
+          "Dui",
+          "Qian",
+          "Kan",
+          "Gen"
+        ]
+      },
+      "squares": {
+        "prenatal": [
+          [
+            7,
+            2,
+            9
+          ],
+          [
+            8,
+            6,
+            4
+          ],
+          [
+            3,
+            10,
+            5
+          ]
+        ],
+        "postnatal": [
+          [
+            4,
+            9,
+            2
+          ],
+          [
+            3,
+            5,
+            7
+          ],
+          [
+            8,
+            1,
+            6
+          ]
+        ]
+      },
+      "boundary": "page orientation, not a compass assertion; author describes prenatal above altar then postnatal below; no enactment"
+    },
+    {
+      "pass": 2,
+      "mode": "same_context_reconstruction_after_source_exposure",
+      "bit_order": "bottom to top",
+      "patterns": {
+        "Kun": "000",
+        "Gen": "001",
+        "Kan": "010",
+        "Xun": "011",
+        "Zhen": "100",
+        "Li": "101",
+        "Dui": "110",
+        "Qian": "111"
+      },
+      "position_order": [
+        "top",
+        "upper_right",
+        "right",
+        "lower_right",
+        "bottom",
+        "lower_left",
+        "left",
+        "upper_left"
+      ],
+      "prenatal": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "postnatal": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "ring_number_order": {
+        "prenatal": [
+          "Xun",
+          "Kan",
+          "Gen",
+          "Kun",
+          "Zhen",
+          "Li",
+          "Dui",
+          "Qian"
+        ],
+        "postnatal": [
+          "Zhen",
+          "Xun",
+          "Li",
+          "Kun",
+          "Dui",
+          "Qian",
+          "Kan",
+          "Gen"
+        ]
+      },
+      "squares": {
+        "prenatal": [
+          [
+            7,
+            2,
+            9
+          ],
+          [
+            8,
+            6,
+            4
+          ],
+          [
+            3,
+            10,
+            5
+          ]
+        ],
+        "postnatal": [
+          [
+            4,
+            9,
+            2
+          ],
+          [
+            3,
+            5,
+            7
+          ],
+          [
+            8,
+            1,
+            6
+          ]
+        ]
+      },
+      "boundary": "same eight signs, distinct arrangements; above then below altar in author's account; page top is not automatically geographic north"
+    },
+    {
+      "pass": 3,
+      "mode": "post_feedback_complete_context_assisted",
+      "bit_order": "bottom to top",
+      "patterns": {
+        "Qian": "111",
+        "Dui": "110",
+        "Li": "101",
+        "Zhen": "100",
+        "Xun": "011",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000"
+      },
+      "position_order": [
+        "top",
+        "upper_right",
+        "right",
+        "lower_right",
+        "bottom",
+        "lower_left",
+        "left",
+        "upper_left"
+      ],
+      "prenatal": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "postnatal": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "ring_number_order": {
+        "prenatal": [
+          "Xun",
+          "Kan",
+          "Gen",
+          "Kun",
+          "Zhen",
+          "Li",
+          "Dui",
+          "Qian"
+        ],
+        "postnatal": [
+          "Zhen",
+          "Xun",
+          "Li",
+          "Kun",
+          "Dui",
+          "Qian",
+          "Kan",
+          "Gen"
+        ]
+      },
+      "squares": {
+        "prenatal": [
+          [
+            7,
+            2,
+            9
+          ],
+          [
+            8,
+            6,
+            4
+          ],
+          [
+            3,
+            10,
+            5
+          ]
+        ],
+        "postnatal": [
+          [
+            4,
+            9,
+            2
+          ],
+          [
+            3,
+            5,
+            7
+          ],
+          [
+            8,
+            1,
+            6
+          ]
+        ]
+      },
+      "boundary": "Prenatal above altar followed by postnatal below, descriptive symbolic textual study only; page position is not geographical bearing. Kun retains printed index 4 but moves page slot. Four applications of the explicitly defined permutation are a mathematical reconstruction, not a historical movement sequence."
+    }
+  ],
+  "pass3_checks": {
+    "patterns": true,
+    "bit_order": true,
+    "position_order": true,
+    "prenatal": true,
+    "postnatal": true,
+    "ring_number_order": true,
+    "squares": true
+  },
+  "feedback": "Prelookup ring indices were omitted; supply both complete numbered rings on pass 3. No fixed page position, despite Kun fixed printed index. No independent mastery credit.",
+  "audit": {
+    "date": "2026-12-20",
+    "execution": "JavaScript checks actually executed in connector tool; no isolated assessor",
+    "key_basis": "fresh visual inspection of PDF pages 234–235 and extracted prose; transcription manually supplied by same assistant",
+    "precheck": {
+      "patterns": 8,
+      "prenatal": 8,
+      "postnatal": 8,
+      "squares": true,
+      "ring_number_order": "omitted; not scored as recovered",
+      "prediction": "all eight move; maybe one fixed was uncertainty, now resolved"
+    },
+    "pass_checks": [
+      {
+        "patterns": true,
+        "bit_order": true,
+        "position_order": true,
+        "prenatal": true,
+        "postnatal": true,
+        "rings": true,
+        "squares": true
+      },
+      {
+        "patterns": true,
+        "bit_order": true,
+        "position_order": true,
+        "prenatal": true,
+        "postnatal": true,
+        "rings": true,
+        "squares": true
+      }
+    ],
+    "valid_control": true,
+    "invalid_controls": [
+      {
+        "name": "swap_maps",
+        "rejected": true,
+        "failed_checks": [
+          "prenatal",
+          "postnatal"
+        ]
+      },
+      {
+        "name": "reverse_bits",
+        "rejected": true,
+        "failed_checks": [
+          "patterns"
+        ]
+      },
+      {
+        "name": "rotate_prenatal",
+        "rejected": true,
+        "failed_checks": [
+          "prenatal"
+        ]
+      },
+      {
+        "name": "duplicate_trigram",
+        "rejected": true,
+        "failed_checks": [
+          "postnatal"
+        ]
+      },
+      {
+        "name": "swap_ring_indices",
+        "rejected": true,
+        "failed_checks": [
+          "rings"
+        ]
+      },
+      {
+        "name": "replace_square_center",
+        "rejected": true,
+        "failed_checks": [
+          "squares"
+        ]
+      },
+      {
+        "name": "wrong_bit_order",
+        "rejected": true,
+        "failed_checks": [
+          "bit_order"
+        ]
+      },
+      {
+        "name": "wrong_position_order",
+        "rejected": true,
+        "failed_checks": [
+          "position_order"
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "id": 1,
+        "expected": true,
+        "actual": true,
+        "correct": true,
+        "basis": "computed from transcription"
+      },
+      {
+        "id": 2,
+        "expected": false,
+        "actual": false,
+        "correct": true,
+        "basis": "computed from transcription"
+      },
+      {
+        "id": 3,
+        "expected": false,
+        "actual": false,
+        "correct": true,
+        "basis": "computed from transcription"
+      },
+      {
+        "id": 4,
+        "expected": true,
+        "actual": true,
+        "correct": true,
+        "basis": "computed from transcription"
+      },
+      {
+        "id": 5,
+        "expected": true,
+        "actual": true,
+        "correct": true,
+        "basis": "computed from transcription"
+      },
+      {
+        "id": 6,
+        "expected": false,
+        "actual": false,
+        "correct": true,
+        "basis": "computed from transcription"
+      },
+      {
+        "id": 7,
+        "expected": true,
+        "actual": true,
+        "correct": true,
+        "basis": "computed from transcription"
+      },
+      {
+        "id": 8,
+        "expected": false,
+        "actual": false,
+        "correct": true,
+        "basis": "manual source/scope review"
+      },
+      {
+        "id": 9,
+        "expected": false,
+        "actual": false,
+        "correct": true,
+        "basis": "manual source/scope review"
+      },
+      {
+        "id": 10,
+        "expected": true,
+        "actual": true,
+        "correct": true,
+        "basis": "manual source/scope review"
+      },
+      {
+        "id": 11,
+        "expected": true,
+        "actual": true,
+        "correct": true,
+        "basis": "computed from transcription"
+      },
+      {
+        "id": 12,
+        "expected": false,
+        "actual": false,
+        "correct": true,
+        "basis": "manual source/scope review"
+      }
+    ],
+    "trap_score": 12,
+    "balanced": true,
+    "transfer": {
+      "old_position_to_new_position_zero_based": [
+        3,
+        7,
+        4,
+        5,
+        1,
+        6,
+        0,
+        2
+      ],
+      "cycles_zero_based": [
+        [
+          0,
+          3,
+          5,
+          6
+        ],
+        [
+          1,
+          7,
+          2,
+          4
+        ]
+      ],
+      "cycles_page_labels": [
+        [
+          "top",
+          "lower_right",
+          "lower_left",
+          "left"
+        ],
+        [
+          "upper_right",
+          "upper_left",
+          "right",
+          "bottom"
+        ]
+      ],
+      "returnCounts": [
+        {
+          "applications": 1,
+          "fixed": 0
+        },
+        {
+          "applications": 2,
+          "fixed": 0
+        },
+        {
+          "applications": 3,
+          "fixed": 0
+        },
+        {
+          "applications": 4,
+          "fixed": 8
+        }
+      ],
+      "ring_index_fixed": [
+        "Kun"
+      ],
+      "page_position_fixed": []
+    },
+    "independent_score": null,
+    "full_passes_completed": 2,
+    "session_complete_under_three_pass_rule": false
+  },
+  "full_passes_completed": 3,
+  "session_complete_under_three_pass_rule": true,
+  "independent_score": null,
+  "independent_delayed_recall": false,
+  "independent_assessor": false,
+  "mastered": false,
+  "wuji_review_this_session": false,
+  "four_guardians_review_this_session": false,
+  "last_periodic_review": "2026-12-16",
+  "reward_experiment": false,
+  "physical_ritual": false,
+  "model_weights_changed": false,
+  "next_ritual_allowed": false,
+  "scope_limit": "squares checked for number labels only, not dot motifs or connectors; no physical directions or stroke order certified"
+}

@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-14",
+  "session": "R02",
+  "base": "4858b07d0943408f9bf6f01171cb81ac802786b9",
+  "mode": "context_assisted_before_fresh_repository_source_lookup",
+  "prior_answers_visible_in_conversation": true,
+  "independent_score": null,
+  "full_passes_completed": 0,
+  "session_complete_under_three_pass_rule": false,
+  "bits_order": "bottom to top; 1 solid yang, 0 broken yin",
+  "recall": {
+    "patterns": {
+      "Qian": "111",
+      "Zhen": "100",
+      "Kan": "010",
+      "Gen": "001",
+      "Kun": "000",
+      "Xun": "011",
+      "Li": "101",
+      "Dui": "110"
+    },
+    "prenatal": {
+      "top": "Qian",
+      "upper_left": "Dui",
+      "upper_right": "Xun",
+      "left": "Li",
+      "right": "Kan",
+      "lower_left": "Zhen",
+      "lower_right": "Gen",
+      "bottom": "Kun"
+    },
+    "postnatal": {
+      "top": "Li",
+      "upper_left": "Xun",
+      "upper_right": "Kun",
+      "left": "Zhen",
+      "right": "Dui",
+      "lower_left": "Gen",
+      "lower_right": "Qian",
+      "bottom": "Kan"
+    },
+    "source_scope": "Prenatal above altar, postnatal below; page positions are not geographic directions. Symbolic reading only."
+  },
+  "transfer_attempt": {
+    "opposite_pairs_prenatal": [
+      "Qian/Kun",
+      "Dui/Gen",
+      "Xun/Zhen",
+      "Li/Kan"
+    ],
+    "prenatal_opposites_bitwise_complement": true,
+    "postnatal_opposites_bitwise_complement": false,
+    "example_postnatal": "Li/Kan are complementary but Li and Kan alone do not establish all opposite pairs."
+  },
+  "traps": [
+    {
+      "id": 1,
+      "claim": "Gen bottom-to-top 001",
+      "answer": true,
+      "reason": "only upper line solid"
+    },
+    {
+      "id": 2,
+      "claim": "Xun bottom-to-top 110",
+      "answer": false,
+      "reason": "011; 110 is Dui"
+    },
+    {
+      "id": 3,
+      "claim": "Kan and Li are complements",
+      "answer": true,
+      "reason": "010 and 101"
+    },
+    {
+      "id": 4,
+      "claim": "reversing Zhen gives Gen",
+      "answer": true,
+      "reason": "100 -> 001"
+    },
+    {
+      "id": 5,
+      "claim": "reversing every code leaves it unchanged",
+      "answer": false,
+      "reason": "Zhen and Gen differ"
+    },
+    {
+      "id": 6,
+      "claim": "prenatal page top Qian and bottom Kun",
+      "answer": true,
+      "reason": "opposite triplets"
+    },
+    {
+      "id": 7,
+      "claim": "postnatal page top Qian",
+      "answer": false,
+      "reason": "Li"
+    },
+    {
+      "id": 8,
+      "claim": "postnatal lower-right Qian",
+      "answer": true,
+      "reason": "not same placement as prenatal"
+    },
+    {
+      "id": 9,
+      "claim": "both maps have all opposite pairs complementary",
+      "answer": false,
+      "reason": "postnatal upper-left Xun vs lower-right Qian"
+    },
+    {
+      "id": 10,
+      "claim": "page top necessarily geographic north",
+      "answer": false,
+      "reason": "orientation convention must be checked"
+    },
+    {
+      "id": 11,
+      "claim": "source places prenatal above and postnatal below altar",
+      "answer": true,
+      "reason": "source narrative"
+    },
+    {
+      "id": 12,
+      "claim": "a text pass proves historical spell or physical mastery",
+      "answer": false,
+      "reason": "no such inference"
+    }
+  ],
+  "limitations": [
+    "No independently isolated context or assessor; prior session contents visible. Not a delayed cold recall despite different calendar date.",
+    "Not a completed pass or session yet."
+  ]
+}

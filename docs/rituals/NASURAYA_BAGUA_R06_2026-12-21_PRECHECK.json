@@ -1,0 +1,102 @@
+{
+  "schema": "nasuraya/bagua-r06-precheck/v1",
+  "date": "2026-12-21",
+  "base_head": "144227ff4de4f23f8b6779f3742ff235862b31c8",
+  "mode": "context_assisted/source_exposed; prior conversation contains key, no independent score",
+  "bit_order": "bottom to top, 1=yang",
+  "patterns": {
+    "Qian": "111",
+    "Zhen": "100",
+    "Kan": "010",
+    "Gen": "001",
+    "Kun": "000",
+    "Xun": "011",
+    "Li": "101",
+    "Dui": "110"
+  },
+  "position_order": [
+    "top",
+    "upper_right",
+    "right",
+    "lower_right",
+    "bottom",
+    "lower_left",
+    "left",
+    "upper_left"
+  ],
+  "prenatal": [
+    "Qian",
+    "Xun",
+    "Kan",
+    "Gen",
+    "Kun",
+    "Zhen",
+    "Li",
+    "Dui"
+  ],
+  "postnatal": [
+    "Li",
+    "Kun",
+    "Dui",
+    "Qian",
+    "Kan",
+    "Gen",
+    "Zhen",
+    "Xun"
+  ],
+  "scope": "prenatal above altar; postnatal below; page positions not asserted as geographic directions; symbolic textual study only",
+  "traps": [
+    [
+      "Qian 111",
+      true
+    ],
+    [
+      "Zhen 100 bottom to top",
+      true
+    ],
+    [
+      "Xun 110 bottom to top",
+      false
+    ],
+    [
+      "Gen 001 bottom to top",
+      true
+    ],
+    [
+      "Kun 111",
+      false
+    ],
+    [
+      "Prenatal top Qian",
+      true
+    ],
+    [
+      "Postnatal top Qian",
+      false
+    ],
+    [
+      "Prenatal right Kan",
+      true
+    ],
+    [
+      "Postnatal right Kan",
+      false
+    ],
+    [
+      "Both layouts interchangeable",
+      false
+    ],
+    [
+      "Page top alone proves geographic north",
+      false
+    ],
+    [
+      "Source places prenatal above and postnatal below altar",
+      true
+    ]
+  ],
+  "hypothesis": "Dihedral rotations/reflections preserve adjacent distance histogram and opposite complementary pair count. Two distinct nonopposite anchors (top and right) reject every nonidentity dihedral transform.",
+  "independent_score": null,
+  "full_passes_completed": 0,
+  "session_complete": false
+}

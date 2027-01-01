@@ -1,0 +1,441 @@
+{
+  "schema": "nasuraya-bagua-r03-passes12/1",
+  "date": "2026-12-15",
+  "prelookup_commit": "472d2ab7c6064a03aefee78680b12eaa43ef1916",
+  "source": {
+    "sha256": "9c974f38698a78b26a43566d132af1221f8ac2c111bdda880cae3a6cef80fc2e",
+    "recomputed": true,
+    "visual_pages": [
+      234,
+      235
+    ],
+    "figures": [
+      "1.231",
+      "1.232"
+    ]
+  },
+  "positions": "top clockwise for rings; rows top to bottom left to right for squares",
+  "bits": "bottom_to_top",
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "source_guided_visual",
+      "patterns": {
+        "Qian": "111",
+        "Zhen": "100",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000",
+        "Xun": "011",
+        "Li": "101",
+        "Dui": "110"
+      },
+      "early": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "late": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "squareEarly": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "squareLate": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "dotEarly": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          null,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "dotLate": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          null,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "edgesEarly": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "edgesLate": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "scope": "clockwise page top, not compass; early square above altar, late below; numbered edges observed without arrowheads; ascending traversal is a proposed reading, not verified historical stroke order"
+    },
+    {
+      "pass": 2,
+      "mode": "context_assisted_reconstruction_after_visual_exposure",
+      "patterns": {
+        "Kun": "000",
+        "Qian": "111",
+        "Li": "101",
+        "Kan": "010",
+        "Zhen": "100",
+        "Gen": "001",
+        "Xun": "011",
+        "Dui": "110"
+      },
+      "early": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "late": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "squareEarly": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "squareLate": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "dotEarly": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          null,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "dotLate": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          null,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "edgesEarly": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "edgesLate": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "scope": "paper locations not compass; early above and late below; dot motifs are separate from circled numeric labels, center motif absent; edges undirected"
+    }
+  ],
+  "trap_attempt": [
+    {
+      "id": 1,
+      "claim": "Prenatal square contains 1 through 9",
+      "answer": false,
+      "reason": "Contains 2 through 10, center 6."
+    },
+    {
+      "id": 2,
+      "claim": "Each row, column and diagonal in prenatal square totals 18",
+      "answer": true,
+      "reason": "7+2+9=18, 8+6+4=18, 3+10+5=18; columns and diagonals likewise."
+    },
+    {
+      "id": 3,
+      "claim": "Postnatal square center is 5",
+      "answer": true,
+      "reason": "Middle cell is circled 5."
+    },
+    {
+      "id": 4,
+      "claim": "Prenatal diagram has an explicit six-dot motif in center",
+      "answer": false,
+      "reason": "Center shows numeric label and crossings, not a dot group."
+    },
+    {
+      "id": 5,
+      "claim": "Subtract 1 from every prenatal cell and the displayed postnatal square is obtained without moving cells",
+      "answer": false,
+      "reason": "Top row becomes 6,1,8, not 4,9,2."
+    },
+    {
+      "id": 6,
+      "claim": "Reverse each three-bit code and Xun becomes Dui",
+      "answer": true,
+      "reason": "011 reverses to 110."
+    },
+    {
+      "id": 7,
+      "claim": "Reversing the bits of Kan changes it to Li",
+      "answer": false,
+      "reason": "010 is palindromic; Li is 101."
+    },
+    {
+      "id": 8,
+      "claim": "In both displayed squares all successive numbered labels are connected by a drawn segment",
+      "answer": true,
+      "reason": "Observed eight edges per grid; prenatal 2–10, postnatal 1–9."
+    },
+    {
+      "id": 9,
+      "claim": "The arrowheads establish mandatory physical stroke direction",
+      "answer": false,
+      "reason": "Square connectors show no clear arrowheads; ascending reading is an educational inference."
+    },
+    {
+      "id": 10,
+      "claim": "Page top of a ring is automatically geographical north",
+      "answer": false,
+      "reason": "Page location and geographic convention are distinct."
+    },
+    {
+      "id": 11,
+      "claim": "Book distinguishes early square above altar and later square below",
+      "answer": true,
+      "reason": "Prose on printed page 235 makes this distinction."
+    },
+    {
+      "id": 12,
+      "claim": "Both rings contain the same eight trigrams but differ in layout",
+      "answer": true,
+      "reason": "Two permutations of same set; top Qian versus Li."
+    }
+  ],
+  "full_passes_completed": 2,
+  "session_complete_under_three_pass_rule": false,
+  "independent_score": null,
+  "source_exposed": true
+}

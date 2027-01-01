@@ -1,0 +1,109 @@
+{
+  "date": "2027-01-01",
+  "session": "R16",
+  "stage": "preanswer_before_current_source_fetch",
+  "context_assisted": true,
+  "source_exposed": true,
+  "independent_score": null,
+  "order": [
+    "top",
+    "top_right",
+    "right",
+    "bottom_right",
+    "bottom",
+    "bottom_left",
+    "left",
+    "top_left"
+  ],
+  "line_order": "bottom_to_top",
+  "trigrams": {
+    "Qian": "111",
+    "Dui": "110",
+    "Li": "101",
+    "Zhen": "100",
+    "Xun": "011",
+    "Kan": "010",
+    "Gen": "001",
+    "Kun": "000"
+  },
+  "earlier": {
+    "names": [
+      "Qian",
+      "Xun",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Zhen",
+      "Li",
+      "Dui"
+    ],
+    "ring": [
+      8,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "square": [
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        8,
+        6,
+        4
+      ],
+      [
+        3,
+        10,
+        5
+      ]
+    ]
+  },
+  "later": {
+    "names": [
+      "Li",
+      "Kun",
+      "Dui",
+      "Qian",
+      "Kan",
+      "Gen",
+      "Zhen",
+      "Xun"
+    ],
+    "ring": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      1,
+      2
+    ],
+    "square": [
+      [
+        4,
+        9,
+        2
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        8,
+        1,
+        6
+      ]
+    ]
+  },
+  "orientation": "page positions only; geographic directions require explicit figure convention",
+  "notes": "Prior conversation supplies anchors and complement rule; no blind or delayed retrieval. Numbers and squares are hypotheses until checked."
+}

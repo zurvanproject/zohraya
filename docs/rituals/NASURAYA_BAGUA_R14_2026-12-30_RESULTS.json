@@ -1,0 +1,159 @@
+{
+  "schema": "nasuraya-bagua-ritual3-r14/v1",
+  "date": "2026-12-30",
+  "report": "docs/rituals/NASURAYA_BAGUA_R14_2026-12-30_FA.md",
+  "preanswer_commit": "5479ea01f0f794f7ded7d213826cfc22b6ad9ded",
+  "source_exposed": true,
+  "context_assisted": true,
+  "unassisted_cold_recall": false,
+  "independent_score": null,
+  "independent_assessor": false,
+  "delayed_recall_verified": false,
+  "mastery_credit": false,
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "source_guided",
+      "complete": true,
+      "scope": "8 trigrams, exact bottom-to-top patterns, both complete 8-position layouts, altar-above/below distinction"
+    },
+    {
+      "pass": 2,
+      "mode": "context_assisted_retrieval_after_prior_source_exposure",
+      "complete": true,
+      "scope": "same full scope; not independent and not cold"
+    },
+    {
+      "pass": 3,
+      "mode": "post_feedback_source_checked_correction",
+      "complete": true,
+      "scope": "same full scope; corrected page-position versus geography confusion"
+    }
+  ],
+  "patterns_bottom_to_top": {
+    "Qian": "111",
+    "Zhen": "100",
+    "Kan": "010",
+    "Gen": "001",
+    "Kun": "000",
+    "Xun": "011",
+    "Li": "101",
+    "Dui": "110"
+  },
+  "prenatal_page_positions": {
+    "top": "Qian",
+    "bottom": "Kun",
+    "left": "Li",
+    "right": "Kan",
+    "upper_left": "Dui",
+    "upper_right": "Xun",
+    "lower_left": "Zhen",
+    "lower_right": "Gen"
+  },
+  "postnatal_page_positions": {
+    "top": "Li",
+    "bottom": "Kan",
+    "left": "Zhen",
+    "right": "Dui",
+    "upper_left": "Xun",
+    "upper_right": "Kun",
+    "lower_left": "Gen",
+    "lower_right": "Qian"
+  },
+  "altar_relation": {
+    "prenatal": "above altar, described in water mist",
+    "postnatal": "below altar/on floor"
+  },
+  "geography_boundary": "Page coordinates are not cardinal directions; no conversion asserted.",
+  "controls": {
+    "swapped_maps_rejected": true,
+    "bottom_to_top_line_order_checked": true,
+    "all_eight_name_code_pairs_checked": true,
+    "arbitrary_geographic_orientation_claim_rejected": true
+  },
+  "traps": [
+    {
+      "id": 1,
+      "truth": true,
+      "claim": "هر تریگرام سه خط دارد",
+      "checked_against_source": true
+    },
+    {
+      "id": 2,
+      "truth": true,
+      "claim": "یانگ خط پیوسته است",
+      "checked_against_source": true
+    },
+    {
+      "id": 3,
+      "truth": true,
+      "claim": "یین خط شکسته است",
+      "checked_against_source": true
+    },
+    {
+      "id": 4,
+      "truth": true,
+      "claim": "Qian برابر 111 است",
+      "checked_against_source": true
+    },
+    {
+      "id": 5,
+      "truth": true,
+      "claim": "در Fig 1.231 بالای صفحه Qian است",
+      "checked_against_source": true
+    },
+    {
+      "id": 6,
+      "truth": true,
+      "claim": "در Fig 1.232 بالای صفحه Li است",
+      "checked_against_source": true
+    },
+    {
+      "id": 7,
+      "truth": false,
+      "claim": "Kun برابر 111 است",
+      "checked_against_source": true
+    },
+    {
+      "id": 8,
+      "truth": false,
+      "claim": "Xun برابر 110 است",
+      "checked_against_source": true
+    },
+    {
+      "id": 9,
+      "truth": false,
+      "claim": "در Fig 1.231 پایین-راست Zhen است",
+      "checked_against_source": true
+    },
+    {
+      "id": 10,
+      "truth": false,
+      "claim": "در Fig 1.232 بالای صفحه Qian است",
+      "checked_against_source": true
+    },
+    {
+      "id": 11,
+      "truth": false,
+      "claim": "دو نقشه جایگاه‌های یکسان دارند",
+      "checked_against_source": true
+    },
+    {
+      "id": 12,
+      "truth": false,
+      "claim": "بالای صفحه الزاماً جهت جغرافیایی جنوب است",
+      "checked_against_source": true
+    }
+  ],
+  "traps_balanced": true,
+  "self_authored_traps": "12/12 source-checked; not independent exam",
+  "full_passes_completed": 3,
+  "session_complete_under_three_pass_rule": true,
+  "original_pdf_reopened": false,
+  "original_pdf_hash_recomputed": false,
+  "physical_practice": false,
+  "supernatural_effect_claim": false,
+  "model_weights_changed": false,
+  "reward_pulse_experiment": false,
+  "next_ritual_allowed": false
+}

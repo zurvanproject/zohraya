@@ -1,0 +1,133 @@
+{
+  "session": "R11",
+  "date": "2026-12-27",
+  "parent_verified": "c0ad1f683e598098290c1a0b9c57aceb881848bc",
+  "context_assisted": true,
+  "source_exposed": true,
+  "exposure_note": "Prior conversation summaries visible; R01 source and current key not yet opened in this run. No independent score.",
+  "independent_score": null,
+  "pre_source": {
+    "line_order": "bottom to top; 1 solid, 0 broken",
+    "trigrams": {
+      "Qian": "111",
+      "Dui": "110",
+      "Li": "101",
+      "Zhen": "100",
+      "Xun": "011",
+      "Kan": "010",
+      "Gen": "001",
+      "Kun": "000"
+    },
+    "positions": "clockwise from page top",
+    "earlier": [
+      "Qian",
+      "Xun",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Zhen",
+      "Li",
+      "Dui"
+    ],
+    "later": [
+      "Li",
+      "Kun",
+      "Dui",
+      "Qian",
+      "Kan",
+      "Gen",
+      "Zhen",
+      "Xun"
+    ],
+    "geography": "tentative traditional south-up convention: top S, right W; page positions are not inherently geographical",
+    "earlier_square": [
+      [
+        7,
+        2,
+        9
+      ],
+      [
+        8,
+        6,
+        4
+      ],
+      [
+        3,
+        10,
+        5
+      ]
+    ],
+    "later_square": [
+      [
+        4,
+        9,
+        2
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        8,
+        1,
+        6
+      ]
+    ],
+    "square_note": "earlier inferred using prior summary complement 11, not independent recall",
+    "earlier_ring_numbers": null,
+    "later_ring_numbers": null,
+    "ring_note": "source-specific ring numbering not recalled; do not infer from conventional trigram numbers",
+    "trap_provisional": [
+      {
+        "claim": "Qian 111",
+        "answer": true
+      },
+      {
+        "claim": "Kun 111",
+        "answer": false
+      },
+      {
+        "claim": "Zhen 100 bottom-first",
+        "answer": true
+      },
+      {
+        "claim": "Gen 100 bottom-first",
+        "answer": false
+      },
+      {
+        "claim": "Earlier top Qian",
+        "answer": true
+      },
+      {
+        "claim": "Later top Qian",
+        "answer": false
+      },
+      {
+        "claim": "Later top Li",
+        "answer": true
+      },
+      {
+        "claim": "Earlier top Li",
+        "answer": false
+      },
+      {
+        "claim": "Earlier right Kan",
+        "answer": true
+      },
+      {
+        "claim": "Later right Kan",
+        "answer": false
+      },
+      {
+        "claim": "Page top alone does not establish geographical north",
+        "answer": true
+      },
+      {
+        "claim": "Every reversal of a trigram's line order changes its code",
+        "answer": false
+      }
+    ]
+  },
+  "scope": "No mastery changes, no fourth ritual, no infrastructure, no merge/deploy."
+}

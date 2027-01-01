@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-20",
+  "pass1_commit": "f55f14740feadf92d11b66ad0a51f22cb66f1619",
+  "pass": {
+    "pass": 2,
+    "mode": "same_context_reconstruction_after_source_exposure",
+    "bit_order": "bottom to top",
+    "patterns": {
+      "Kun": "000",
+      "Gen": "001",
+      "Kan": "010",
+      "Xun": "011",
+      "Zhen": "100",
+      "Li": "101",
+      "Dui": "110",
+      "Qian": "111"
+    },
+    "position_order": [
+      "top",
+      "upper_right",
+      "right",
+      "lower_right",
+      "bottom",
+      "lower_left",
+      "left",
+      "upper_left"
+    ],
+    "prenatal": [
+      "Qian",
+      "Xun",
+      "Kan",
+      "Gen",
+      "Kun",
+      "Zhen",
+      "Li",
+      "Dui"
+    ],
+    "postnatal": [
+      "Li",
+      "Kun",
+      "Dui",
+      "Qian",
+      "Kan",
+      "Gen",
+      "Zhen",
+      "Xun"
+    ],
+    "ring_number_order": {
+      "prenatal": [
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui",
+        "Qian"
+      ],
+      "postnatal": [
+        "Zhen",
+        "Xun",
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen"
+      ]
+    },
+    "squares": {
+      "prenatal": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "postnatal": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ]
+    },
+    "boundary": "same eight signs, distinct arrangements; above then below altar in author's account; page top is not automatically geographic north"
+  },
+  "trap_attempts": [
+    {
+      "id": 1,
+      "claim": "Xun is 011 bottom to top",
+      "answer": true,
+      "reason": "broken bottom, solid middle and top"
+    },
+    {
+      "id": 2,
+      "claim": "Gen is 100 bottom to top",
+      "answer": false,
+      "reason": "001; 100 belongs to Zhen"
+    },
+    {
+      "id": 3,
+      "claim": "Kun retains its page position across maps",
+      "answer": false,
+      "reason": "bottom changes to upper right"
+    },
+    {
+      "id": 4,
+      "claim": "Kun retains printed ring index 4",
+      "answer": true,
+      "reason": "both diagrams label Kun 4"
+    },
+    {
+      "id": 5,
+      "claim": "All eight page positions change in the transition",
+      "answer": true,
+      "reason": "compare all eight slots"
+    },
+    {
+      "id": 6,
+      "claim": "Swapping map labels preserves a correct answer",
+      "answer": false,
+      "reason": "Qian and Li occupy the respective tops"
+    },
+    {
+      "id": 7,
+      "claim": "The square centre changes from 6 to 5",
+      "answer": true,
+      "reason": "read the middle circled labels"
+    },
+    {
+      "id": 8,
+      "claim": "The ring indices equal the corresponding square labels by definition",
+      "answer": false,
+      "reason": "separate diagrams and numbering systems"
+    },
+    {
+      "id": 9,
+      "claim": "A top-of-page label alone establishes geographic north",
+      "answer": false,
+      "reason": "requires explicit orientation convention"
+    },
+    {
+      "id": 10,
+      "claim": "The author places prenatal above and postnatal below the altar",
+      "answer": true,
+      "reason": "printed page 235"
+    },
+    {
+      "id": 11,
+      "claim": "Four successive applications of the positional permutation restore every slot",
+      "answer": true,
+      "reason": "two cycles of four predicted"
+    },
+    {
+      "id": 12,
+      "claim": "Successful structural reconstruction verifies a supernatural effect or independent recall",
+      "answer": false,
+      "reason": "no such evidence"
+    }
+  ],
+  "context_assisted": true,
+  "independent_score": null,
+  "full_passes_completed": 2,
+  "session_complete_under_three_pass_rule": false
+}

@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-24",
+  "session": "R09",
+  "parent_observed": "ccd087dfc25311decf3e6bd83dd6b13d9752968d",
+  "context_assisted": true,
+  "source_exposed": true,
+  "independent_score": null,
+  "delayed_score": null,
+  "phase": "initial retrieval before opening repository source this run",
+  "line_order": "bottom to top; 1 solid, 0 broken",
+  "trigrams": {
+    "Qian": "111",
+    "Dui": "110",
+    "Li": "101",
+    "Zhen": "100",
+    "Xun": "011",
+    "Kan": "010",
+    "Gen": "001",
+    "Kun": "000"
+  },
+  "maps": {
+    "directions_order": [
+      "S",
+      "SE",
+      "E",
+      "NE",
+      "N",
+      "NW",
+      "W",
+      "SW"
+    ],
+    "earlier": [
+      "Qian",
+      "Dui",
+      "Li",
+      "Zhen",
+      "Kun",
+      "Gen",
+      "Kan",
+      "Xun"
+    ],
+    "later": [
+      "Li",
+      "Xun",
+      "Zhen",
+      "Gen",
+      "Kan",
+      "Qian",
+      "Dui",
+      "Kun"
+    ],
+    "page_assumption": "south top, east left; verify against figures",
+    "earlier_ring_guess": {
+      "Qian": 1,
+      "Dui": 2,
+      "Li": 3,
+      "Zhen": 4,
+      "Xun": 5,
+      "Kan": 6,
+      "Gen": 7,
+      "Kun": 8
+    },
+    "later_ring_guess": {
+      "Zhen": 1,
+      "Xun": 2,
+      "Li": 3,
+      "Kun": 4,
+      "Dui": 5,
+      "Qian": 6,
+      "Kan": 7,
+      "Gen": 8
+    },
+    "later_square_guess": [
+      [
+        4,
+        9,
+        2
+      ],
+      [
+        3,
+        5,
+        7
+      ],
+      [
+        8,
+        1,
+        6
+      ]
+    ],
+    "earlier_square_guess": [
+      [
+        2,
+        1,
+        5
+      ],
+      [
+        3,
+        null,
+        6
+      ],
+      [
+        4,
+        8,
+        7
+      ]
+    ]
+  },
+  "uncertainty": "Figure-specific page positions, numbering and earlier square not reliably recalled; guesses must not be retroactively edited.",
+  "constraints": {
+    "ritual4": "closed",
+    "mastery": "unchanged",
+    "physical_execution": false,
+    "deploy": false,
+    "merge": false
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "schema": "bagua-r13-passes12-v1",
+  "date": "2026-12-29",
+  "preaudit_commit": "c699dfe290178edcfdfc1d62bbf1e714272d7618",
+  "context_assisted": true,
+  "source_exposed": true,
+  "independent_score": null,
+  "full_passes_completed": 2,
+  "session_complete_under_three_pass_rule": false,
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "source_guided_R01_R12",
+      "order": [
+        "top",
+        "upper_right",
+        "right",
+        "lower_right",
+        "bottom",
+        "lower_left",
+        "left",
+        "upper_left"
+      ],
+      "patterns": {
+        "Qian": "111",
+        "Zhen": "100",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000",
+        "Xun": "011",
+        "Li": "101",
+        "Dui": "110"
+      },
+      "earlier": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "later": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "earlier_ring": [
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "later_ring": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "boundary": "Bottom to top: solid 1, broken 0. Page positions only, no geographic inference. Johnson describes earlier above and later below altar; no enactment."
+    },
+    {
+      "pass": 2,
+      "mode": "same_context_reconstruction_no_fresh_lookup_after_pass1",
+      "order": [
+        "bottom",
+        "lower_left",
+        "left",
+        "upper_left",
+        "top",
+        "upper_right",
+        "right",
+        "lower_right"
+      ],
+      "patterns": {
+        "Kun": "000",
+        "Gen": "001",
+        "Kan": "010",
+        "Xun": "011",
+        "Zhen": "100",
+        "Li": "101",
+        "Dui": "110",
+        "Qian": "111"
+      },
+      "earlier": [
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui",
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen"
+      ],
+      "later": [
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun",
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian"
+      ],
+      "earlier_ring": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2,
+        3
+      ],
+      "later_ring": [
+        7,
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "mnemonic": "Two complementary patterns: Xun 011 earlier #1 at upper right; Zhen 100 later #1 at left. Advance clockwise. This is a self-created memory cue, not historical doctrine.",
+      "boundary": "Read from bottom to top; page coordinates only. Above/below altar belongs to historical account, not physical practice."
+    }
+  ],
+  "traps": [
+    {
+      "id": 1,
+      "claim": "Earlier upper_right is Xun",
+      "answer": true,
+      "reason": "Earlier page anchor"
+    },
+    {
+      "id": 2,
+      "claim": "Later upper_right is Xun",
+      "answer": false,
+      "reason": "Later upper_right Kun"
+    },
+    {
+      "id": 3,
+      "claim": "Bottom-to-top Zhen is 100",
+      "answer": true,
+      "reason": "Yang only at bottom"
+    },
+    {
+      "id": 4,
+      "claim": "Bottom-to-top Gen is 100",
+      "answer": false,
+      "reason": "Gen 001"
+    },
+    {
+      "id": 5,
+      "claim": "Earlier ring index 1 is upper_right",
+      "answer": true,
+      "reason": "Xun anchor"
+    },
+    {
+      "id": 6,
+      "claim": "Later ring index 1 is upper_right",
+      "answer": false,
+      "reason": "Zhen left"
+    },
+    {
+      "id": 7,
+      "claim": "The two ring maps differ at every page position",
+      "answer": true,
+      "reason": "No shared same-position symbol"
+    },
+    {
+      "id": 8,
+      "claim": "The printed page top by itself proves geographic north",
+      "answer": false,
+      "reason": "Page not geography"
+    },
+    {
+      "id": 9,
+      "claim": "The two numeric squares sum cellwise to 11",
+      "answer": true,
+      "reason": "Corresponding labels complementary"
+    },
+    {
+      "id": 10,
+      "claim": "Later ring top label equals later square top-middle label",
+      "answer": false,
+      "reason": "3 vs 9"
+    },
+    {
+      "id": 11,
+      "claim": "Both ring number sequences increase clockwise with wrap",
+      "answer": true,
+      "reason": "Successor modulo 8"
+    },
+    {
+      "id": 12,
+      "claim": "Three same-context passes establish independent mastery",
+      "answer": false,
+      "reason": "No isolation, delayed recall or independent assessor"
+    }
+  ]
+}

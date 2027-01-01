@@ -1,0 +1,560 @@
+{
+  "schema": "nasuraya-bagua-r07-permutation-audit/v1",
+  "date": "2026-12-22",
+  "execution": "JavaScript actually executed; key from R06 and R01 verified project transcriptions, not fresh PDF",
+  "precheck": {
+    "patterns": true,
+    "prenatal": 8,
+    "postnatal": 8,
+    "squares": [
+      9,
+      9
+    ],
+    "ring_numbers": "omitted"
+  },
+  "pass_checks": [
+    {
+      "patterns": true,
+      "prenatal": 8,
+      "postnatal": 8,
+      "rings": [
+        8,
+        8
+      ],
+      "squares": [
+        9,
+        9
+      ]
+    },
+    {
+      "patterns": true,
+      "prenatal": 8,
+      "postnatal": 8,
+      "rings": [
+        8,
+        8
+      ],
+      "squares": [
+        9,
+        9
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "claim": "Dui pattern 110 bottom to top",
+      "answer": true,
+      "expected": true,
+      "correct": true,
+      "reason": "Dui=110"
+    },
+    {
+      "claim": "Gen pattern 100 bottom to top",
+      "answer": false,
+      "expected": false,
+      "correct": true,
+      "reason": "Gen=001; Zhen=100"
+    },
+    {
+      "claim": "Prenatal lower-right Gen",
+      "answer": true,
+      "expected": true,
+      "correct": true,
+      "reason": "Fig 1.231 lower right Gen"
+    },
+    {
+      "claim": "Postnatal lower-right Gen",
+      "answer": false,
+      "expected": false,
+      "correct": true,
+      "reason": "Fig 1.232 lower right Qian"
+    },
+    {
+      "claim": "Prenatal printed index 1 Xun",
+      "answer": true,
+      "expected": true,
+      "correct": true,
+      "reason": "printed index 1 Xun"
+    },
+    {
+      "claim": "Postnatal printed index 1 Qian",
+      "answer": false,
+      "expected": false,
+      "correct": true,
+      "reason": "printed index 1 Zhen"
+    },
+    {
+      "claim": "Both printed index 4 Kun",
+      "answer": true,
+      "expected": true,
+      "correct": true,
+      "reason": "index 4 Kun in both"
+    },
+    {
+      "claim": "Prenatal square center 5",
+      "answer": false,
+      "expected": false,
+      "correct": true,
+      "reason": "center 6"
+    },
+    {
+      "claim": "Postnatal square center 5",
+      "answer": true,
+      "expected": true,
+      "correct": true,
+      "reason": "center 5"
+    },
+    {
+      "claim": "All arbitrary swaps rejected by two orientation anchors",
+      "answer": false,
+      "expected": false,
+      "correct": true,
+      "reason": "swapping two unanchored positions passes the two-anchor test"
+    },
+    {
+      "claim": "Page top alone proves geographic north",
+      "answer": false,
+      "expected": false,
+      "correct": true,
+      "reason": "page frame alone not a geographic compass"
+    },
+    {
+      "claim": "Source places prenatal above and postnatal below altar",
+      "answer": true,
+      "expected": true,
+      "correct": true,
+      "reason": "R01 source transcription: above then below altar"
+    }
+  ],
+  "balanced": true,
+  "trap_score": 12,
+  "prenatal": {
+    "single_swaps": [
+      {
+        "i": 0,
+        "j": 1,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 0,
+        "j": 2,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 0,
+        "j": 3,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 0,
+        "j": 4,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 0,
+        "j": 5,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 0,
+        "j": 6,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 0,
+        "j": 7,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 1,
+        "j": 3,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 1,
+        "j": 4,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 1,
+        "j": 5,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 1,
+        "j": 6,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 1,
+        "j": 7,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 2,
+        "j": 4,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 2,
+        "j": 5,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 2,
+        "j": 6,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 2,
+        "j": 7,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 3,
+        "j": 4,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 3,
+        "j": 5,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 3,
+        "j": 6,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 3,
+        "j": 7,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 4,
+        "j": 5,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 4,
+        "j": 6,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 4,
+        "j": 7,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 5,
+        "j": 6,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 5,
+        "j": 7,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 6,
+        "j": 7,
+        "anchor_reject": false,
+        "full_reject": true
+      }
+    ],
+    "swap_count": 28,
+    "swap_anchor_rejected": 13,
+    "swap_full_rejected": 28,
+    "permutations_total": 40320,
+    "wrong_permutations": 40319,
+    "anchor_rejected": 39600,
+    "anchor_missed": 719,
+    "full_rejected": 40319,
+    "valid_accepted": 1,
+    "anchorMissExamples": [
+      [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Dui",
+        "Li"
+      ],
+      [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Li",
+        "Zhen",
+        "Dui"
+      ],
+      [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Li",
+        "Dui",
+        "Zhen"
+      ]
+    ]
+  },
+  "postnatal": {
+    "single_swaps": [
+      {
+        "i": 0,
+        "j": 1,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 0,
+        "j": 2,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 0,
+        "j": 3,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 0,
+        "j": 4,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 0,
+        "j": 5,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 0,
+        "j": 6,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 0,
+        "j": 7,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 1,
+        "j": 3,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 1,
+        "j": 4,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 1,
+        "j": 5,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 1,
+        "j": 6,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 1,
+        "j": 7,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 2,
+        "j": 4,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 2,
+        "j": 5,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 2,
+        "j": 6,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 2,
+        "j": 7,
+        "anchor_reject": true,
+        "full_reject": true
+      },
+      {
+        "i": 3,
+        "j": 4,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 3,
+        "j": 5,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 3,
+        "j": 6,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 3,
+        "j": 7,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 4,
+        "j": 5,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 4,
+        "j": 6,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 4,
+        "j": 7,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 5,
+        "j": 6,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 5,
+        "j": 7,
+        "anchor_reject": false,
+        "full_reject": true
+      },
+      {
+        "i": 6,
+        "j": 7,
+        "anchor_reject": false,
+        "full_reject": true
+      }
+    ],
+    "swap_count": 28,
+    "swap_anchor_rejected": 13,
+    "swap_full_rejected": 28,
+    "permutations_total": 40320,
+    "wrong_permutations": 40319,
+    "anchor_rejected": 39600,
+    "anchor_missed": 719,
+    "full_rejected": 40319,
+    "valid_accepted": 1,
+    "anchorMissExamples": [
+      [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Xun",
+        "Zhen"
+      ],
+      [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Zhen",
+        "Gen",
+        "Xun"
+      ],
+      [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Zhen",
+        "Xun",
+        "Gen"
+      ]
+    ]
+  },
+  "swapped_whole_layout_rejected": true,
+  "independent_score": null,
+  "scope": "all permutations of eight distinct symbols per ring; not missing/duplicated symbols, line reversal, square or source authenticity errors"
+}

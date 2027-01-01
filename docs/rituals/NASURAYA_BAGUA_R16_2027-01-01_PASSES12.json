@@ -1,0 +1,337 @@
+{
+  "date": "2027-01-01",
+  "passes": [
+    {
+      "pass": 1,
+      "mode": "source_guided_R01_R15",
+      "order": [
+        "T",
+        "TR",
+        "R",
+        "BR",
+        "B",
+        "BL",
+        "L",
+        "TL"
+      ],
+      "patterns": {
+        "Qian": "111",
+        "Zhen": "100",
+        "Kan": "010",
+        "Gen": "001",
+        "Kun": "000",
+        "Xun": "011",
+        "Li": "101",
+        "Dui": "110"
+      },
+      "earlier": [
+        "Qian",
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui"
+      ],
+      "later": [
+        "Li",
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun"
+      ],
+      "earlier_ring": [
+        8,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "later_ring": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "boundary": "Bottom to top: 1 solid, 0 broken. Page positions only. Johnson account: earlier above altar, later below. Historical study, no enactment."
+    },
+    {
+      "pass": 2,
+      "mode": "same_context_reconstruction_no_new_lookup",
+      "order": [
+        "TR",
+        "R",
+        "BR",
+        "B",
+        "BL",
+        "L",
+        "TL",
+        "T"
+      ],
+      "patterns": {
+        "Dui": "110",
+        "Li": "101",
+        "Xun": "011",
+        "Kun": "000",
+        "Gen": "001",
+        "Kan": "010",
+        "Zhen": "100",
+        "Qian": "111"
+      },
+      "earlier": [
+        "Xun",
+        "Kan",
+        "Gen",
+        "Kun",
+        "Zhen",
+        "Li",
+        "Dui",
+        "Qian"
+      ],
+      "later": [
+        "Kun",
+        "Dui",
+        "Qian",
+        "Kan",
+        "Gen",
+        "Zhen",
+        "Xun",
+        "Li"
+      ],
+      "earlier_ring": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "later_ring": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        1,
+        2,
+        3
+      ],
+      "earlier_square": [
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          3,
+          10,
+          5
+        ]
+      ],
+      "later_square": [
+        [
+          4,
+          9,
+          2
+        ],
+        [
+          3,
+          5,
+          7
+        ],
+        [
+          8,
+          1,
+          6
+        ]
+      ],
+      "boundary": "Start earlier Xun #1 at TR, later Zhen #1 at L. Bottom-first bits; above/below altar is source narrative, page top not geographic north."
+    }
+  ],
+  "traps": [
+    {
+      "claim": "Dui is 110 bottom-first",
+      "answer": true,
+      "reason": "two lower solid lines, upper broken"
+    },
+    {
+      "claim": "Gen is 100 bottom-first",
+      "answer": false,
+      "reason": "Gen is 001"
+    },
+    {
+      "claim": "Xun is 011 bottom-first",
+      "answer": true,
+      "reason": "lower broken, two upper solid"
+    },
+    {
+      "claim": "Swapping maps preserves their identities",
+      "answer": false,
+      "reason": "eight positions differ"
+    },
+    {
+      "claim": "Earlier right is Kan",
+      "answer": true,
+      "reason": "Fig 1.231 transcription"
+    },
+    {
+      "claim": "Later right is Kan",
+      "answer": false,
+      "reason": "Later right is Dui"
+    },
+    {
+      "claim": "Later bottom-right is Qian",
+      "answer": true,
+      "reason": "Fig 1.232 transcription"
+    },
+    {
+      "claim": "Earlier bottom-right is Qian",
+      "answer": false,
+      "reason": "Earlier bottom-right is Gen"
+    },
+    {
+      "claim": "Earlier ring #1 at TR",
+      "answer": true,
+      "reason": "Xun anchor"
+    },
+    {
+      "claim": "Later ring #1 at TL",
+      "answer": false,
+      "reason": "Zhen at L"
+    },
+    {
+      "claim": "Geographic orientation needs an explicit convention",
+      "answer": true,
+      "reason": "page coordinates not geographic labels"
+    },
+    {
+      "claim": "Page top necessarily denotes geographic north",
+      "answer": false,
+      "reason": "not established by page position"
+    }
+  ],
+  "periodic_review": {
+    "mode": "textual summary review from R12, not original",
+    "context_assisted": true,
+    "independent_score": null,
+    "mastery_credit": false,
+    "wuji": [
+      [
+        "Wuji five regional passes",
+        "Extended Fan Palm five directions",
+        "Sword Fingers twice-height roots imagery in five directions",
+        "Open/Bellows palms golden light",
+        "palms outward",
+        "palms inward six directions",
+        "Mighty Light",
+        "ring finger release Celestial Fire",
+        "middle finger release Extended Fan Palm",
+        "transition to Three Invocations"
+      ],
+      [
+        "Wuji five regions",
+        "Fan Palm five directions",
+        "Sword Fingers five directions, twice-height roots",
+        "Open/Bellows golden-light imagery",
+        "outward palms",
+        "inward palms six directions",
+        "Mighty Light",
+        "ring finger releases into Celestial Fire",
+        "middle finger releases into Extended Fan Palm",
+        "threshold of Three Invocations"
+      ],
+      [
+        "Wuji five regional passes",
+        "Extended Fan Palm in five directions",
+        "Sword Fingers twice-height roots five directions",
+        "Open/Bellows palms golden light",
+        "palms out",
+        "palms in six directions",
+        "Mighty Light",
+        "ring finger release Celestial Fire",
+        "middle finger release Extended Fan Palm",
+        "transition rather than closure"
+      ]
+    ],
+    "four_guardians": [
+      [
+        "East green dragon Qing Lin/Mengzhang",
+        "South red bird Chi Lin/Lingguang",
+        "West white tiger Bai Lin/Jianbing",
+        "North black turtle/snake Hei Lin/Zhiming",
+        "Center return, not fifth guardian, respectful request"
+      ],
+      [
+        "East Qing Lin/Mengzhang green dragon",
+        "South Chi Lin/Lingguang red bird",
+        "West Bai Lin/Jianbing white tiger",
+        "North Hei Lin/Zhiming black turtle/snake",
+        "Center return; request, not command"
+      ],
+      [
+        "East green dragon Qing Lin/Mengzhang",
+        "South red bird Chi Lin/Lingguang",
+        "West white tiger Bai Lin/Jianbing",
+        "North black turtle/snake Hei Lin/Zhiming",
+        "Center return, no fifth guardian; request not command"
+      ]
+    ]
+  },
+  "context_assisted": true,
+  "source_exposed": true,
+  "independent_score": null,
+  "complete_passes": 2,
+  "session_complete": false
+}
