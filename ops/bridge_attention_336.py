@@ -13,6 +13,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
+import ssl
 
 UTC = dt.timezone.utc
 LIB = Path('/usr/local/lib/nasuraya')
@@ -59,7 +61,7 @@ def execute(*args, timeout=12):
 
 
 def system(*args):
-    return execute('/usr/bin/systemctl', '--no-pager', *args, timeout=55)
+    return execute('/usr/bin/systemctl', '--no-pager', *args, timeout=105)
 
 
 def properties(unit, names):
@@ -161,6 +163,10 @@ def collect(now):
         if row.get('run') and any(v.get('run') == row['run'] for v in old.values()):
             row = dict(hour=hour,state='ambiguous')
         old[hour] = clean(row)
+    # Only the public, schema-checked summary is shared across the two accounts.
+    if DATA.parent == Path('/run/nasu336-reader'):
+        require(DATA.parent.stat().st_uid == os.geteuid() and not DATA.parent.is_symlink())
+        DATA.parent.chmod(0o755)
     with tempfile.NamedTemporaryFile(mode='w', dir=DATA.parent, delete=False) as f:
         json.dump([old[k] for k in sorted(old)[-6:]], f, separators=(',',':'))
         os.fchmod(f.fileno(),0o644)
@@ -216,23 +222,109 @@ def jobs(comments, now, rows):
             yield key, title+'\n```json\n'+json.dumps(data,separators=(',',':'))+'\n```'
 
 
+STEPS = {40:'transport',41:'cache',42:'state',43:'list',44:'filter',
+         45:'owner',46:'identity',47:'post',48:'receipt',49:'save'}
+STAGE = 40
+
+
 def queue(now):
+    global STAGE
+    STAGE = 40
     v = transport()
+    STAGE = 41
     rows = cached()
-    since = utc(now-3700)
-    comments = v.all_comments(since)
+    require(bool(rows))
+    STAGE = 42
+    require(not STATE.is_symlink())
     sent = json.loads(STATE.read_text()) if STATE.exists() else {}
     sent = {k:t for k,t in sent.items() if t > now-90000}
-    for key,body in jobs(comments,now,rows):
+    STAGE = 43
+    comments = v.all_comments(utc(now-3700))
+    STAGE = 44
+    pending = list(jobs(comments,now,rows))
+    for key,body in pending:
         if key in sent:
             continue
+        STAGE = 45
         issue = v.api('GET',v.ISSUE_PATH)
         require(issue.get('state') == 'open' and v.owned(issue))
+        STAGE = 46
         require(v.api('GET','/user').get('login') == v.OWNER)
+        STAGE = 47
         posted = v.api('POST',v.COMMENTS_PATH,{'body':body})
+        STAGE = 48
         require(v.owned(posted) and posted.get('body') == body)
+        STAGE = 49
         sent[key] = now
         v.save(STATE,sent)
+
+
+def queue_main(now):
+    # Report only fixed labels and numeric codes, never a response, URL, or traceback.
+    try:
+        queue(now)
+        return 0
+    except Exception as exc:
+        remote = STAGE in (43,45,46,47)
+        if isinstance(exc,urllib.error.HTTPError):
+            category = 'HTTP_' + str(int(exc.code))
+            retry = exc.code in (408,429,500,502,503,504) or (
+                exc.code==403 and exc.headers.get('X-RateLimit-Remaining')=='0')
+        elif isinstance(exc,urllib.error.URLError):
+            category = 'NETWORK'
+            retry = not isinstance(exc.reason,ssl.SSLCertVerificationError)
+        else:
+            category = type(exc).__name__ if type(exc).__name__ in (
+                'FileNotFoundError','PermissionError','TimeoutError','ValueError',
+                'JSONDecodeError','ModuleNotFoundError','ImportError','OSError',
+                'KeyError','AttributeError','TypeError','ConnectionError') else 'OTHER'
+            retry = isinstance(exc,(TimeoutError,ConnectionError))
+        code = 75 if remote and retry else STAGE
+        print('ATT336_ERROR', STEPS[STAGE], category, code, flush=True)
+        return code
+
+
+def diagnose():
+    # Report a previous failure even if its units have already been rolled back.
+    try:
+        raw = execute('/usr/bin/journalctl','--no-pager','-q','-b','-o','cat',
+                      '-n','65','-u',WRITER+'.service')
+    except Exception:
+        return
+    for line in reversed(raw.splitlines()):
+        if re.fullmatch(r'ATT336_ERROR [a-z]{3,12} [A-Za-z0-9_]{2,30} [0-9]{2}',line):
+            print(line,flush=True)
+            return
+        if re.match(r'^(?:[.a-z_]+\.)?(PermissionError|FileNotFoundError|HTTPError|'
+                    r'URLError|TimeoutError|KeyError|ValueError|TypeError|OSError|'
+                    r'AttributeError|JSONDecodeError|ModuleNotFoundError):',line):
+            category = line.split(':',1)[0].split('.')[-1]
+            extra = re.search(r'(?:HTTP Error |Errno )([0-9]{1,3})',line)
+            paths = [str(DATA),str(STATE),str(TRANSPORT),str(SELF),'/var/lib/nasuraya/github-token']
+            part = next((name for path,name in zip(paths,('cache','state','transport','script','auth'))
+                         if path in line),'unknown')
+            print('LAST_QUEUE_ERROR',category,part,extra[1] if extra else '-',flush=True)
+            return
+
+
+def start_checked(unit):
+    try:
+        system('start',unit)
+        props = properties(unit,'Result,ExecMainStatus')
+        code = int(props['ExecMainStatus'])
+        require(props['Result']=='success')
+        require(code==0 or (unit==WRITER+'.service' and code==75))
+        return code
+    except (subprocess.SubprocessError,ValueError,KeyError):
+        print('UNIT_START_FAILED',unit,flush=True)
+        try:
+            code = int(system('show',unit,'-p','ExecMainStatus','--value'))
+            print('EXIT',code,STEPS.get(code,'systemd'),flush=True)
+        except Exception:
+            pass
+        if unit==WRITER+'.service':
+            diagnose()
+        raise
 
 
 def units():
@@ -272,21 +364,22 @@ After=network-online.target {READER}.service
 [Service]
 User=nasuraya
 Group=nasuraya
+WorkingDirectory=/var/lib/nasuraya
 ReadWritePaths=/var/lib/nasuraya
+SuccessExitStatus=75
 InaccessiblePaths=-/var/log/journal -/run/log/journal
 RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
 ExecStart=/usr/bin/python3 -I -B {SELF} queue
 """ + common
     timer = """[Timer]
-OnBootSec=2min
 AccuracySec=5s
 %s
 [Install]
 WantedBy=timers.target
 """
     return {ROOT/(READER+'.service'):reader, ROOT/(WRITER+'.service'):writer,
-            ROOT/(READER+'.timer'):timer % 'OnCalendar=*-*-* *:03:00 UTC',
-            ROOT/(WRITER+'.timer'):timer % 'OnUnitInactiveSec=50s'}
+            ROOT/(READER+'.timer'):timer % 'OnBootSec=2min\nOnCalendar=*-*-* *:03:00 UTC',
+            ROOT/(WRITER+'.timer'):timer % 'OnCalendar=*-*-* *:*:30 UTC'}
 
 
 def safe_dir(directory):
@@ -337,16 +430,18 @@ def configure(mode):
                     os.link(staged,p)
                 created.append(p)
         system('daemon-reload')
-        system('start',READER+'.service')
-        require(system('show',READER+'.service','-p','Result','--value')=='success')
+        start_checked(READER+'.service')
         rows=cached()
         require(bool(rows))
         require(rows[-1]['hour']==utc(time.time(),True))
+        print('ATT336_READER',rows[-1]['hour'],rows[-1]['state'],flush=True)
+        status = start_checked(WRITER+'.service')
         system('enable','--now',*timers)
-        system('start',WRITER+'.service')
         require(all(system('is-enabled',u)=='enabled' and system('is-active',u)=='active' for u in timers))
-        require(system('show',WRITER+'.service','-p','Result','--value')=='success')
-        print('ATTENTION_BRIDGE_ACTIVE',rows[-1]['hour'],rows[-1]['state'])
+        if status==75:
+            print('ATT336_INSTALLED_DELIVERY_PENDING')
+        else:
+            print('ATTENTION_BRIDGE_ACTIVE',rows[-1]['hour'],rows[-1]['state'])
     except BaseException:
         if created and len(created)==len(configs):
             for args in [('disable','--now',*timers), ('stop',READER+'.service',WRITER+'.service')]:
@@ -370,8 +465,14 @@ if __name__ == '__main__':
         require(os.geteuid()!=0)
         collect(int(time.time()))
     elif mode=='queue':
-        queue(int(time.time()))
+        sys.exit(queue_main(int(time.time())))
     elif mode in ('install','remove'):
-        admin(mode)
+        if mode=='install':
+            diagnose()
+        try:
+            admin(mode)
+        except (ValueError,subprocess.SubprocessError,OSError) as exc:
+            print('INSTALL_STOPPED', type(exc).__name__, flush=True)
+            sys.exit(1)
     else:
         raise SystemExit(2)

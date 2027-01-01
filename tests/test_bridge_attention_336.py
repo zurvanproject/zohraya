@@ -157,6 +157,7 @@ class TestAdmin(unittest.TestCase):
                 if args[:2]==('start',m.WRITER+'.service') and fail:
                     raise RuntimeError('failure')
                 if 'ExecStartPost' in args: return 'attention336-test'
+                if 'Result,ExecMainStatus' in args: return 'Result=success\nExecMainStatus=0'
                 if args[0]=='is-enabled': return 'enabled'
                 if args[0]=='is-active': return 'active'
                 return 'success'
@@ -194,3 +195,48 @@ class TestAdmin(unittest.TestCase):
 
     def test_rollback(self):
         self.exercise(True)
+
+
+class TestWriterDiagnostics(unittest.TestCase):
+    def test_explicit_queue_failure_and_redaction(self):
+        with patch.object(m,'transport',side_effect=ImportError(SECRET)), patch('builtins.print') as output:
+            self.assertEqual(40,m.queue_main(T0))
+            self.assertNotIn(SECRET,str(output.call_args))
+        with patch.object(m,'transport'), patch.object(m,'cached', side_effect=PermissionError(SECRET)), \
+                patch('builtins.print') as output:
+            self.assertEqual(41,m.queue_main(T0))
+            self.assertNotIn(SECRET,str(output.call_args))
+
+    def test_remote_retry_does_not_hide_auth_failures(self):
+        with tempfile.TemporaryDirectory() as td, patch.object(m,'STATE',Path(td)/'sent'), \
+             patch.object(m,'transport') as factory,patch.object(m,'cached',return_value=[read(entry())]), \
+             patch('builtins.print') as output:
+            for exc,expected in [(TimeoutError(SECRET),75),
+                    (m.urllib.error.URLError(SECRET),75),
+                    (m.urllib.error.HTTPError(SECRET,502,'',{},None),75),
+                    (m.urllib.error.HTTPError(SECRET,401,'',{},None),43),
+                    (m.urllib.error.HTTPError(SECRET,403,'',{},None),43),
+                    (m.urllib.error.URLError(m.ssl.SSLCertVerificationError(SECRET)),43)]:
+                factory.return_value.all_comments.side_effect=exc
+                self.assertEqual(expected,m.queue_main(T0))
+                self.assertNotIn(SECRET,str(output.call_args))
+            factory.return_value.api.assert_not_called()
+
+    def test_no_sensitive_traceback(self):
+        for log in ["PermissionError: [Errno 13] "+str(m.DATA)+SECRET,
+                    "urllib.error.HTTPError: HTTP Error 403: "+SECRET,
+                    "FileNotFoundError: [Errno 2] /var/lib/nasuraya/github-token "+SECRET]:
+            with patch.object(m,'execute',return_value=log),patch('builtins.print') as out:
+                m.diagnose()
+                self.assertIn('LAST_QUEUE_ERROR',str(out.call_args))
+                self.assertNotIn(SECRET,str(out.call_args))
+
+    def test_nonzero_not_mistaken_for_success(self):
+        with patch.object(m,'system',return_value='41'),patch.object(m,'diagnose'), \
+                patch.object(m,'properties',return_value={'ExecMainStatus':'41','Result':'exit-code'}), \
+                patch('builtins.print'):
+            with self.assertRaises(ValueError):
+                m.start_checked(m.WRITER+'.service')
+        with patch.object(m,'system'),patch.object(m,'properties',
+                return_value={'ExecMainStatus':'75','Result':'success'}):
+            self.assertEqual(75,m.start_checked(m.WRITER+'.service'))
