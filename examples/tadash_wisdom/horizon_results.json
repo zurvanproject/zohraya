@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "case": "island",
+      "excluded": {
+        "island_is_there": [
+          "unsupported_claim:island_exists"
+        ],
+        "no_island": [
+          "unsupported_claim:island_exists"
+        ],
+        "suggest_island": [
+          "unsupported_claim:island_tale"
+        ]
+      },
+      "expected": "unmapped",
+      "facts": "suggest_island",
+      "horizon": "unmapped",
+      "scores": "no_island"
+    },
+    {
+      "case": "tracks",
+      "excluded": {
+        "fox_for_sure": [
+          "unsupported_claim:fox_passed"
+        ]
+      },
+      "expected": "possibly_fox",
+      "facts": "possibly_fox",
+      "horizon": "possibly_fox",
+      "scores": "fox_for_sure"
+    },
+    {
+      "case": "lantern",
+      "excluded": {
+        "lit": [
+          "unsupported_claim:lit_at_visit"
+        ]
+      },
+      "expected": "unlit_at_visit",
+      "facts": "unlit_at_visit",
+      "horizon": "unlit_at_visit",
+      "scores": "unlit_at_visit"
+    }
+  ],
+  "decisions": 27,
+  "engine": {
+    "decision_core.py": "24d6c8784c154ad22538a19ad7176f9eda4c98524c3a948d1895055e02917c7a",
+    "reflection_cycle.py": "eaa098ed8f92d4fc7fdfcacd02a45b59362e4ddae8fa04bdda7c9893fadb8516"
+  },
+  "fixture": "2ed223b275713e7167731259450509a54e1d2a42534d2bd6e25ece0497de7404",
+  "matches_per_variant": {
+    "facts": 2,
+    "horizon": 3,
+    "scores": 1
+  },
+  "stable": true,
+  "synthetic": true,
+  "variants": [
+    "original",
+    "reverse",
+    "blind_ids"
+  ]
+}
