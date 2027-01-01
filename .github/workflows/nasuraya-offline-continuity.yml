@@ -5,6 +5,8 @@ on:
       - "tools/nasuraya_offline_continuity.py"
       - "tools/install_nasuraya_offline_continuity.sh"
       - "tools/nasuraya_linux_bridge.py"
+      - "tools/upgrade_nasuraya_linux_bridge.sh"
+      - "tests/test_nasuraya_linux_bridge.py"
       - "tools/nasuraya_stage_awake_unprivileged.sh"
       - "tools/nasu_cron_awake_install.py"
       - "tools/nasu_awake_offline_runner.py"
@@ -18,6 +20,8 @@ on:
       - "tools/nasuraya_offline_continuity.py"
       - "tools/install_nasuraya_offline_continuity.sh"
       - "tools/nasuraya_linux_bridge.py"
+      - "tools/upgrade_nasuraya_linux_bridge.sh"
+      - "tests/test_nasuraya_linux_bridge.py"
       - "tools/nasuraya_stage_awake_unprivileged.sh"
       - "tools/nasu_cron_awake_install.py"
       - "tools/nasu_awake_offline_runner.py"
@@ -38,6 +42,8 @@ jobs:
         run: |
           python3 -m py_compile tools/nasuraya_offline_continuity.py tools/nasuraya_linux_bridge.py
           python3 -m unittest discover -s tests -p test_nasuraya_offline_continuity.py -v
+          python3 -m unittest discover -s tests -p test_nasuraya_linux_bridge.py -v
+          bash -n tools/upgrade_nasuraya_linux_bridge.sh
           bash -n tools/install_nasuraya_offline_continuity.sh
           bash -n tools/nasuraya_stage_awake_unprivileged.sh
           bash -n tools/install_nasu_awake_offline.sh
