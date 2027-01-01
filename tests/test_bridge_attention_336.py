@@ -178,7 +178,7 @@ class TestAdmin(unittest.TestCase):
                     patch.object(m,'safe_dir'),patch.object(m,'system',side_effect=system), \
                     patch.object(m.os,'geteuid',return_value=0),patch.object(m.os,'umask'), \
                     patch.object(m,'TRANSPORT',fake),patch.object(m,'PIN',m.digest(b'fixture')), \
-                    patch.object(m,'cached',return_value=[dict(hour=m.utc(m.time.time(),True),state='ok')]), \
+                    patch.object(m,'cached',return_value=[dict(hour=m.utc(m.time.time(),True),state='unverified')]), \
                     patch.object(Path,'stat',wrapped),patch.object(builtins,'open',secure_open):
                 paths=[m.SELF,*m.units()]
                 if fail:
@@ -240,3 +240,80 @@ class TestWriterDiagnostics(unittest.TestCase):
         with patch.object(m,'system'),patch.object(m,'properties',
                 return_value={'ExecMainStatus':'75','Result':'success'}):
             self.assertEqual(75,m.start_checked(m.WRITER+'.service'))
+
+
+class TestHandoff(unittest.TestCase):
+    def test_writer_gets_only_snapshot(self):
+        with tempfile.TemporaryDirectory() as td, patch.object(m,'DATA',Path(td)/'blocked'), \
+             patch.object(m.sys,'argv',['script','queue']),patch.dict(m.os.environ,CREDENTIALS_DIRECTORY=td):
+            m.DATA.write_text(SECRET)
+            p=Path(td)/m.REPORT
+            self.assertEqual(m.cached(),[])
+            row=read(entry())
+            p.write_text(json.dumps([row]))
+            self.assertEqual(m.cached(),[row])
+            p.unlink()
+            p.symlink_to(m.DATA)
+            with self.assertRaises(ValueError):
+                m.cached()
+        cfg=m.units()
+        self.assertIn('LoadCredential='+m.REPORT+':'+str(m.DATA),cfg[m.ROOT/(m.WRITER+'.service')])
+        self.assertIn('RuntimeDirectoryMode=0700',cfg[m.ROOT/(m.READER+'.service')])
+
+    def test_managed_link_private_file(self):
+        with tempfile.TemporaryDirectory() as td, patch.object(m,'DATA',Path(td)/'link'/'report.json'), \
+             patch.object(m,'properties',side_effect=ValueError),patch.object(m,'backfill'):
+            directory=Path(td)/'managed'
+            directory.mkdir(mode=0o700)
+            m.DATA.parent.symlink_to(directory)
+            with patch.object(Path,'chmod',side_effect=AssertionError):
+                self.assertEqual(0,m.collect_main(T0+200))
+            self.assertEqual(0o600,m.DATA.stat().st_mode & 0o777)
+            self.assertEqual(0o700,directory.stat().st_mode & 0o777)
+            self.assertEqual('unverified',m.cached()[0]['state'])
+
+    def test_reader_failure_sanitized(self):
+        with patch.object(m,'collect',side_effect=PermissionError(SECRET)),patch('builtins.print') as out:
+            self.assertEqual(50,m.collect_main(T0))
+            self.assertIn('PermissionError',str(out.call_args))
+            self.assertNotIn(SECRET,str(out.call_args))
+
+    def test_history_is_not_timer_evidence(self):
+        with patch.object(m.pwd,'getpwnam') as user,patch.object(m,'recent_journal') as journal, \
+             patch.object(Path,'read_text',return_value=BOOT):
+            user.return_value.pw_uid=UID
+            journal.return_value=[entry(private=SECRET)]
+            history={}
+            m.backfill(T0+3700,history)
+            h=history[m.WINDOW[0]]
+            self.assertEqual(h['state'],'journal_only')
+            self.assertNotIn('trigger',h)
+            self.assertNotIn(SECRET,str(h))
+            self.assertNotIn(IID,str(h))
+            data=json.loads(list(m.jobs([comment()],T0+3700,[h]))[0][1].splitlines()[-2])
+            self.assertFalse(data['complete'])
+            self.assertEqual(data['verified_hours'],0)
+            with self.assertRaises(ValueError):
+                m.clean(dict(h,trigger=m.utc(T0)))
+            with self.assertRaises(ValueError):
+                m.clean(dict(h,state='ok'))
+
+    def test_history_ambiguity_and_time(self):
+        with patch.object(m.pwd,'getpwnam') as user,patch.object(m,'recent_journal') as journal, \
+             patch.object(Path,'read_text',return_value=BOOT):
+            user.return_value.pw_uid=UID
+            for records,expected in [([entry(),entry()],'ambiguous'),([],'missing'),
+                                     ([entry(ok=False)],'mismatch'),
+                                     ([dict(entry(),__REALTIME_TIMESTAMP=str((T0+260)*1000000))],'unverified')]:
+                journal.return_value=records
+                h={}
+                m.backfill(T0+3700,h)
+                self.assertEqual(expected,h[m.WINDOW[0]]['state'])
+            h={m.WINDOW[0]:read(entry())}
+            m.backfill(T0+3700,h)
+            self.assertEqual(h[m.WINDOW[0]]['state'],'ok')
+
+    def test_truncated_journal_rejected(self):
+        with patch.object(m,'execute',return_value='{}\n'*65):
+            with self.assertRaises(ValueError):
+                m.recent_journal(T0,T0+3599)
