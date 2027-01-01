@@ -1,0 +1,377 @@
+#!/usr/bin/python3
+"""Read-only, bounded companion to Ubuntu Bridge v2. See docs/BRIDGE_336_FA.md."""
+import datetime as dt
+import fcntl
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import pwd
+import re
+import subprocess
+import sys
+import tempfile
+import time
+
+UTC = dt.timezone.utc
+LIB = Path('/usr/local/lib/nasuraya')
+SELF = LIB / 'bridge-attention336.py'
+TRANSPORT = LIB / 'bridge-transport-v2.py'
+PIN = '34ac56586085e51217ff633a20bfc2dfafdff27507e91b6a63089681d1e79a88'
+REV = 'beb88a7d74a9062ac157ba2d193502eaf23158a6'
+SERVICE = 'nasuraya-agent-integration.service'
+TIMER = SERVICE.replace('.service', '.timer')
+ROOT = Path('/etc/systemd/system')
+DATA = Path('/run/nasu336-reader/report.json')
+STATE = Path('/var/lib/nasuraya/attention336-replies.json')
+READER = 'nasu336-reader'
+WRITER = 'nasu336-queue'
+SCHEMA = 'attention336/1'
+ENV = dict(PATH='/usr/sbin:/usr/bin:/sbin:/bin', TZ='UTC', LC_ALL='C', SYSTEMD_PAGER='cat')
+WINDOW = ('2027-01-01T17:00Z', '2027-01-01T18:00Z', '2027-01-01T19:00Z')
+PAIRS = {'balanced':('routine_review','local_checks_passed'),
+         'expanded':('review_gaps','observation_only'),
+         'narrow':('review_integrity','observation_only')}
+ERRORS = {'missing','mismatch','ambiguous','service_error','unverified','delayed'}
+
+
+def require(ok):
+    if not ok:
+        raise ValueError('check failed')
+
+
+def utc(ts, hour=False):
+    return dt.datetime.fromtimestamp(ts, UTC).strftime('%Y-%m-%dT%H:00Z' if hour else '%Y-%m-%dT%H:%M:%SZ')
+
+
+def stamp(value):
+    return int(dt.datetime.strptime(value, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=UTC).timestamp())
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def execute(*args, timeout=12):
+    return subprocess.run(args, cwd='/', env=ENV, check=True, timeout=timeout, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.decode().strip()
+
+
+def system(*args):
+    return execute('/usr/bin/systemctl', '--no-pager', *args, timeout=55)
+
+
+def properties(unit, names):
+    return dict(line.split('=', 1) for line in system('show',unit,'-p',names).splitlines())
+
+
+def when(raw):
+    return int(dt.datetime.strptime(raw, '%a %Y-%m-%d %H:%M:%S UTC').replace(tzinfo=UTC).timestamp())
+
+
+def extract(now, timer, service, entries, uid, boot):
+    base = dict(hour=utc(now, True), state='unverified')
+    trigger = when(timer['LastTriggerUSec'])
+    if timer['ActiveState'] != 'active' or utc(trigger, True) != base['hour'] or trigger > now:
+        return base
+    base.update(trigger=utc(trigger))
+    if trigger % 3600 > 120:
+        return dict(base, state='delayed')
+    start = when(service['ExecMainStartTimestamp'])
+    if not 0 <= start - trigger <= 5:
+        return dict(base, state='mismatch')
+    if service['Result'] != 'success' or service['ExecMainStatus'] != '0' or service['ActiveState'] != 'inactive':
+        return dict(base, state='service_error')
+    candidates = []
+    for row in entries:
+        msg = row.get('MESSAGE')
+        if not isinstance(msg, str) or not msg.startswith('TADASH336 '):
+            continue
+        if row.get('_SYSTEMD_UNIT') != SERVICE or row.get('_UID') != str(uid) or row.get('_BOOT_ID') != boot:
+            continue
+        ts = int(row['__REALTIME_TIMESTAMP']) // 1000000
+        if start <= ts <= min(now, start + 95):
+            candidates.append((ts, row, msg))
+    if not candidates:
+        return dict(base, state='missing')
+    if len(candidates) != 1:
+        return dict(base, state='ambiguous')
+    ts, row, msg = candidates[0]
+    try:
+        r = json.loads(msg[len('TADASH336 '):])
+        iid = row['_SYSTEMD_INVOCATION_ID']
+        require(re.fullmatch('[a-f0-9]{32}', iid) and iid == r['invocation'])
+        require(r['revision'] == REV and r['hour'] == base['hour'] and r['ok'] is True)
+        require(r['zero_control'] is True and r['simulated_body'] is True)
+        require(PAIRS[r['mode']] == (r['review'],r['claim']))
+        return dict(base, state='ok', time=utc(ts), run=digest(iid.encode())[:20],
+                    zero=True, mode=r['mode'], claim=r['claim'])
+    except (ValueError, KeyError, TypeError):
+        return dict(base, state='mismatch')
+
+
+def clean(row):
+    # Rebuild a closed public schema even if the cached data is corrupt.
+    hour = row['hour']
+    require(isinstance(hour,str) and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:00Z',hour))
+    state = row['state']
+    require(state in ERRORS or state == 'ok')
+    out = dict(hour=hour, state=state)
+    if 'trigger' in row:
+        trigger = stamp(row['trigger'])
+        require(utc(trigger,True) == hour)
+        out['trigger'] = utc(trigger)
+    if state == 'ok':
+        require('trigger' in out and re.fullmatch('[0-9a-f]{20}',row['run']))
+        ts = stamp(row['time'])
+        require(0 <= ts - trigger <= 100 and trigger % 3600 <= 120)
+        require(row['zero'] is True and PAIRS[row['mode']][1] == row['claim'])
+        out.update(run=row['run'], mode=row['mode'], claim=row['claim'], zero=True, time=utc(ts))
+    return out
+
+
+def cached():
+    if not DATA.exists():
+        return []
+    require(not DATA.is_symlink() and DATA.is_file() and DATA.stat().st_size <= 8192)
+    rows = [clean(x) for x in json.loads(DATA.read_text())]
+    require(len(rows) <= 6 and len({r['hour'] for r in rows}) == len(rows))
+    return rows
+
+
+def collect(now):
+    hour = utc(now,True)
+    try:
+        timer = properties(TIMER,'ActiveState,LastTriggerUSec')
+        service = properties(SERVICE,'ExecMainStartTimestamp,Result,ExecMainStatus,ActiveState')
+        boot = Path('/proc/sys/kernel/random/boot_id').read_text().strip().replace('-','')
+        raw = execute('/usr/bin/journalctl','--no-pager','-q','-b','-o','json','-n','64',
+                      '--since=@'+str(now - now%3600), '_SYSTEMD_UNIT='+SERVICE,
+                      '--output-fields=MESSAGE,_SYSTEMD_UNIT,_UID,_SYSTEMD_INVOCATION_ID,_BOOT_ID')
+        row = extract(now,timer,service,[json.loads(x) for x in raw.splitlines()],
+                      pwd.getpwnam('nasuraya').pw_uid,boot)
+    except Exception:
+        row = dict(hour=hour,state='unverified')
+    try:
+        old = {r['hour']:r for r in cached()}
+    except Exception:
+        old = {}
+    if hour not in old or old[hour]['state'] != 'ok':
+        if row.get('run') and any(v.get('run') == row['run'] for v in old.values()):
+            row = dict(hour=hour,state='ambiguous')
+        old[hour] = clean(row)
+    with tempfile.NamedTemporaryFile(mode='w', dir=DATA.parent, delete=False) as f:
+        json.dump([old[k] for k in sorted(old)[-6:]], f, separators=(',',':'))
+        os.fchmod(f.fileno(),0o644)
+    os.replace(f.name,DATA)
+
+
+def transport():
+    require(os.geteuid() == pwd.getpwnam('nasuraya').pw_uid != 0)
+    require(not TRANSPORT.is_symlink() and TRANSPORT.stat().st_uid == 0 and
+            not TRANSPORT.stat().st_mode & 0o022 and digest(TRANSPORT.read_bytes()) == PIN)
+    spec = importlib.util.spec_from_file_location('transport336', TRANSPORT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    require((module.OWNER,module.REPO,module.ISSUE) == ('zurvanproject','zurvanproject/zohraya',212))
+    return module
+
+
+def jobs(comments, now, rows):
+    pending, posted = {}, set()
+    for c in comments:
+        if (c.get('user') or {}).get('login') != 'zurvanproject' or c.get('updated_at') != c.get('created_at'):
+            continue
+        key = str(c.get('id'))
+        body = (c.get('body') or '').replace('\r\n','\n').strip()
+        head, _, note = body.partition('\n\n')
+        line = head.split('\n')[0]
+        if (re.fullmatch(r'nasu-linux: +attention-status',head) and 'nasu-linux:' not in note.lower()
+                and re.fullmatch('[1-9][0-9]{0,20}',key) and 0 <= now-stamp(c['created_at']) <= 3600):
+            pending[key] = ('nasu-linux-result request_id='+key+'\naction=attention-status; utc='+
+                            utc(now)+'\nhost=ubuntu-iran; result:',rows)
+        done = re.fullmatch(r'nasu-linux-result request_id=([0-9]+)',line)
+        if done:
+            posted.add(done[1])
+        if line.startswith('attention336-auto '):
+            posted.add(line)
+    # Three finite, preselected slots. The permanent interface otherwise only replies on request.
+    for hour in WINDOW:
+        start = stamp(hour[:-1]+':00Z')
+        if 240 <= now - start < 86400:
+            match = [r for r in rows if r['hour']==hour]
+            if match or now-start >= 420:
+                label = 'attention336-auto '+hour
+                pending[label] = (label,match or [dict(hour=hour,state='unverified')])
+    for key,(title,items) in pending.items():
+        if key not in posted:
+            safe = [clean(x) for x in items]
+            data = dict(schema=SCHEMA, revision=REV[:12], rows=safe)
+            if key == 'attention336-auto '+WINDOW[-1] or key.isdecimal():
+                by_hour = {r['hour']:clean(r) for r in rows if r['hour'] in WINDOW}
+                verified = {r['run'] for r in by_hour.values() if r['state']=='ok'}
+                data['verified_hours'] = len(verified)
+                data['complete'] = len(verified)==3
+            yield key, title+'\n```json\n'+json.dumps(data,separators=(',',':'))+'\n```'
+
+
+def queue(now):
+    v = transport()
+    rows = cached()
+    since = utc(now-3700)
+    comments = v.all_comments(since)
+    sent = json.loads(STATE.read_text()) if STATE.exists() else {}
+    sent = {k:t for k,t in sent.items() if t > now-90000}
+    for key,body in jobs(comments,now,rows):
+        if key in sent:
+            continue
+        issue = v.api('GET',v.ISSUE_PATH)
+        require(issue.get('state') == 'open' and v.owned(issue))
+        require(v.api('GET','/user').get('login') == v.OWNER)
+        posted = v.api('POST',v.COMMENTS_PATH,{'body':body})
+        require(v.owned(posted) and posted.get('body') == body)
+        sent[key] = now
+        v.save(STATE,sent)
+
+
+def units():
+    common = """
+Type=oneshot
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+UMask=0077
+MemoryMax=128M
+TimeoutStartSec=90
+"""
+    reader = f"""[Unit]
+Description=Reduce local Tadash 336 receipts to a bounded public report
+After={SERVICE}
+[Service]
+DynamicUser=yes
+SupplementaryGroups=systemd-journal
+RuntimeDirectory={READER}
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+InaccessiblePaths=-/var/lib/nasuraya
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+ExecStart=/usr/bin/python3 -I -B {SELF} collect
+""" + common
+    writer = f"""[Unit]
+Description=Read-only attention-status command for queue 212
+After=network-online.target {READER}.service
+[Service]
+User=nasuraya
+Group=nasuraya
+ReadWritePaths=/var/lib/nasuraya
+InaccessiblePaths=-/var/log/journal -/run/log/journal
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ExecStart=/usr/bin/python3 -I -B {SELF} queue
+""" + common
+    timer = """[Timer]
+OnBootSec=2min
+AccuracySec=5s
+%s
+[Install]
+WantedBy=timers.target
+"""
+    return {ROOT/(READER+'.service'):reader, ROOT/(WRITER+'.service'):writer,
+            ROOT/(READER+'.timer'):timer % 'OnCalendar=*-*-* *:03:00 UTC',
+            ROOT/(WRITER+'.timer'):timer % 'OnUnitInactiveSec=50s'}
+
+
+def safe_dir(directory):
+    for p in (directory,*directory.parents):
+        require(p.is_dir() and not p.is_symlink() and p.stat().st_uid == 0 and not p.stat().st_mode & 0o022)
+
+
+def admin(mode):
+    require(os.geteuid()==0)
+    os.umask(0o022)
+    safe_dir(LIB)
+    safe_dir(ROOT)
+    with open('/run/lock-nasu336-bridge','a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        configure(mode)
+
+
+def configure(mode):
+    configs = {SELF:Path(__file__).read_bytes(), **{p:s.encode() for p,s in units().items()}}
+    for p,data in configs.items():
+        require(not p.is_symlink())
+        if p.exists():
+            require(p.is_file() and p.stat().st_uid==0 and not p.stat().st_mode & 0o022 and p.read_bytes()==data)
+    timers = [READER+'.timer',WRITER+'.timer']
+    if mode=='remove':
+        require(all(p.exists() for p in configs))
+        system('disable','--now',*timers)
+        system('stop',READER+'.service',WRITER+'.service')
+        for p in configs:
+            p.unlink()
+        system('daemon-reload')
+        print('ATTENTION_BRIDGE_REMOVED')
+        return
+    require(not TRANSPORT.is_symlink() and TRANSPORT.stat().st_uid == 0
+            and not TRANSPORT.stat().st_mode & 0o022)
+    require(digest(TRANSPORT.read_bytes())==PIN and system('is-active',TIMER)=='active')
+    require('attention336-' in system('show',SERVICE,'-p','ExecStartPost','--value'))
+    existing = [p for p in configs if p.exists()]
+    require(len(existing) in (0,len(configs)))
+    created=[]
+    try:
+        for p,data in configs.items():
+            if not p.exists():
+                with tempfile.TemporaryDirectory(dir=p.parent) as tmp:
+                    staged=Path(tmp)/'new'
+                    staged.write_bytes(data)
+                    staged.chmod(0o644)
+                    os.link(staged,p)
+                created.append(p)
+        system('daemon-reload')
+        system('start',READER+'.service')
+        require(system('show',READER+'.service','-p','Result','--value')=='success')
+        rows=cached()
+        require(bool(rows))
+        require(rows[-1]['hour']==utc(time.time(),True))
+        system('enable','--now',*timers)
+        system('start',WRITER+'.service')
+        require(all(system('is-enabled',u)=='enabled' and system('is-active',u)=='active' for u in timers))
+        require(system('show',WRITER+'.service','-p','Result','--value')=='success')
+        print('ATTENTION_BRIDGE_ACTIVE',rows[-1]['hour'],rows[-1]['state'])
+    except BaseException:
+        if created and len(created)==len(configs):
+            for args in [('disable','--now',*timers), ('stop',READER+'.service',WRITER+'.service')]:
+                try:
+                    system(*args)
+                except subprocess.SubprocessError:
+                    pass
+        if created:
+            for p in created:
+                if p.read_bytes()==configs[p]:
+                    p.unlink()
+            system('daemon-reload')
+            print('NEW_BRIDGE_EXTENSION_REMOVED')
+        raise
+
+
+if __name__ == '__main__':
+    require(len(sys.argv)==2)
+    mode=sys.argv[1]
+    if mode=='collect':
+        require(os.geteuid()!=0)
+        collect(int(time.time()))
+    elif mode=='queue':
+        queue(int(time.time()))
+    elif mode in ('install','remove'):
+        admin(mode)
+    else:
+        raise SystemExit(2)
