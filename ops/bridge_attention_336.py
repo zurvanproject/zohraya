@@ -26,6 +26,7 @@ SERVICE = 'nasuraya-agent-integration.service'
 TIMER = SERVICE.replace('.service', '.timer')
 ROOT = Path('/etc/systemd/system')
 DATA = Path('/run/nasu336-reader/report.json')
+REPORT = 'receipt336.json'
 STATE = Path('/var/lib/nasuraya/attention336-replies.json')
 READER = 'nasu336-reader'
 WRITER = 'nasu336-queue'
@@ -85,6 +86,10 @@ def extract(now, timer, service, entries, uid, boot):
         return dict(base, state='mismatch')
     if service['Result'] != 'success' or service['ExecMainStatus'] != '0' or service['ActiveState'] != 'inactive':
         return dict(base, state='service_error')
+    return receipt(base,entries,uid,boot,start,min(now,start+95))
+
+
+def receipt(base,entries,uid,boot,start,end):
     candidates = []
     for row in entries:
         msg = row.get('MESSAGE')
@@ -93,7 +98,7 @@ def extract(now, timer, service, entries, uid, boot):
         if row.get('_SYSTEMD_UNIT') != SERVICE or row.get('_UID') != str(uid) or row.get('_BOOT_ID') != boot:
             continue
         ts = int(row['__REALTIME_TIMESTAMP']) // 1000000
-        if start <= ts <= min(now, start + 95):
+        if start <= ts <= end:
             candidates.append((ts, row, msg))
     if not candidates:
         return dict(base, state='missing')
@@ -107,7 +112,8 @@ def extract(now, timer, service, entries, uid, boot):
         require(r['revision'] == REV and r['hour'] == base['hour'] and r['ok'] is True)
         require(r['zero_control'] is True and r['simulated_body'] is True)
         require(PAIRS[r['mode']] == (r['review'],r['claim']))
-        return dict(base, state='ok', time=utc(ts), run=digest(iid.encode())[:20],
+        return dict(base, state='ok' if 'trigger' in base else 'journal_only',
+                    time=utc(ts), run=digest(iid.encode())[:20],
                     zero=True, mode=r['mode'], claim=r['claim'])
     except (ValueError, KeyError, TypeError):
         return dict(base, state='mismatch')
@@ -118,28 +124,61 @@ def clean(row):
     hour = row['hour']
     require(isinstance(hour,str) and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:00Z',hour))
     state = row['state']
-    require(state in ERRORS or state == 'ok')
+    require(state in ERRORS or state in ('ok','journal_only'))
     out = dict(hour=hour, state=state)
     if 'trigger' in row:
         trigger = stamp(row['trigger'])
         require(utc(trigger,True) == hour)
         out['trigger'] = utc(trigger)
-    if state == 'ok':
-        require('trigger' in out and re.fullmatch('[0-9a-f]{20}',row['run']))
+    if state in ('ok','journal_only'):
+        require(re.fullmatch('[0-9a-f]{20}',row['run']))
         ts = stamp(row['time'])
-        require(0 <= ts - trigger <= 100 and trigger % 3600 <= 120)
+        if state=='ok':
+            require('trigger' in out and 0 <= ts - trigger <= 100 and trigger % 3600 <= 120)
+        else:
+            require('trigger' not in out and hour in WINDOW and utc(ts,True)==hour and ts%3600<=220)
         require(row['zero'] is True and PAIRS[row['mode']][1] == row['claim'])
         out.update(run=row['run'], mode=row['mode'], claim=row['claim'], zero=True, time=utc(ts))
     return out
 
 
 def cached():
-    if not DATA.exists():
+    path = DATA
+    if len(sys.argv)==2 and sys.argv[1]=='queue':
+        path = Path(os.environ['CREDENTIALS_DIRECTORY']) / REPORT
+    if not path.exists():
         return []
-    require(not DATA.is_symlink() and DATA.is_file() and DATA.stat().st_size <= 8192)
-    rows = [clean(x) for x in json.loads(DATA.read_text())]
+    require(not path.is_symlink() and path.is_file() and path.stat().st_size <= 8192)
+    rows = [clean(x) for x in json.loads(path.read_text())]
     require(len(rows) <= 6 and len({r['hour'] for r in rows}) == len(rows))
     return rows
+
+
+def recent_journal(start,end):
+    raw = execute('/usr/bin/journalctl','--no-pager','-q','-b','-o','json','-n','65',
+                  '--since=@'+str(start), '--until=@'+str(end), '_SYSTEMD_UNIT='+SERVICE,
+                  '--output-fields=MESSAGE,_SYSTEMD_UNIT,_UID,_SYSTEMD_INVOCATION_ID,_BOOT_ID')
+    records = raw.splitlines()
+    require(len(records)<65)
+    return [json.loads(x) for x in records]
+
+
+def backfill(now,old):
+    # No inferred timer, start time, or successful service status for past slots.
+    for h in WINDOW:
+        start = stamp(h[:-1]+':00Z')
+        if not 3600 <= now-start < 86400 or old.get(h,{}).get('state') in ('ok','journal_only'):
+            continue
+        try:
+            boot = Path('/proc/sys/kernel/random/boot_id').read_text().strip().replace('-','')
+            uid = pwd.getpwnam('nasuraya').pw_uid
+            entries = recent_journal(start,start+3599)
+            r = receipt(dict(hour=h),entries,uid,boot,start,start+3599)
+            if r.get('run') and any(v.get('run')==r['run'] for v in old.values()):
+                r = dict(hour=h,state='ambiguous')
+            old[h] = clean(r)
+        except Exception:
+            old[h] = dict(hour=h,state='unverified')
 
 
 def collect(now):
@@ -148,10 +187,7 @@ def collect(now):
         timer = properties(TIMER,'ActiveState,LastTriggerUSec')
         service = properties(SERVICE,'ExecMainStartTimestamp,Result,ExecMainStatus,ActiveState')
         boot = Path('/proc/sys/kernel/random/boot_id').read_text().strip().replace('-','')
-        raw = execute('/usr/bin/journalctl','--no-pager','-q','-b','-o','json','-n','64',
-                      '--since=@'+str(now - now%3600), '_SYSTEMD_UNIT='+SERVICE,
-                      '--output-fields=MESSAGE,_SYSTEMD_UNIT,_UID,_SYSTEMD_INVOCATION_ID,_BOOT_ID')
-        row = extract(now,timer,service,[json.loads(x) for x in raw.splitlines()],
+        row = extract(now,timer,service,recent_journal(now-now%3600,now),
                       pwd.getpwnam('nasuraya').pw_uid,boot)
     except Exception:
         row = dict(hour=hour,state='unverified')
@@ -163,14 +199,26 @@ def collect(now):
         if row.get('run') and any(v.get('run') == row['run'] for v in old.values()):
             row = dict(hour=hour,state='ambiguous')
         old[hour] = clean(row)
-    # Only the public, schema-checked summary is shared across the two accounts.
-    if DATA.parent == Path('/run/nasu336-reader'):
-        require(DATA.parent.stat().st_uid == os.geteuid() and not DATA.parent.is_symlink())
-        DATA.parent.chmod(0o755)
+    backfill(now,old)
+    # RuntimeDirectory may be a systemd-managed link. Never chmod it or expose it to the writer.
     with tempfile.NamedTemporaryFile(mode='w', dir=DATA.parent, delete=False) as f:
-        json.dump([old[k] for k in sorted(old)[-6:]], f, separators=(',',':'))
-        os.fchmod(f.fileno(),0o644)
-    os.replace(f.name,DATA)
+        try:
+            json.dump([old[k] for k in sorted(old)[-6:]], f, separators=(',',':'))
+            f.flush()
+            os.replace(f.name,DATA)
+        finally:
+            Path(f.name).unlink(missing_ok=True)
+
+
+def collect_main(now):
+    try:
+        collect(now)
+        return 0
+    except Exception as exc:
+        category = type(exc).__name__ if type(exc).__name__ in (
+            'PermissionError','FileNotFoundError','OSError','ValueError','TypeError') else 'OTHER'
+        print('ATT336_ERROR collect',category,50,file=sys.stderr,flush=True)
+        return 50
 
 
 def transport():
@@ -284,11 +332,11 @@ def queue_main(now):
         return code
 
 
-def diagnose():
+def diagnose(unit=WRITER+'.service'):
     # Report a previous failure even if its units have already been rolled back.
     try:
         raw = execute('/usr/bin/journalctl','--no-pager','-q','-b','-o','cat',
-                      '-n','65','-u',WRITER+'.service')
+                      '-n','65','-u',unit)
     except Exception:
         return
     for line in reversed(raw.splitlines()):
@@ -322,8 +370,7 @@ def start_checked(unit):
             print('EXIT',code,STEPS.get(code,'systemd'),flush=True)
         except Exception:
             pass
-        if unit==WRITER+'.service':
-            diagnose()
+        diagnose(unit)
         raise
 
 
@@ -351,7 +398,7 @@ After={SERVICE}
 DynamicUser=yes
 SupplementaryGroups=systemd-journal
 RuntimeDirectory={READER}
-RuntimeDirectoryMode=0755
+RuntimeDirectoryMode=0700
 RuntimeDirectoryPreserve=yes
 InaccessiblePaths=-/var/lib/nasuraya
 RestrictAddressFamilies=AF_UNIX
@@ -361,9 +408,11 @@ ExecStart=/usr/bin/python3 -I -B {SELF} collect
     writer = f"""[Unit]
 Description=Read-only attention-status command for queue 212
 After=network-online.target {READER}.service
+ConditionPathExists={DATA}
 [Service]
 User=nasuraya
 Group=nasuraya
+LoadCredential={REPORT}:{DATA}
 WorkingDirectory=/var/lib/nasuraya
 ReadWritePaths=/var/lib/nasuraya
 SuccessExitStatus=75
@@ -435,6 +484,9 @@ def configure(mode):
         require(bool(rows))
         require(rows[-1]['hour']==utc(time.time(),True))
         print('ATT336_READER',rows[-1]['hour'],rows[-1]['state'],flush=True)
+        for r in rows:
+            if r['hour'] in WINDOW:
+                print('ATT336_SLOT',json.dumps(clean(r),separators=(',',':')),flush=True)
         status = start_checked(WRITER+'.service')
         system('enable','--now',*timers)
         require(all(system('is-enabled',u)=='enabled' and system('is-active',u)=='active' for u in timers))
@@ -463,7 +515,7 @@ if __name__ == '__main__':
     mode=sys.argv[1]
     if mode=='collect':
         require(os.geteuid()!=0)
-        collect(int(time.time()))
+        sys.exit(collect_main(int(time.time())))
     elif mode=='queue':
         sys.exit(queue_main(int(time.time())))
     elif mode in ('install','remove'):
