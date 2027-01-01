@@ -1,0 +1,276 @@
+{
+  "date": "2027-01-01",
+  "preanswer_commit": "43410085ab9a2026da5d82df1c22989162df9354",
+  "passes12_commit": "289bf965d483fd5f52f4fc1b91ea6b969f417750",
+  "precheck": {
+    "patterns": 8,
+    "earlier": 8,
+    "later": 8,
+    "earlier_ring": 8,
+    "later_ring": 8,
+    "earlier_square": 9,
+    "later_square": 9
+  },
+  "pass12_checks": [
+    {
+      "patterns": 8,
+      "earlier": 8,
+      "later": 8,
+      "earlier_ring": 8,
+      "later_ring": 8,
+      "earlier_square": 9,
+      "later_square": 9
+    },
+    {
+      "patterns": 8,
+      "earlier": 8,
+      "later": 8,
+      "earlier_ring": 8,
+      "later_ring": 8,
+      "earlier_square": 9,
+      "later_square": 9
+    }
+  ],
+  "traps": [
+    {
+      "claim": "Dui is 110 bottom-first",
+      "answer": true,
+      "reason": "two lower solid lines, upper broken",
+      "key": true,
+      "correct": true
+    },
+    {
+      "claim": "Gen is 100 bottom-first",
+      "answer": false,
+      "reason": "Gen is 001",
+      "key": false,
+      "correct": true
+    },
+    {
+      "claim": "Xun is 011 bottom-first",
+      "answer": true,
+      "reason": "lower broken, two upper solid",
+      "key": true,
+      "correct": true
+    },
+    {
+      "claim": "Swapping maps preserves their identities",
+      "answer": false,
+      "reason": "eight positions differ",
+      "key": false,
+      "correct": true
+    },
+    {
+      "claim": "Earlier right is Kan",
+      "answer": true,
+      "reason": "Fig 1.231 transcription",
+      "key": true,
+      "correct": true
+    },
+    {
+      "claim": "Later right is Kan",
+      "answer": false,
+      "reason": "Later right is Dui",
+      "key": false,
+      "correct": true
+    },
+    {
+      "claim": "Later bottom-right is Qian",
+      "answer": true,
+      "reason": "Fig 1.232 transcription",
+      "key": true,
+      "correct": true
+    },
+    {
+      "claim": "Earlier bottom-right is Qian",
+      "answer": false,
+      "reason": "Earlier bottom-right is Gen",
+      "key": false,
+      "correct": true
+    },
+    {
+      "claim": "Earlier ring #1 at TR",
+      "answer": true,
+      "reason": "Xun anchor",
+      "key": true,
+      "correct": true
+    },
+    {
+      "claim": "Later ring #1 at TL",
+      "answer": false,
+      "reason": "Zhen at L",
+      "key": false,
+      "correct": true
+    },
+    {
+      "claim": "Geographic orientation needs an explicit convention",
+      "answer": true,
+      "reason": "page coordinates not geographic labels",
+      "key": true,
+      "correct": true
+    },
+    {
+      "claim": "Page top necessarily denotes geographic north",
+      "answer": false,
+      "reason": "not established by page position",
+      "key": false,
+      "correct": true
+    }
+  ],
+  "trap_counts": {
+    "true": 6,
+    "false": 6,
+    "correct": 12
+  },
+  "controls": {
+    "swap_exact_rejected": {
+      "patterns": 8,
+      "earlier": 0,
+      "later": 0,
+      "earlier_ring": 8,
+      "later_ring": 8,
+      "earlier_square": 9,
+      "later_square": 9
+    },
+    "reversed_nonpalindromic_detected": 4,
+    "geographic_inference_without_contract_rejected": true
+  },
+  "supplemental": {
+    "scope": "local swaps between two source maps at each identical page coordinate, 8 independent binary choices; ring numbers and squares not mutated",
+    "counts": {
+      "candidates": 256,
+      "unordered": 256,
+      "unique": 4,
+      "anchors": 2,
+      "exact": 1
+    },
+    "examples": [
+      {
+        "mask": 0,
+        "swapped_positions": [],
+        "earlier": [
+          "Qian",
+          "Xun",
+          "Kan",
+          "Gen",
+          "Kun",
+          "Zhen",
+          "Li",
+          "Dui"
+        ],
+        "later": [
+          "Li",
+          "Kun",
+          "Dui",
+          "Qian",
+          "Kan",
+          "Gen",
+          "Zhen",
+          "Xun"
+        ]
+      },
+      {
+        "mask": 105,
+        "swapped_positions": [
+          "T",
+          "BR",
+          "BL",
+          "L"
+        ],
+        "earlier": [
+          "Li",
+          "Xun",
+          "Kan",
+          "Qian",
+          "Kun",
+          "Gen",
+          "Zhen",
+          "Dui"
+        ],
+        "later": [
+          "Qian",
+          "Kun",
+          "Dui",
+          "Gen",
+          "Kan",
+          "Zhen",
+          "Li",
+          "Xun"
+        ]
+      },
+      {
+        "mask": 150,
+        "swapped_positions": [
+          "TR",
+          "R",
+          "B",
+          "TL"
+        ],
+        "earlier": [
+          "Qian",
+          "Kun",
+          "Dui",
+          "Gen",
+          "Kan",
+          "Zhen",
+          "Li",
+          "Xun"
+        ],
+        "later": [
+          "Li",
+          "Xun",
+          "Kan",
+          "Qian",
+          "Kun",
+          "Gen",
+          "Zhen",
+          "Dui"
+        ]
+      },
+      {
+        "mask": 255,
+        "swapped_positions": [
+          "T",
+          "TR",
+          "R",
+          "BR",
+          "B",
+          "BL",
+          "L",
+          "TL"
+        ],
+        "earlier": [
+          "Li",
+          "Kun",
+          "Dui",
+          "Qian",
+          "Kan",
+          "Gen",
+          "Zhen",
+          "Xun"
+        ],
+        "later": [
+          "Qian",
+          "Xun",
+          "Kan",
+          "Gen",
+          "Kun",
+          "Zhen",
+          "Li",
+          "Dui"
+        ]
+      }
+    ],
+    "wrong_survivors": {
+      "unordered": 255,
+      "unordered_and_unique": 3,
+      "plus_top_anchor": 1,
+      "exact": 0
+    },
+    "method": "For mask 0..255 swap earlier[i] and later[i] when bit i set; test unordered pair preservation at each position, then uniqueness of each map, then exact top names, then exact ordered maps."
+  },
+  "independent_score": null,
+  "context_assisted": true,
+  "source_exposed": true,
+  "checker": "JavaScript executed; R01 Python checker read but not executed"
+}
