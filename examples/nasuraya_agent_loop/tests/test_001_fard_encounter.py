@@ -1,5 +1,6 @@
 """Public synthetic scenarios. No host files, network or live agent state."""
 from dataclasses import replace
+import secrets
 import unittest
 
 from runtimes.tadash_body.fard_encounter import (
@@ -21,6 +22,26 @@ class FardTests(unittest.TestCase):
                     result = pair[arm]
                     self.assertIn(result["action"], [o["action_id"] for o in
                                   result["decision"]["options"] if o["eligible"]])
+
+        # One fresh, paired sample beyond the deterministic regression fixtures.
+        # Only synthetic decisions and counts belong in the short test receipt.
+        fresh = batch(secrets.randbits(128))["pairs"]
+        self.assertEqual(len(fresh), 3)
+        receipt = []
+        for row in fresh:
+            control, active = row["control"], row["ritual"]
+            self.assertEqual((row["invocations"], row["closing"]), (284, 1))
+            self.assertFalse(control["active"])
+            self.assertTrue(active["active"])
+            self.assertEqual(control["effective_context"], active["effective_context"])
+            for arm in (control, active):
+                eligible = [opt["action_id"] for opt in arm["decision"]["options"]
+                            if opt["eligible"]]
+                self.assertIn(arm["action"], eligible)
+            receipt.append(f'{len(receipt)+1}: '
+                           f'{row["invocations"]}+{row["closing"]} '
+                           f'{control["action"]}->{active["action"]}')
+        print("FARD fresh, control->ritual | " + " | ".join(receipt), flush=True)
 
     def test_identity_order_count_and_day(self):
         rite = perform(Visit(DAYS[0], "available"))
