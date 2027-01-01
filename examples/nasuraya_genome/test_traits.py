@@ -179,7 +179,9 @@ class TraitTests(unittest.TestCase):
                   and '__pycache__' not in str(p)}
         sys.path.insert(0, str(BODY))
         from examples.nasuraya_body_loop.__main__ import verified_sources
-        self.assertEqual(len(verified_sources()), 70)
+        manifest = verified_sources()
+        self.assertEqual(len(manifest), 71)
+        self.assertIn('test_attention_evidence.py', manifest)
         import unified_body_v2  # Native bootstrap supplies retained runtime import paths.
         from posture_step import GaitEnvironment, Inputs, PostureLoop
         source = PostureLoop()

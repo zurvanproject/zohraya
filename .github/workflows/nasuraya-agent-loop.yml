@@ -40,7 +40,7 @@ jobs:
           result = unittest.TextTestRunner(verbosity=2).run(suite)
           expected_skips = 1 if os.environ['TEST_ENVIRONMENT'] == 'sdk' else 11
           assert result.wasSuccessful()
-          assert result.testsRun == 66, result.testsRun
+          assert result.testsRun == 67, result.testsRun
           assert len(result.skipped) == expected_skips, result.skipped
           PY
       - name: Run synthetic demo and state grid

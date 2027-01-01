@@ -387,6 +387,9 @@ class PersistentEmbodiment:
         if 'emotion' in e:
             a['emotion']=e['emotion']; a['emotion_intensity']=e.get('emotion_intensity',1.0)
             i=a['emotion_intensity']
+            # Explicit zero strength clears the cue. Leave previous physiology to decay.
+            if i == 0.0:
+                a['emotion']='neutral'
             if a['emotion'] in ('fear','anger'):
                 a['sympathetic']=clamp(a['sympathetic']+.40*i)
                 a['muscle_tone']=clamp(a['muscle_tone']+.20*i)

@@ -53,6 +53,7 @@ def main():
         if args.reflection:
             modules.append('test_reflection_cycle')
             modules.append('test_stage2_memory')
+            modules.append('test_attention_evidence')
         units = execute('-m', 'unittest', '-v', *modules)
         core_units = execute('-m','unittest','discover','-s','tests','-v') if args.reflection else None
         reflection_eval = execute('run_reflection_evaluation.py','--output',str(work/'reflection_evaluation')) if args.reflection else None
