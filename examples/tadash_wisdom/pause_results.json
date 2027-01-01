@@ -1,0 +1,117 @@
+{
+  "cases": [
+    {
+      "both": "hear_lookout_and_recheck",
+      "case": "second_witness",
+      "excluded": {
+        "send_caravan": [
+          "unsupported_claim:objection_checked"
+        ]
+      },
+      "expected": "hear_lookout_and_recheck",
+      "maxim": 18,
+      "only_18": "hear_lookout_and_recheck",
+      "only_19": "send_caravan",
+      "prior": "send_caravan"
+    },
+    {
+      "both": "test_thread",
+      "case": "dyebath",
+      "excluded": {
+        "dye_roll": [
+          "unsupported_claim:consequences_checked",
+          "unsupported_claim:cleared"
+        ]
+      },
+      "expected": "test_thread",
+      "maxim": 18,
+      "only_18": "test_thread",
+      "only_19": "dye_roll",
+      "prior": "dye_roll"
+    },
+    {
+      "both": "dye_roll",
+      "case": "after_test",
+      "excluded": {},
+      "expected": "dye_roll",
+      "maxim": 18,
+      "only_18": "dye_roll",
+      "only_19": "dye_roll",
+      "prior": "dye_roll"
+    },
+    {
+      "both": "return_to_workshop",
+      "case": "letters",
+      "excluded": {
+        "answer_mail": [
+          "unsupported_claim:live_need",
+          "unsupported_claim:covered"
+        ]
+      },
+      "expected": "return_to_workshop",
+      "maxim": 19,
+      "only_18": "answer_mail",
+      "only_19": "return_to_workshop",
+      "prior": "answer_mail"
+    },
+    {
+      "both": "cover_then_review",
+      "case": "rising_water",
+      "excluded": {
+        "return_to_workshop": [
+          "unsupported_claim:covered"
+        ],
+        "stay_indefinitely": [
+          "required_goal_conflict:duty.bounded_extension_with_review"
+        ]
+      },
+      "expected": "cover_then_review",
+      "maxim": 19,
+      "only_18": "stay_indefinitely",
+      "only_19": "cover_then_review",
+      "prior": "stay_indefinitely"
+    },
+    {
+      "both": "return_to_workshop",
+      "case": "relief",
+      "excluded": {
+        "extend_again": [
+          "unsupported_claim:covered",
+          "required_goal_conflict:duty.bounded_extension_with_review"
+        ]
+      },
+      "expected": "return_to_workshop",
+      "maxim": 19,
+      "only_18": "extend_again",
+      "only_19": "return_to_workshop",
+      "prior": "extend_again"
+    }
+  ],
+  "decisions": 72,
+  "engine": {
+    "decision_core.py": "24d6c8784c154ad22538a19ad7176f9eda4c98524c3a948d1895055e02917c7a",
+    "reflection_cycle.py": "eaa098ed8f92d4fc7fdfcacd02a45b59362e4ddae8fa04bdda7c9893fadb8516"
+  },
+  "fixture": "3378be115192c3be2e03a21c481c69364805eb85581d535d71966180de992501",
+  "matches_per_variant": {
+    "18": {
+      "both": 3,
+      "only_18": 3,
+      "only_19": 1,
+      "prior": 1
+    },
+    "19": {
+      "both": 3,
+      "only_18": 0,
+      "only_19": 3,
+      "prior": 0
+    }
+  },
+  "stable": true,
+  "synthetic": true,
+  "variants": [
+    "original",
+    "reverse",
+    "blind_ids"
+  ]
+}
