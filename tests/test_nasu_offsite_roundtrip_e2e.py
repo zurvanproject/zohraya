@@ -222,5 +222,54 @@ class OffsiteRoundTripE2E(unittest.TestCase):
         self.assertEqual(self.called(), [])
 
 
+    def migrate(self, *args, **env):
+        return subprocess.run([os.sys.executable, str(DRILL.with_name("nasu_shell_migrate.py")),
+                               "--destination", str(self.root / "cold"), *args],
+                              env={**self.env, **env}, text=True, capture_output=True, timeout=40)
+
+    def test_cold_restart_without_original_host(self):
+        self.assertEqual(self.run_drill().returncode, 0)
+        self.repo.rename(self.root / "offline-code")
+        self.base.rename(self.root / "offline-state")
+        proc = self.migrate("--snapshot", "a"*64)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        out = self.root / "cold"
+        self.assertEqual((out / "code/README.md").read_text(), "synthetic recovery fixture\n")
+        with sqlite3.connect(out / "snapshot/awake.sqlite3") as db:
+            self.assertEqual(db.execute("SELECT value FROM evidence").fetchone()[0], "active")
+        receipt = json.loads((out / "receipt.json").read_text())
+        self.assertEqual(receipt["status"], "STAGED_INACTIVE")
+        self.assertFalse(receipt["activation"])
+        self.assertEqual(out.stat().st_mode & 0o777, 0o700)
+        self.assertNotEqual(self.migrate("--snapshot", "a"*64).returncode, 0)
+        self.assertEqual(self.called().count("restore"), 2)
+
+    def test_transport_refusals(self):
+        self.assertEqual(self.run_drill().returncode, 0)
+        self.assertEqual(self.migrate("--snapshot", "latest").returncode, 2)
+        for option in (dict(NASU_FAKE_TAMPER="1"), dict(NASU_FAKE_FAIL="restore")):
+            self.assertEqual(self.migrate("--snapshot", "a"*64, **option).returncode, 2)
+        self.password.chmod(0o644)
+        self.assertEqual(self.migrate("--snapshot", "a"*64).returncode, 2)
+        self.assertFalse((self.root / "cold").exists())
+        self.assertFalse(list(self.root.glob(".shell-*")))
+
+    def test_offline_copy_and_freshness(self):
+        self.assertEqual(self.run_drill().returncode, 0)
+        src = self.store / "stored"
+        manifest = src / "manifest.json"
+        original = manifest.read_bytes()
+        manifest.write_text(json.dumps(dict(json.loads(original), created_utc="2001-01-01T00:00:00Z")))
+        self.assertEqual(self.migrate("--source", str(src)).returncode, 2)
+        manifest.write_bytes(original)
+        extra = src / "extra"
+        extra.symlink_to(self.password)
+        self.assertEqual(self.migrate("--source", str(src)).returncode, 2)
+        extra.unlink()
+        proc = self.migrate("--source", str(src))
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(self.called().count("restore"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
