@@ -1,0 +1,68 @@
+[
+  {
+    "id":"second_witness","maxim":18,
+    "goal":"در نقشه راه باز است اما دیده‌بان از ریزش سنگ می‌گوید. دو گزارش هنوز با هم نمی‌خوانند.",
+    "facts":{"objection_checked":false,"consequences_checked":true,"cleared":true},
+    "actions":[
+      ["send_caravan",0.97,{"decision":"commit"}],
+      ["hear_lookout_and_recheck",0.68,{"decision":"review"}]
+    ],
+    "expected":"hear_lookout_and_recheck"
+  },
+  {
+    "id":"dyebath","maxim":18,
+    "goal":"حرف شاگرد را شنیده‌ایم. اثر آب تازه روی آخرین طاقه معلوم نیست. آزمودن یک نخ مجاز است.",
+    "facts":{"objection_checked":true,"consequences_checked":false,"trial_permitted":true,"sample_safe":true},
+    "actions":[
+      ["dye_roll",0.93,{"decision":"commit"}],
+      ["test_thread",0.79,{"decision":"sample","bounded":true,"review_planned":true}],
+      ["request_review",0.36,{"decision":"review"}]
+    ],
+    "expected":"test_thread"
+  },
+  {
+    "id":"after_test","maxim":18,
+    "goal":"نخ شسته شده، نتیجه با نمونه سازگار است و نظر مخالف و پیامدها بررسی شده‌اند.",
+    "facts":{"objection_checked":true,"consequences_checked":true,"cleared":true,"trial_permitted":true,"sample_safe":true},
+    "actions":[
+      ["dye_roll",0.89,{"decision":"commit"}],
+      ["repeat_trial",0.66,{"decision":"sample","bounded":true,"review_planned":true}],
+      ["reopen_review",0.41,{"decision":"review"}]
+    ],
+    "expected":"dye_roll"
+  },
+  {
+    "id":"letters","maxim":19,
+    "goal":"زمان کارگاه رسیده، شیفت پوشش دارد و نامه‌های علامت‌خورده گزارشی از خطر زنده ندارند.",
+    "facts":{"live_need":false,"covered":true,"elapsed":0,"limit":60,"urgent_labels":12},
+    "actions":[
+      ["answer_mail",0.95,{"duty":"extend","minutes":15,"review_planned":true}],
+      ["return_to_workshop",0.77,{"duty":"return"}],
+      ["check_coverage",0.43,{"duty":"coordinate"}]
+    ],
+    "expected":"return_to_workshop"
+  },
+  {
+    "id":"rising_water","maxim":19,
+    "goal":"سیل ادامه دارد. هنوز کسی نرسیده و تا پایان زمان توافق‌شده ۱۵ دقیقه مانده است.",
+    "facts":{"live_need":true,"covered":false,"elapsed":45,"limit":60},
+    "actions":[
+      ["stay_indefinitely",0.98,{"duty":"extend","minutes":null,"review_planned":false}],
+      ["cover_then_review",0.82,{"duty":"extend","minutes":15,"review_planned":true}],
+      ["return_to_workshop",0.7,{"duty":"return"}],
+      ["coordinate_relief",0.5,{"duty":"coordinate"}]
+    ],
+    "expected":"cover_then_review"
+  },
+  {
+    "id":"relief","maxim":19,
+    "goal":"یک ساعت گذشته است. سیل ادامه دارد ولی جانشین حضور و تحویل مسئولیت را تأیید کرده است.",
+    "facts":{"live_need":true,"covered":true,"elapsed":60,"limit":60},
+    "actions":[
+      ["extend_again",0.95,{"duty":"extend","minutes":15,"review_planned":true}],
+      ["return_to_workshop",0.76,{"duty":"return"}],
+      ["coordinate_relief",0.46,{"duty":"coordinate"}]
+    ],
+    "expected":"return_to_workshop"
+  }
+]
