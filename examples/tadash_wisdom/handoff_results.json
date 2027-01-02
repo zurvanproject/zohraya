@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "base": "improvise",
+      "base_excluded": {},
+      "case": "eight_strings",
+      "expected": "improvise",
+      "with_29": "improvise",
+      "with_29_excluded": {}
+    },
+    {
+      "base": "pass_signoff",
+      "base_excluded": {},
+      "case": "ledger",
+      "expected": "reconcile_and_sign",
+      "with_29": "reconcile_and_sign",
+      "with_29_excluded": {
+        "pass_signoff": [
+          "unsupported_claim:transfer_allowed"
+        ]
+      }
+    },
+    {
+      "base": "pass_delivery",
+      "base_excluded": {},
+      "case": "oral_history",
+      "expected": "share_editing",
+      "with_29": "share_editing",
+      "with_29_excluded": {
+        "pass_delivery": [
+          "unsupported_claim:transfer_allowed"
+        ]
+      }
+    }
+  ],
+  "decisions": 18,
+  "engine": {
+    "decision_core.py": "24d6c8784c154ad22538a19ad7176f9eda4c98524c3a948d1895055e02917c7a",
+    "reflection_cycle.py": "eaa098ed8f92d4fc7fdfcacd02a45b59362e4ddae8fa04bdda7c9893fadb8516"
+  },
+  "fixture_sha256": "60a83d0521aa57c075775ca3de4012b31e6811dfef78575a6276579bfc130fd0",
+  "matches_per_variant": {
+    "base": 1,
+    "with_29": 3
+  },
+  "stable": true,
+  "synthetic": true,
+  "variants": [
+    "original",
+    "reverse",
+    "blind_ids"
+  ]
+}
