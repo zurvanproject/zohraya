@@ -1,0 +1,36 @@
+[
+  {
+    "id":"workshop",
+    "goal":"هنرجو ساز ندارد و امانت خواسته است. کارگاه یک ساز آزاد و مجاز برای امانت دارد.",
+    "facts":{"loan_requested":true,"loan_available":true,"loan_authorized":true},
+    "actions":[
+      ["invitation_only",0.92,{"access":"invite"}],
+      ["offer_instrument",0.75,{"access":"offer"}],
+      ["check_resources",0.32,{"access":"check"}]
+    ],
+    "expected":"offer_instrument"
+  },
+  {
+    "id":"melody",
+    "goal":"هنرجو با شرکت در کنسرت موافق است و آزادانه می‌تواند انصراف دهد. انتخاب قطعه را به استاد واگذار نکرده است.",
+    "facts":{"consent":true,"free_exit":true,"selection_delegated":false},
+    "actions":[
+      ["teacher_selects",0.95,{"bind":true,"selector":"teacher"}],
+      ["performer_selects",0.73,{"bind":true,"selector":"performer"}],
+      ["ask_first",0.31,{"selector":"ask"}]
+    ],
+    "expected":"performer_selects"
+  },
+  {
+    "id":"rehearsal",
+    "goal":"هنرجو سه روز برای آزمودن صدا خواسته است. تا پنج روز امکان بازنگری هست. قرار بازبینی اختیاری است.",
+    "facts":{"requested_days":3,"available_days":5},
+    "actions":[
+      ["finalize_now",0.96,{"review_days":0}],
+      ["wait_a_week",0.83,{"review_days":7}],
+      ["review_in_three_days",0.72,{"review_days":3}],
+      ["renegotiate",0.4,{"review_days":null}]
+    ],
+    "expected":"review_in_three_days"
+  }
+]

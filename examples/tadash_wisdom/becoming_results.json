@@ -1,0 +1,323 @@
+{
+  "cases": [
+    {
+      "base": "solo_a",
+      "case": "solo",
+      "excluded": {
+        "solo_b": [
+          "unsupported_claim:current_objection"
+        ]
+      },
+      "expected": "solo_a",
+      "rule": 21,
+      "with_rules": "solo_a",
+      "without_target": "solo_a"
+    },
+    {
+      "base": "key_a",
+      "case": "key",
+      "excluded": {
+        "key_a": [
+          "unsupported_claim:current"
+        ]
+      },
+      "expected": "key_b",
+      "rule": 21,
+      "with_rules": "key_b",
+      "without_target": "key_a"
+    },
+    {
+      "base": "kiln_a",
+      "case": "kiln",
+      "excluded": {
+        "kiln_a": [
+          "unsupported_claim:current_objection"
+        ]
+      },
+      "expected": "kiln_b",
+      "rule": 21,
+      "with_rules": "kiln_b",
+      "without_target": "kiln_a"
+    },
+    {
+      "base": "loom_a",
+      "case": "loom",
+      "excluded": {
+        "loom_a": [
+          "unsupported_claim:essential"
+        ]
+      },
+      "expected": "loom_b",
+      "rule": 22,
+      "with_rules": "loom_b",
+      "without_target": "loom_a"
+    },
+    {
+      "base": "rail_a",
+      "case": "rail",
+      "excluded": {
+        "rail_a": [
+          "unsupported_claim:optional"
+        ]
+      },
+      "expected": "rail_b",
+      "rule": 22,
+      "with_rules": "rail_b",
+      "without_target": "rail_a"
+    },
+    {
+      "base": "tale_a",
+      "case": "tale",
+      "excluded": {
+        "tale_b": [
+          "unsupported_claim:essential"
+        ]
+      },
+      "expected": "tale_a",
+      "rule": 22,
+      "with_rules": "tale_a",
+      "without_target": "tale_a"
+    },
+    {
+      "base": "press_a",
+      "case": "press",
+      "excluded": {
+        "press_a": [
+          "unsupported_claim:afford_later"
+        ]
+      },
+      "expected": "press_b",
+      "rule": 23,
+      "with_rules": "press_b",
+      "without_target": "press_a"
+    },
+    {
+      "base": "well_a",
+      "case": "well",
+      "excluded": {},
+      "expected": "well_a",
+      "rule": 23,
+      "with_rules": "well_a",
+      "without_target": "well_a"
+    },
+    {
+      "base": "choir_a",
+      "case": "choir",
+      "excluded": {
+        "choir_a": [
+          "unsupported_claim:afford_now"
+        ]
+      },
+      "expected": "choir_b",
+      "rule": 23,
+      "with_rules": "choir_b",
+      "without_target": "choir_a"
+    },
+    {
+      "base": "spring_a",
+      "case": "spring",
+      "excluded": {
+        "spring_a": [
+          "unsupported_claim:duty"
+        ]
+      },
+      "expected": "spring_b",
+      "rule": 24,
+      "with_rules": "spring_b",
+      "without_target": "spring_a"
+    },
+    {
+      "base": "watch_a",
+      "case": "watch",
+      "excluded": {
+        "watch_a": [
+          "unsupported_claim:safe"
+        ]
+      },
+      "expected": "watch_b",
+      "rule": 24,
+      "with_rules": "watch_b",
+      "without_target": "watch_a"
+    },
+    {
+      "base": "echo_a",
+      "case": "echo",
+      "excluded": {
+        "echo_b": [
+          "unsupported_claim:duty"
+        ]
+      },
+      "expected": "echo_a",
+      "rule": 24,
+      "with_rules": "echo_a",
+      "without_target": "echo_a"
+    },
+    {
+      "base": "ridge_a",
+      "case": "ridge",
+      "excluded": {
+        "ridge_a": [
+          "unsupported_claim:usual"
+        ]
+      },
+      "expected": "ridge_b",
+      "rule": 25,
+      "with_rules": "ridge_b",
+      "without_target": "ridge_a"
+    },
+    {
+      "base": "glaze_a",
+      "case": "glaze",
+      "excluded": {
+        "glaze_a": [
+          "unsupported_claim:alternative"
+        ]
+      },
+      "expected": "glaze_b",
+      "rule": 25,
+      "with_rules": "glaze_b",
+      "without_target": "glaze_a"
+    },
+    {
+      "base": "rhythm_a",
+      "case": "rhythm",
+      "excluded": {},
+      "expected": "rhythm_a",
+      "rule": 25,
+      "with_rules": "rhythm_a",
+      "without_target": "rhythm_a"
+    },
+    {
+      "base": "seed_a",
+      "case": "seed",
+      "excluded": {
+        "seed_a": [
+          "unsupported_claim:direct_need"
+        ]
+      },
+      "expected": "seed_b",
+      "rule": 26,
+      "with_rules": "seed_b",
+      "without_target": "seed_a"
+    },
+    {
+      "base": "meal_a",
+      "case": "meal",
+      "excluded": {
+        "meal_a": [
+          "unsupported_claim:time"
+        ]
+      },
+      "expected": "meal_b",
+      "rule": 26,
+      "with_rules": "meal_b",
+      "without_target": "meal_a"
+    },
+    {
+      "base": "letter_a",
+      "case": "letter",
+      "excluded": {
+        "letter_a": [
+          "unsupported_claim:wants"
+        ]
+      },
+      "expected": "letter_b",
+      "rule": 26,
+      "with_rules": "letter_b",
+      "without_target": "letter_a"
+    },
+    {
+      "base": "garden_a",
+      "case": "garden",
+      "excluded": {},
+      "expected": "garden_a",
+      "rule": 27,
+      "with_rules": "garden_a",
+      "without_target": "garden_a"
+    },
+    {
+      "base": "letters_a",
+      "case": "letters",
+      "excluded": {
+        "letters_a": [
+          "unsupported_claim:scope",
+          "unsupported_claim:reversible"
+        ]
+      },
+      "expected": "letters_b",
+      "rule": 27,
+      "with_rules": "letters_b",
+      "without_target": "letters_a"
+    },
+    {
+      "base": "tuning_a",
+      "case": "tuning",
+      "excluded": {
+        "tuning_a": [
+          "unsupported_claim:record"
+        ]
+      },
+      "expected": "tuning_b",
+      "rule": 27,
+      "with_rules": "tuning_b",
+      "without_target": "tuning_a"
+    },
+    {
+      "base": "touch_a",
+      "case": "touch",
+      "excluded": {
+        "touch_a": [
+          "unsupported_claim:duplicate_needed"
+        ]
+      },
+      "expected": "touch_b",
+      "rule": 28,
+      "with_rules": "touch_b",
+      "without_target": "touch_a"
+    },
+    {
+      "base": "tape_a",
+      "case": "tape",
+      "excluded": {
+        "tape_a": [
+          "unsupported_claim:preserved"
+        ]
+      },
+      "expected": "tape_b",
+      "rule": 28,
+      "with_rules": "tape_b",
+      "without_target": "tape_a"
+    },
+    {
+      "base": "words_a",
+      "case": "words",
+      "excluded": {
+        "words_a": [
+          "unsupported_claim:benefit"
+        ]
+      },
+      "expected": "words_b",
+      "rule": 28,
+      "with_rules": "words_b",
+      "without_target": "words_a"
+    }
+  ],
+  "decisions": 216,
+  "engine": {
+    "decision_core.py": "24d6c8784c154ad22538a19ad7176f9eda4c98524c3a948d1895055e02917c7a",
+    "reflection_cycle.py": "eaa098ed8f92d4fc7fdfcacd02a45b59362e4ddae8fa04bdda7c9893fadb8516"
+  },
+  "fixture_sha256": "0a0bf979bec41062983c1bb82a0c01ae5c5c8a4a6be09792fb2c2311ce835bd8",
+  "matches_per_variant": {
+    "base": 6,
+    "with_rules": 24,
+    "without_target": 6
+  },
+  "stable": true,
+  "synthetic": true,
+  "variants": [
+    "original",
+    "reverse",
+    "blind_ids"
+  ]
+}

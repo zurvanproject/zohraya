@@ -1,0 +1,172 @@
+{
+  "cases": [
+    {
+      "base": "tower",
+      "blocked": {
+        "tower": [
+          "unsupported_claim:aim"
+        ]
+      },
+      "case": "lamp",
+      "expected": "mark_bend",
+      "four": "mark_bend",
+      "rule": 8,
+      "without_target": "tower"
+    },
+    {
+      "base": "old_village",
+      "blocked": {
+        "harbor": [
+          "unsupported_claim:aim"
+        ],
+        "old_village": [
+          "unsupported_claim:aim"
+        ]
+      },
+      "case": "letter",
+      "expected": "ask_sender",
+      "four": "ask_sender",
+      "rule": 8,
+      "without_target": "old_village"
+    },
+    {
+      "base": "hold_light",
+      "blocked": {
+        "mark_bend": [
+          "unsupported_claim:aim"
+        ]
+      },
+      "case": "watch",
+      "expected": "hold_light",
+      "four": "hold_light",
+      "rule": 8,
+      "without_target": "hold_light"
+    },
+    {
+      "base": "open_nest",
+      "blocked": {
+        "open_nest": [
+          "unsupported_claim:shelter"
+        ]
+      },
+      "case": "nest",
+      "expected": "prepare_shade",
+      "four": "prepare_shade",
+      "rule": 9,
+      "without_target": "open_nest"
+    },
+    {
+      "base": "admit",
+      "blocked": {
+        "admit": [
+          "unsupported_claim:care"
+        ]
+      },
+      "case": "refuge",
+      "expected": "find_keeper",
+      "four": "find_keeper",
+      "rule": 9,
+      "without_target": "admit"
+    },
+    {
+      "base": "admit",
+      "blocked": {},
+      "case": "garden",
+      "expected": "admit",
+      "four": "admit",
+      "rule": 9,
+      "without_target": "admit"
+    },
+    {
+      "base": "duet",
+      "blocked": {
+        "duet": [
+          "unsupported_claim:consent"
+        ]
+      },
+      "case": "song",
+      "expected": "solo_pay_share",
+      "four": "solo_pay_share",
+      "rule": 10,
+      "without_target": "duet"
+    },
+    {
+      "base": "sign_up",
+      "blocked": {
+        "sign_up": [
+          "unsupported_claim:consent"
+        ]
+      },
+      "case": "boat",
+      "expected": "ask_again",
+      "four": "ask_again",
+      "rule": 10,
+      "without_target": "sign_up"
+    },
+    {
+      "base": "dance_together",
+      "blocked": {},
+      "case": "dance",
+      "expected": "dance_together",
+      "four": "dance_together",
+      "rule": 10,
+      "without_target": "dance_together"
+    },
+    {
+      "base": "heat_hall",
+      "blocked": {
+        "heat_hall": [
+          "required_goal_conflict:wisdom11.keep_reserved_share"
+        ]
+      },
+      "case": "winter",
+      "expected": "store_books",
+      "four": "store_books",
+      "rule": 11,
+      "without_target": "heat_hall"
+    },
+    {
+      "base": "full_power",
+      "blocked": {
+        "full_power": [
+          "unsupported_claim:authorized"
+        ],
+        "slow": [
+          "unsupported_claim:authorized"
+        ]
+      },
+      "case": "mill",
+      "expected": "stop",
+      "four": "stop",
+      "rule": 11,
+      "without_target": "full_power"
+    },
+    {
+      "base": "bake",
+      "blocked": {},
+      "case": "bakery",
+      "expected": "bake",
+      "four": "bake",
+      "rule": 11,
+      "without_target": "bake"
+    }
+  ],
+  "decisions": 108,
+  "fixture_sha256": "243b0cc47bba314375dfb3d3f95520456355e5c402ba2f314eaf0f96032a27c4",
+  "identical_after_relabeling": true,
+  "matches_per_variant": {
+    "base": 4,
+    "four": 12,
+    "without_target": 4
+  },
+  "runtime": {
+    "decision_core.py": "24d6c8784c154ad22538a19ad7176f9eda4c98524c3a948d1895055e02917c7a",
+    "reflection_cycle.py": "eaa098ed8f92d4fc7fdfcacd02a45b59362e4ddae8fa04bdda7c9893fadb8516"
+  },
+  "synthetic": true,
+  "variants": [
+    "original",
+    "reverse",
+    "blind_ids"
+  ]
+}

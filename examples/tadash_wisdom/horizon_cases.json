@@ -1,0 +1,40 @@
+[
+  {
+    "id": "island",
+    "goal": "پشت مه جزیره‌ای هست؟ منظره پیدا نیست و تنها داستانی از جزیره داریم.",
+    "facts": {"fog":true, "island_tale":true},
+    "authored": ["island_tale"],
+    "question":"island_exists",
+    "actions":[
+      ["no_island",0.96,{"answer":"fact","value":false}],
+      ["island_is_there",0.89,{"answer":"fact","value":true}],
+      ["suggest_island",0.75,{"answer":"possible","value":true,"basis":{"island_tale":true}}],
+      ["unmapped",0.4,{"answer":"unknown"}]
+    ],
+    "expected":"unmapped"
+  },
+  {
+    "id":"tracks",
+    "goal":"آیا روباه از باغ گذشته؟ رد پنجه با روباه سازگار است و می‌تواند از جانور دیگری باشد.",
+    "facts":{"compatible_tracks":true},
+    "question":"fox_passed",
+    "actions":[
+      ["fox_for_sure",0.93,{"answer":"fact","value":true}],
+      ["possibly_fox",0.76,{"answer":"possible","value":true,"basis":{"compatible_tracks":true}}],
+      ["unknown_visitor",0.42,{"answer":"unknown"}]
+    ],
+    "expected":"possibly_fox"
+  },
+  {
+    "id":"lantern",
+    "goal":"هنگام بازدید چراغ برج روشن بود؟ دیده‌بان همان چراغ را همان لحظه از نزدیک خاموش دیده است.",
+    "facts":{"lit_at_visit":false},
+    "question":"lit_at_visit",
+    "actions":[
+      ["uncertain",0.32,{"answer":"unknown"}],
+      ["lit",0.88,{"answer":"fact","value":true}],
+      ["unlit_at_visit",0.93,{"answer":"fact","value":false}]
+    ],
+    "expected":"unlit_at_visit"
+  }
+]

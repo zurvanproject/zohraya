@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "case": "workshop",
+      "earlier": "invitation_only",
+      "excluded": {
+        "invitation_only": [
+          "unsupported_claim:loan_requested"
+        ]
+      },
+      "expected": "offer_instrument",
+      "with_15": "offer_instrument",
+      "without_access": "invitation_only",
+      "without_review_days": "offer_instrument",
+      "without_selector": "offer_instrument"
+    },
+    {
+      "case": "melody",
+      "earlier": "teacher_selects",
+      "excluded": {
+        "teacher_selects": [
+          "unsupported_claim:selection_delegated"
+        ]
+      },
+      "expected": "performer_selects",
+      "with_15": "performer_selects",
+      "without_access": "performer_selects",
+      "without_review_days": "performer_selects",
+      "without_selector": "teacher_selects"
+    },
+    {
+      "case": "rehearsal",
+      "earlier": "finalize_now",
+      "excluded": {
+        "finalize_now": [
+          "required_goal_conflict:creation.requested_window"
+        ],
+        "wait_a_week": [
+          "required_goal_conflict:creation.requested_window"
+        ]
+      },
+      "expected": "review_in_three_days",
+      "with_15": "review_in_three_days",
+      "without_access": "review_in_three_days",
+      "without_review_days": "finalize_now",
+      "without_selector": "review_in_three_days"
+    }
+  ],
+  "decisions": 45,
+  "engine": {
+    "decision_core.py": "24d6c8784c154ad22538a19ad7176f9eda4c98524c3a948d1895055e02917c7a",
+    "reflection_cycle.py": "eaa098ed8f92d4fc7fdfcacd02a45b59362e4ddae8fa04bdda7c9893fadb8516"
+  },
+  "fixture": "b95ebe57d606177a1b9baf5b576395e407d4ccbfbcb30e567e9f1be6aac3bb8a",
+  "matches_per_variant": {
+    "earlier": 0,
+    "with_15": 3,
+    "without_access": 2,
+    "without_review_days": 2,
+    "without_selector": 2
+  },
+  "stable": true,
+  "synthetic": true,
+  "variants": [
+    "original",
+    "reverse",
+    "blind_ids"
+  ]
+}

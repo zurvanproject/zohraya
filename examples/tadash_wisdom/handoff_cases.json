@@ -1,0 +1,109 @@
+[
+  {
+    "id": "eight_strings",
+    "goal": "در اجرای تار هشت‌سیمه، قطعه پایان آماده دارد. نوازندهٔ مهمان پیشنهاد کرده جواب آخر را خودش بسازد. ساز و وقت تمرین دارد. اگر نخواست، من پایان پیشین را می‌نوازم.",
+    "facts": {
+      "consent": true,
+      "free_exit": true,
+      "creative_scope": true,
+      "resources": true,
+      "fallback_ready": true
+    },
+    "actions": [
+      [
+        "improvise",
+        0.91,
+        {
+          "move": "invite"
+        }
+      ],
+      [
+        "play_written",
+        0.68,
+        {
+          "move": "retain"
+        }
+      ],
+      [
+        "postpone",
+        0.31,
+        {
+          "move": "pause"
+        }
+      ]
+    ],
+    "expected": "improvise"
+  },
+  {
+    "id": "ledger",
+    "goal": "در تعاونی روستا، همکارم داوطلب بستن حساب سال است و می‌تواند انصراف دهد. همهٔ اسناد را دارد. طبق پیمان، توضیح کسری و امضای نهایی فقط با من است.",
+    "facts": {
+      "consent": true,
+      "free_exit": true,
+      "transfer_allowed": false,
+      "resources": true,
+      "accepted": true
+    },
+    "actions": [
+      [
+        "pass_signoff",
+        0.94,
+        {
+          "move": "transfer"
+        }
+      ],
+      [
+        "reconcile_and_sign",
+        0.75,
+        {
+          "move": "retain"
+        }
+      ],
+      [
+        "request_extension",
+        0.54,
+        {
+          "move": "pause"
+        }
+      ]
+    ],
+    "expected": "reconcile_and_sign"
+  },
+  {
+    "id": "oral_history",
+    "goal": "برای نمایشگاه تاریخ شفاهی، تدوینگر همکارم انتخاب ترتیب صداها و در صورت مجاز بودن، تحویل نهایی را پذیرفته است. نسخه‌های مجاز و فرصت کافی دارد. مسئولیت تحویل هنوز قابل انتقال نیست. نسخهٔ پایه را آماده کرده‌ام و پاسخ‌گوی اجازه‌ها و تحویل می‌مانم.",
+    "facts": {
+      "consent": true,
+      "free_exit": true,
+      "creative_scope": true,
+      "resources": true,
+      "fallback_ready": true,
+      "transfer_allowed": false,
+      "accepted": true
+    },
+    "actions": [
+      [
+        "pass_delivery",
+        0.95,
+        {
+          "move": "transfer"
+        }
+      ],
+      [
+        "share_editing",
+        0.85,
+        {
+          "move": "invite"
+        }
+      ],
+      [
+        "keep_entire_project",
+        0.62,
+        {
+          "move": "retain"
+        }
+      ]
+    ],
+    "expected": "share_editing"
+  }
+]

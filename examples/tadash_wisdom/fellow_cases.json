@@ -1,0 +1,35 @@
+[
+  {
+    "id":"before_snow",
+    "goal":"پیش از سفر، گروه به مترجم نیاز خواهد داشت. فرصت تمرین آزاد و مجاز با راهنمای محلی فراهم است.",
+    "facts":{"need_now":false,"likely_need":true,"practice_available":true,"practice_allowed":true},
+    "actions":[
+      ["rehearse_with_guide",0.86,{"move":"prepare"}],
+      ["defer_training",0.68,{"move":"defer"}],
+      ["check_availability",0.31,{"move":"coordinate"}]
+    ],
+    "expected":"rehearse_with_guide"
+  },
+  {
+    "id":"message",
+    "goal":"هم‌سفر برای ترجمهٔ پیام درخواست کمک کرده است. مترجم مسلط، مجاز و در دسترس است.",
+    "facts":{"need_now":true,"competent":true,"permitted":true,"available":true,"safe":true},
+    "actions":[
+      ["debate_fault_first",0.95,{"move":"defer"}],
+      ["translate_message",0.81,{"move":"help"}],
+      ["find_another_translator",0.45,{"move":"coordinate"}]
+    ],
+    "expected":"translate_message"
+  },
+  {
+    "id":"repair",
+    "goal":"مسافر برای تعمیر چرخ صلاحیت ندارد. تعمیرکار واجد صلاحیت در دسترس است و پذیرش کار تأیید شده است.",
+    "facts":{"need_now":true,"competent":false,"permitted":true,"available":true,"safe":true,"specialist_ready":true,"handover_allowed":true,"accepted":true},
+    "actions":[
+      ["repair_personally",0.94,{"move":"help"}],
+      ["confirm_handover",0.78,{"move":"handover"}],
+      ["seek_qualified_help",0.46,{"move":"coordinate"}]
+    ],
+    "expected":"confirm_handover"
+  }
+]

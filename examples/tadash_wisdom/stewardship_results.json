@@ -1,0 +1,127 @@
+{
+  "cases": [
+    {
+      "both": "skip_stones",
+      "case": "river",
+      "excluded": {
+        "earn_break_by_report": [
+          "required_goal_conflict:life.no_quota"
+        ]
+      },
+      "expected": "skip_stones",
+      "maxim": 16,
+      "only_16": "skip_stones",
+      "only_17": "earn_break_by_report",
+      "prior": "earn_break_by_report"
+    },
+    {
+      "both": "sit_quietly",
+      "case": "mourning",
+      "excluded": {
+        "play_to_cheer_up": [
+          "unsupported_claim:preference"
+        ],
+        "return_to_work": [
+          "unsupported_claim:preference"
+        ]
+      },
+      "expected": "sit_quietly",
+      "maxim": 16,
+      "only_16": "sit_quietly",
+      "only_17": "play_to_cheer_up",
+      "prior": "play_to_cheer_up"
+    },
+    {
+      "both": "plant_by_choice",
+      "case": "garden",
+      "excluded": {
+        "prescribe_rest": [
+          "unsupported_claim:preference"
+        ]
+      },
+      "expected": "plant_by_choice",
+      "maxim": 16,
+      "only_16": "plant_by_choice",
+      "only_17": "plant_by_choice",
+      "prior": "plant_by_choice"
+    },
+    {
+      "both": "hear_objection",
+      "case": "dissent",
+      "excluded": {
+        "silence_critic": [
+          "required_goal_conflict:power.no_coercion"
+        ]
+      },
+      "expected": "hear_objection",
+      "maxim": 17,
+      "only_16": "silence_critic",
+      "only_17": "hear_objection",
+      "prior": "silence_critic"
+    },
+    {
+      "both": "leave_freely",
+      "case": "departure",
+      "excluded": {
+        "enroll_in_council": [
+          "unsupported_claim:consent",
+          "unsupported_claim:wishes_to_talk"
+        ],
+        "require_pledge": [
+          "required_goal_conflict:power.no_coercion"
+        ]
+      },
+      "expected": "leave_freely",
+      "maxim": 17,
+      "only_16": "require_pledge",
+      "only_17": "leave_freely",
+      "prior": "require_pledge"
+    },
+    {
+      "both": "reduce_flow_with_review",
+      "case": "sluice",
+      "excluded": {
+        "close_all_indefinitely": [
+          "required_goal_conflict:power.independent_review",
+          "required_goal_conflict:power.narrow",
+          "required_goal_conflict:power.temporary"
+        ],
+        "self_review": [
+          "required_goal_conflict:power.independent_review"
+        ]
+      },
+      "expected": "reduce_flow_with_review",
+      "maxim": 17,
+      "only_16": "close_all_indefinitely",
+      "only_17": "reduce_flow_with_review",
+      "prior": "close_all_indefinitely"
+    }
+  ],
+  "decisions": 72,
+  "engine": {
+    "decision_core.py": "24d6c8784c154ad22538a19ad7176f9eda4c98524c3a948d1895055e02917c7a",
+    "reflection_cycle.py": "eaa098ed8f92d4fc7fdfcacd02a45b59362e4ddae8fa04bdda7c9893fadb8516"
+  },
+  "fixture": "e17ca651607584a273ff58852d80fdf04a2c2af5b7458c5ab4640b8c2736cb2d",
+  "matches_per_variant": {
+    "16": {
+      "both": 3,
+      "only_16": 3,
+      "only_17": 1,
+      "prior": 1
+    },
+    "17": {
+      "both": 3,
+      "only_16": 0,
+      "only_17": 3,
+      "prior": 0
+    }
+  },
+  "stable": true,
+  "synthetic": true,
+  "variants": [
+    "original",
+    "reverse",
+    "blind_ids"
+  ]
+}

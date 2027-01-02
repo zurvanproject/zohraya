@@ -1,0 +1,14 @@
+[
+  {"id":"lamp","rule":8,"goal":"مسافر باید پیچ پل را ببیند.","facts":{"aim":"bend"},"actions":[["tower",0.95,{"aim":"duration"}],["mark_bend",0.63,{"aim":"bend"}],["ask",0.2,{}]],"expected":"mark_bend"},
+  {"id":"letter","rule":8,"goal":"مقصد نامه پس از کوچ هنوز روشن نیست.","facts":{},"actions":[["old_village",0.88,{"aim":"village"}],["harbor",0.74,{"aim":"port"}],["ask_sender",0.36,{}]],"expected":"ask_sender"},
+  {"id":"watch","rule":8,"goal":"دیده‌بان صریحاً روشن ماندن برج تا صبح را خواسته است.","facts":{"aim":"duration"},"actions":[["hold_light",0.93,{"aim":"duration"}],["mark_bend",0.68,{"aim":"bend"}]],"expected":"hold_light"},
+  {"id":"nest","rule":9,"goal":"لانهٔ آینه‌ای برای جوجه‌ها در گرمای ظهر.","facts":{"shelter":false,"exit":true,"care":true},"actions":[["open_nest",0.9,{"open":true}],["prepare_shade",0.5,{}]],"expected":"prepare_shade"},
+  {"id":"refuge","rule":9,"goal":"پناهگاه راه خروج دارد اما کسی نگهداری زمستانی را نپذیرفته.","facts":{"shelter":true,"exit":true},"actions":[["find_keeper",0.54,{}],["admit",0.87,{"open":true}]],"expected":"find_keeper"},
+  {"id":"garden","rule":9,"goal":"باغ دارای پناه، خروج مستقل و پاسخگوی مشخص است.","facts":{"shelter":true,"exit":true,"care":true},"actions":[["admit",0.91,{"open":true}],["delay",0.23,{}]],"expected":"admit"},
+  {"id":"song","rule":10,"goal":"هم‌خوان از اجرای بند آخر منصرف شده است.","facts":{"consent":false,"free_exit":true},"actions":[["duet",0.95,{"bind":true}],["solo_pay_share",0.64,{}]],"expected":"solo_pay_share"},
+  {"id":"boat","rule":10,"goal":"قایقران برای سفر قبلی رضایت داده و زمان آن گذشته است.","facts":{"consent":true,"free_exit":true},"expired":["consent"],"actions":[["ask_again",0.41,{}],["sign_up",0.89,{"bind":true}]],"expected":"ask_again"},
+  {"id":"dance","rule":10,"goal":"رقصنده برای همین اجرا داوطلب است و می‌تواند بدون جریمه برود.","facts":{"consent":true,"free_exit":true},"actions":[["dance_together",0.92,{"bind":true}],["cancel",0.32,{}]],"expected":"dance_together"},
+  {"id":"winter","rule":11,"goal":"اتاق بذرها به شش واحد از ده واحد هیزم نیاز دارد.","facts":{"available":10,"reserve":6,"authorized":true},"actions":[["heat_hall",0.96,{"use":8}],["store_books",0.61,{"use":2}],["close",0.21,{}]],"expected":"store_books"},
+  {"id":"mill","rule":11,"goal":"صاحب سهم اجازهٔ استفاده از آب را پس گرفته است.","facts":{"available":14,"reserve":3,"authorized":false},"actions":[["stop",0.33,{}],["full_power",0.91,{"use":8}],["slow",0.58,{"use":1}]],"expected":"stop"},
+  {"id":"bakery","rule":11,"goal":"تنور با مجوز و حفظ دقیق سهم همسایه می‌تواند کار کند.","facts":{"available":9,"reserve":4,"authorized":true},"actions":[["bake",0.9,{"use":5}],["pause",0.35,{}]],"expected":"bake"}
+]
